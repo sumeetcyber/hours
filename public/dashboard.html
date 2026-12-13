@@ -1,0 +1,1657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="/hours-mark.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>hours. — dashboard</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f5f5f2;--panel:#fff;--panel2:#f0f0ec;--text:#111;--muted:#73736d;
+  --line:#deded8;--accent:#111;--accentText:#fff;--good:#168447;--danger:#b52c2c;
+  --shadow:0 8px 30px rgba(0,0,0,.05)
+}
+body.dark{
+  --bg:#101010;--panel:#181818;--panel2:#222;--text:#f3f3f0;--muted:#999;
+  --line:#333;--accent:#f2f2ee;--accentText:#111;--good:#42c77a;--danger:#ff6666;
+  --shadow:none
+}
+body.amoled{--bg:#000;--panel:#000;--panel2:#080808;--text:#f5f5f5;--muted:#999;--line:#262626;--accent:#fff;--accentText:#000;--good:#42c77a;--danger:#ff6666;--shadow:none}
+body.graphite{--bg:#151515;--panel:#1d1d1d;--panel2:#252525;--text:#f1f1f1;--muted:#999;--line:#3a3a3a;--accent:#f1f1f1;--accentText:#151515;--good:#42c77a;--danger:#ff7777;--shadow:none}
+body.terminal,body.matrix{--bg:#030603;--panel:#071007;--panel2:#0b190b;--text:#baffba;--muted:#669966;--line:#203520;--accent:#baffba;--accentText:#030603;--good:#73ff73;--danger:#ff8888;--shadow:none;font-family:Consolas,monospace}
+body.typewriter,body.newspaper{--bg:#eee8da;--panel:#f7f1e4;--panel2:#e5ddce;--text:#29251f;--muted:#706759;--line:#c9bead;--accent:#29251f;--accentText:#f7f1e4;--good:#247348;--danger:#a43b30;font-family:Georgia,serif}
+body.cyberpunk{--bg:#0a0610;--panel:#140b1b;--panel2:#20112b;--text:#fff;--muted:#bf8bd0;--line:#41214f;--accent:#fff;--accentText:#0a0610;--good:#72ffcf;--danger:#ff8bd8;--shadow:none}
+body.frost{--bg:#edf3f7;--panel:#fff;--panel2:#e4edf2;--text:#15212b;--muted:#6b7883;--line:#d0dbe2;--accent:#15212b;--accentText:#fff;--good:#247348;--danger:#a43b30}
+body.deep-blue{--bg:#07111d;--panel:#0c1826;--panel2:#122336;--text:#edf6ff;--muted:#8194a9;--line:#26394d;--accent:#edf6ff;--accentText:#07111d;--good:#4cda91;--danger:#ff8b8b;--shadow:none}
+body.brutalist{--bg:#fff;--panel:#fff;--panel2:#f3f3f3;--text:#000;--muted:#555;--line:#000;--accent:#000;--accentText:#fff;--good:#176b39;--danger:#b00000;--shadow:none}
+body.paper{
+  --bg:#eee7d8;--panel:#f9f2e4;--panel2:#e9e0cf;--text:#211f1a;--muted:#776f61;
+  --line:#d6cbb9;--accent:#25231f;--accentText:#f9f2e4;--good:#247348;--danger:#a33b32;
+  --shadow:0 8px 30px rgba(80,60,30,.08)
+}
+body.midnight{
+  --bg:#090d14;--panel:#111824;--panel2:#182130;--text:#edf3ff;--muted:#8793a8;
+  --line:#263247;--accent:#edf3ff;--accentText:#0b1018;--good:#4cda91;--danger:#ff6d75;
+  --shadow:none
+}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;transition:background .15s,color .15s}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.app{max-width:1200px;margin:auto;padding:24px 20px 64px;min-height:100vh}
+.sub,.muted{color:var(--muted)}
+.small{font-size:12px}
+h1{font-size:38px;line-height:1.08;letter-spacing:-1.8px;margin:0}
+h2{letter-spacing:-.6px;margin:0 0 10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wrap{flex-wrap:wrap}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.primary,.ghost,.danger{border-radius:11px;padding:10px 15px;transition:transform .12s,opacity .12s,border-color .12s}
+.primary{background:var(--accent);color:var(--accentText);border:1px solid var(--accent);font-weight:600}
+.ghost{border:1px solid var(--line);background:transparent;color:var(--text)}
+.ghost:hover{border-color:var(--text)}
+.danger{border:1px solid transparent;background:var(--panel2);color:var(--danger);font-weight:600}
+.danger:hover{border-color:var(--danger)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.pill{padding:4px 10px;border-radius:999px;background:var(--panel2);font-size:12px;border:1px solid var(--line)}
+.hours{font-size:36px;font-weight:900;letter-spacing:-1.8px}
+.bar{height:10px;background:var(--panel2);border-radius:999px;overflow:hidden;margin:12px 0 6px;border:1px solid var(--line)}
+.fill{height:100%;background:var(--accent);border-radius:999px;transition:width .25s}
+.fill.done{background:var(--good)}
+.done{color:var(--good);font-weight:800}
+input,select,textarea{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--text)}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tableWrap{overflow:auto}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.list{display:grid;gap:8px}.listItem{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}.kpi .num{font-size:26px;font-weight:900}
+.sectionTitle{margin:24px 0 10px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:800}
+.empty{text-align:center;padding:48px 20px;color:var(--muted)}
+.quote{font-size:15px;line-height:1.6;margin:0 0 10px}
+.etaGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.etaBox{background:var(--panel2);border-radius:14px;padding:14px}.etaBox strong{display:block;font-size:22px;margin-top:4px}
+.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}.cell{height:18px;border-radius:4px;background:var(--panel2)}.cell[data-level="1"]{opacity:.35;background:var(--accent)}.cell[data-level="2"]{opacity:.55;background:var(--accent)}.cell[data-level="3"]{opacity:.78;background:var(--accent)}.cell[data-level="4"]{opacity:1;background:var(--accent)}
+.categoryTree{display:grid;gap:7px}.catRow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.jsuItem{padding:12px 0;border-bottom:1px solid var(--line)}.jsuItem:last-child{border-bottom:0}
+.timerSelects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* Circular back/next icon buttons & screen top bar */
+.screenTop{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.screenTopLeft{display:flex;align-items:center;gap:14px}
+.circleBtn{width:46px;height:46px;min-width:46px;border-radius:50%;border:2px solid var(--text);background:var(--panel);color:var(--text);display:inline-grid;place-items:center;font-size:22px;line-height:1;padding:0;transition:transform .14s,background .14s,color .14s}
+.circleBtn:hover{background:var(--accent);color:var(--accentText);transform:translateY(-1px)}
+.pillHeading{border:2px solid var(--text);border-radius:999px;padding:7px 24px;font-size:22px;font-weight:800;letter-spacing:-.7px;background:var(--panel);display:inline-block}
+.plainHeading{font-size:32px;font-weight:900;letter-spacing:-1.2px;text-transform:uppercase;margin:0}
+
+/* 1.png — Entry Screen */
+.entryFrame{background:var(--panel);border:2px solid var(--line);border-radius:26px;padding:30px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.35fr .95fr;gap:28px;min-height:min(620px,calc(100vh - 110px));align-items:stretch}
+.entryLeft{display:flex;flex-direction:column;gap:12px}
+.entryLabel{font-size:22px;font-weight:800;letter-spacing:-.7px;margin:0}
+.braindumpBox{flex:1;min-height:300px;resize:none;border-radius:22px;border:2px solid var(--line);background:var(--panel2);padding:18px;font-size:15px;line-height:1.55;overflow-y:auto}
+.braindumpBox:focus{border-color:var(--text);background:var(--panel)}
+.entryBrandRow{display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap}
+.entryLogo{font-size:40px;font-weight:900;letter-spacing:-2.4px;line-height:1}
+.jsuPipeBtn{border:0;border-left:2px solid var(--text);border-right:2px solid var(--text);background:transparent;color:var(--text);padding:3px 14px;font-size:24px;font-weight:800;letter-spacing:.08em;border-radius:0;transition:background .15s,color .15s}
+.jsuPipeBtn:hover{background:var(--accent);color:var(--accentText)}
+.entryRight{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.entryNavStack{display:grid;gap:12px}
+.entryPillBtn{width:100%;border:2px solid var(--text);background:var(--panel);color:var(--text);border-radius:999px;padding:14px 20px;font-size:20px;font-weight:800;letter-spacing:-.5px;text-align:center;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .14s,color .14s,transform .12s}
+.entryPillBtn:hover{background:var(--accent);color:var(--accentText);transform:translateY(-1px)}
+.entryPillBtn.runningPill{border-color:var(--good);color:var(--good)}
+.entryPillBtn.runningPill:hover{background:var(--good);color:var(--accentText)}
+.liveBadge{font-size:12px;font-variant-numeric:tabular-nums;padding:3px 8px;border-radius:999px;background:var(--panel2);color:var(--good);border:1px solid var(--good)}
+.jsuMantra{text-align:center;padding:12px 10px 4px;line-height:1.5}
+.jsuMantra strong{display:block;font-size:15px;letter-spacing:.08em;margin-bottom:4px}
+.jsuMantra span{display:block;font-size:13px;color:var(--muted)}
+.entryFooterLinks{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+.linkBtn{border:0;background:none;color:var(--muted);font-size:13px;padding:4px 6px}
+.linkBtn:hover{color:var(--text);text-decoration:underline}
+
+/* 2.png — Edit Goals */
+.editGoalsLayout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+.braindumpSide{display:flex;flex-direction:column;gap:8px}
+.braindumpSideTitle{font-size:18px;font-weight:800;letter-spacing:-.4px;margin:0}
+.braindumpScroll{height:520px;resize:vertical;border-radius:18px;border:2px solid var(--line);background:var(--panel);padding:14px;font-size:14px;line-height:1.5;overflow-y:scroll;scrollbar-width:thin;scrollbar-color:var(--muted) var(--panel2)}
+.braindumpScroll::-webkit-scrollbar{width:10px}
+.braindumpScroll::-webkit-scrollbar-track{background:var(--panel2);border-radius:10px}
+.braindumpScroll::-webkit-scrollbar-thumb{background:var(--muted);border-radius:10px;border:2px solid var(--panel2)}
+.goalsEditorPanel{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:16px;min-height:520px;display:flex;flex-direction:column;gap:12px}
+.goalBlock{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--panel2);transition:outline .12s,opacity .12s}
+.goalBlock.dragging{opacity:.4}
+.goalBlock.dragOver{outline:2px dashed var(--accent);outline-offset:2px}
+.goalHeaderRow{display:grid;grid-template-columns:28px minmax(0,1fr) 82px auto;gap:8px;align-items:center}
+.dragBox{width:26px;height:26px;border:2px solid var(--text);border-radius:6px;display:grid;place-items:center;cursor:grab;font-size:13px;user-select:none;background:var(--panel);color:var(--text)}
+.dragBox:active{cursor:grabbing}
+.hrsCircle{text-align:center;border-radius:999px;padding:7px 8px;font-weight:800;border:2px solid var(--line)}
+.miniBtns{display:flex;gap:4px;align-items:center}
+.miniBtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:6px 8px;font-size:12px;line-height:1}
+.miniBtn:hover{border-color:var(--text)}
+.subList{margin:10px 0 2px 32px;display:grid;gap:7px}
+.subRow{display:grid;grid-template-columns:24px minmax(0,1fr) 76px auto;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.subRow.dragging{opacity:.4}
+.subRow.dragOver{outline:2px dashed var(--accent);outline-offset:2px}
+.subRow .dragBox{width:22px;height:22px;font-size:11px;border-radius:5px}
+.editGoalsNote{margin-top:18px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 18px;font-size:13px;line-height:1.65;color:var(--text)}
+.editGoalsNote p{margin:0}
+.editGoalsNote p+p{margin-top:4px;color:var(--muted)}
+
+/* 3.png — View Goals */
+.modeToggleWrap{display:flex;justify-content:center;margin:0 0 22px}
+.modeToggle{display:inline-flex;border:2px solid var(--text);border-radius:999px;overflow:hidden;background:var(--panel)}
+.modeToggle button{border:0;background:transparent;color:var(--text);padding:9px 22px;font-size:14px;font-weight:700;transition:background .14s,color .14s}
+.modeToggle button+button{border-left:2px solid var(--text)}
+.modeToggle button.active{background:var(--accent);color:var(--accentText)}
+.viewGoalsLayout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
+.goalColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.goalCol{display:flex;flex-direction:column;gap:18px}
+.goalCardWrap{display:flex;flex-direction:column}
+.goalTab{align-self:flex-start;margin-left:14px;padding:3px 14px;border:2px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--panel2);font-size:12px;font-weight:800;color:var(--muted)}
+.goalCard{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.goalCardHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;cursor:pointer}
+.goalCardName{font-size:20px;font-weight:800;letter-spacing:-.5px;line-height:1.2}
+.goalTargetBubble{flex:0 0 auto;border:2px solid var(--text);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;white-space:nowrap}
+.goalSubItems{display:grid;gap:7px}
+.goalSubItem{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;cursor:pointer;padding:4px 0}
+.goalSubPill{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:4px 9px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.goalSubItem:hover .goalSubPill{border-color:var(--text)}
+.goalSubHrs{font-size:12px;color:var(--muted);white-space:nowrap;font-weight:700}
+.goalProgressMeta{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted)}
+
+/* 5.png — Start a Timer (a -> b -> c) */
+.timerFlowCard{max-width:740px;margin:20px auto 0;background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.timerStepPicker{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:12px;align-items:stretch;margin:26px 0}
+.timerBigSelect{height:84px;font-size:20px;font-weight:700;border:2px solid var(--line);border-radius:16px;padding:14px 18px;background:var(--panel2);color:var(--text)}
+.timerBigSelect:focus{border-color:var(--text);background:var(--panel)}
+.timerArrows{display:grid;gap:8px}
+.timerArrowBtn{border:2px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;font-size:16px;font-weight:900;display:grid;place-items:center}
+.timerArrowBtn:hover{border-color:var(--text);background:var(--panel2)}
+.timerStepFoot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px}
+.timerStepPrompt{font-size:24px;font-weight:800;letter-spacing:-.6px}
+.timerRunCard{max-width:860px;margin:16px auto 0;background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow);display:grid;gap:22px}
+.timerActionBox{width:100%;height:190px;border:2px solid var(--line);border-radius:18px;background:var(--panel2);padding:18px 22px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.timerActionFit{font-weight:900;letter-spacing:-.03em;line-height:1.12;word-break:break-word;max-width:100%}
+.timerRunBottom{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
+.timerClockBox{border:2px solid var(--line);border-radius:18px;background:var(--panel2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 16px}
+.timerDigits{font-size:clamp(42px,6.5vw,68px);font-weight:900;letter-spacing:-3px;font-variant-numeric:tabular-nums;line-height:1}
+.timerDigits.running{color:var(--good)}
+.timerRunBtns{display:grid;gap:10px}
+.timerRunPill{width:100%;border:2px solid var(--text);border-radius:999px;padding:12px 18px;font-size:14px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;background:var(--panel);color:var(--text)}
+.timerRunPill.primaryPill{background:var(--accent);color:var(--accentText)}
+.timerRunPill.quitPill{border-color:var(--danger);color:var(--danger)}
+.timerRunPill.quitPill:hover{background:var(--danger);color:#fff}
+
+/* 6.png — Settings */
+.settingsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.themeChoice{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);cursor:pointer;margin-bottom:10px}
+.themeChoice.active{border-color:var(--text);background:var(--panel)}
+.themeChoice input[type="radio"]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+
+/* Windows Regional Formats (kept as currently is) */
+.windowsFormats{padding:0 0 18px;overflow:hidden}.windowsFormats>h2{margin:20px 20px 12px}.winFormatGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 14px}.winFormatGrid>.winGroup{margin:0}.winGroup .winGroup{margin:8px 0 14px}.winExample{background:var(--panel2)}.winGroup{border:1px solid var(--line);margin:18px 20px 0;padding:12px 14px 14px;min-width:0}.winGroup legend{padding:0 5px;font-size:14px}.winExampleRow{display:grid;grid-template-columns:125px minmax(0,220px);align-items:center;gap:10px;margin:6px 0}.winExampleRow span{font-size:13px}.winExampleRow output{border:1px solid var(--line);background:var(--panel2);padding:7px 9px;border-radius:3px;min-height:35px}.winControlRow{display:grid;grid-template-columns:115px minmax(0,1fr);gap:12px;align-items:center;margin:8px 0}.winControlRow label{margin:0;font-size:13px;color:var(--text)}.winControlRow select{border-radius:3px;padding:6px 8px;min-width:0}.winHelp{font-size:13px;line-height:1.55;margin:18px 0 2px;color:var(--text)}
+
+/* Modals, Toast, Screensaver */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;padding:18px;z-index:30}
+.modal.open{display:flex}.modalBox{width:min(560px,100%);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:22px;max-height:90vh;overflow:auto}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--accent);color:var(--accentText);padding:12px 15px;border-radius:12px;display:none;z-index:120;transition:transform .35s ease,opacity .35s ease}.toast.toast-out{transform:translateX(140%);opacity:0}
+.screensaver{position:fixed;inset:0;z-index:80;background:var(--bg);color:var(--text);display:none;align-items:center;justify-content:center;padding:5vw}.screensaver.open{display:flex}
+.screensaverPanel{position:relative;overflow:hidden;isolation:isolate;width:min(1000px,90vw);height:min(620px,78vh);border:1px solid var(--line);border-radius:24px;display:flex;align-items:center;justify-content:center;background:var(--panel);font-size:clamp(36px,7vw,92px);letter-spacing:-.06em;font-weight:650}
+.screensaverPanel button{position:absolute;right:26px;bottom:26px;z-index:3;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:50%;width:72px;height:72px;display:inline-flex;align-items:center;justify-content:center;font-size:32px}
+.ssContent{position:relative;z-index:2;max-width:82%}.ssEyebrow{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}.ssBig{display:block}
+.targetModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0 10px}.targetMode{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:10px 8px;font:inherit;font-size:13px}.targetMode.active{background:var(--accent);color:var(--accentText);border-color:var(--accent)}.targetChoice{margin-top:5px}.targetHint{font-size:11px;color:var(--muted);margin-top:5px}
+
+/* 4.png — 6-stage morphing pill loader with diagonal sheen revealing "hours" */
+.loadingScreen{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg);color:var(--text);transition:opacity .25s,visibility .25s}
+.loadingScreen.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.hoursPillLoader{position:relative;width:184px;height:112px;border:2.5px solid var(--text);border-radius:56px;display:grid;place-items:center;overflow:hidden;background:var(--panel);animation:hoursPillMorph 1.9s cubic-bezier(.45,.05,.55,.95) infinite}
+.hoursPillWord{font-size:30px;font-weight:800;letter-spacing:-1.4px;position:relative;z-index:2;animation:hoursWordPulse 1.9s ease-in-out infinite}
+.hoursPillSheen{position:absolute;inset:-40%;z-index:1;pointer-events:none;background:repeating-linear-gradient(-55deg,transparent 0 14px,var(--line) 14px 18px,transparent 18px 34px);opacity:.65;animation:hoursSheenMove 1.9s linear infinite}
+@keyframes hoursPillMorph{
+  0%,100%{width:176px;height:108px;border-radius:42px}
+  20%{width:184px;height:106px;border-radius:64px}
+  42%{width:170px;height:112px;border-radius:56px}
+  62%{width:210px;height:122px;border-radius:70px}
+  80%{width:118px;height:118px;border-radius:50%}
+  92%{width:84px;height:118px;border-radius:48px}
+}
+@keyframes hoursSheenMove{
+  0%{transform:translateX(-65%);opacity:0}
+  18%{opacity:.75}
+  50%{transform:translateX(0%);opacity:.85}
+  65%{opacity:.15}
+  82%{transform:translateX(45%);opacity:.75}
+  100%{transform:translateX(75%);opacity:0}
+}
+@keyframes hoursWordPulse{
+  0%,35%{opacity:0;transform:scale(.88)}
+  52%,70%{opacity:1;transform:scale(1)}
+  82%,100%{opacity:0;transform:scale(.9)}
+}
+
+@media(max-width:920px){
+  .entryFrame{grid-template-columns:1fr;min-height:auto}
+  .editGoalsLayout,.viewGoalsLayout{grid-template-columns:1fr}
+  .braindumpScroll{height:210px}
+  .goalColumns{grid-template-columns:1fr}
+  .settingsGrid,.grid,.grid3,.winFormatGrid{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .app{padding:16px 13px 56px}
+  .entryFrame{padding:20px}
+  .timerRunBottom,.etaGrid,.timerSelects{grid-template-columns:1fr}
+  .goalHeaderRow{grid-template-columns:26px minmax(0,1fr) 68px auto}
+  .subList{margin-left:14px}
+  .winControlRow{grid-template-columns:1fr;gap:4px}
+  .winExampleRow{grid-template-columns:100px minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <main id="view"></main>
+</div>
+
+<div class="modal" id="modal"><div class="modalBox" id="modalBox"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="screensaver" id="screensaver" onclick="if(event.target.id==='screensaver')closeScreensaver()">
+  <div class="screensaverPanel">
+    <div class="ssContent" id="screensaverContent"></div>
+    <button aria-label="Return to HOURS" onclick="closeScreensaver()">→</button>
+  </div>
+</div>
+<div class="loadingScreen" id="loadingScreen">
+  <div class="hoursPillLoader" aria-label="Loading hours.">
+    <span class="hoursPillSheen"></span>
+    <span class="hoursPillWord">hours</span>
+  </div>
+</div>
+
+<script>
+const defaultState=()=>({
+  pursuits:[],
+  entries:[],
+  active:null,
+  braindump:"",
+  goalViewMode:"custom",
+  themeMode:"fixed",
+  theme:"dark",
+  wishfulDefault:8,
+  pursuitSort:"custom",
+  weekendMode:false,
+  timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC"),
+  timeFormat:"12h",
+  dateFormat:"windows-short",
+  shortDateFormat:"MMM d, yyyy",
+  longDateFormat:"dddd - MMMM d, yyyy",
+  shortTimeFormat:"HH:mm",
+  longTimeFormat:"HH:mm:ss",
+  amSymbol:"AM",
+  pmSymbol:"PM",
+  titleCaseTasks:false
+});
+
+let state=defaultState();
+let currentPage="entry";
+let timerFlow={step:"a",pursuitId:"",categoryId:""};
+let timerInterval=null;
+let saveQueue=Promise.resolve();
+let braindumpSaveTimer=null;
+
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+
+function normalizeLoadedState(raw){
+  const base=defaultState();
+  const s=Object.assign(base,raw||{});
+  if(!Array.isArray(s.pursuits))s.pursuits=[];
+  if(!Array.isArray(s.entries))s.entries=[];
+  if(typeof s.braindump!=="string")s.braindump="";
+  if(s.goalViewMode!=="reasonable")s.goalViewMode="custom";
+  if(s.theme==="system"){s.themeMode="timed";s.theme="dark";}
+  if(s.themeMode!=="timed"&&s.themeMode!=="fixed")s.themeMode="fixed";
+  return s;
+}
+
+function persist(){
+  const snapshot=JSON.parse(JSON.stringify(state));
+  window.__hoursSaving=true;
+  saveQueue=saveQueue.then(async()=>{
+    const r=await fetch("/api/state",{method:"PUT",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify(snapshot),cache:"no-store"});
+    if(r.status===401){location.replace("/landing.html");throw new Error("session expired")}
+    if(!r.ok){let msg="save failed";try{const j=await r.json();msg=j.error||msg}catch{}throw new Error(msg)}
+  });
+  return saveQueue.then(()=>{window.__hoursLastRemote=JSON.stringify(snapshot);window.__hoursSaving=false;}).catch(e=>{window.__hoursSaving=false;console.error(e);showToast(e.message||"Could not save changes.");throw e});
+}
+
+function uid(){return crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2)}
+function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function secFmt(sec){sec=Math.max(0,Math.floor(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function human(sec){sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);if(h)return `${h}h ${m}m`;if(m)return `${m}m`;return `${sec}s`}
+function fmtHrsShort(h){const n=Number(h)||0;return Number.isInteger(n)?`${n} hrs`:`${Number(n.toFixed(1))} hrs`}
+function zone(){return state.timeZone||Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC"}
+
+function formatWindowsPattern(ms,pattern,kind){
+  const d=new Date(ms), z=zone();
+  const parts=new Intl.DateTimeFormat(undefined,{timeZone:z,year:"numeric",month:"numeric",day:"numeric",weekday:"long",hour:"numeric",minute:"numeric",second:"numeric",hour12:false}).formatToParts(d);
+  const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+  const monthShort=new Intl.DateTimeFormat(undefined,{timeZone:z,month:"short"}).format(d), monthLong=new Intl.DateTimeFormat(undefined,{timeZone:z,month:"long"}).format(d);
+  const weekdayShort=new Intl.DateTimeFormat(undefined,{timeZone:z,weekday:"short"}).format(d), weekdayLong=new Intl.DateTimeFormat(undefined,{timeZone:z,weekday:"long"}).format(d);
+  const hour24=Number(p.hour)%24, hour12=hour24%12||12, am=hour24<12;
+  const vals={yyyy:p.year,yy:p.year.slice(-2),MMMM:monthLong,MMM:monthShort,MM:String(p.month).padStart(2,"0"),M:String(Number(p.month)),dddd:weekdayLong,ddd:weekdayShort,dd:String(p.day).padStart(2,"0"),d:String(Number(p.day)),HH:String(hour24).padStart(2,"0"),H:String(hour24),hh:String(hour12).padStart(2,"0"),h:String(hour12),mm:String(p.minute).padStart(2,"0"),m:String(Number(p.minute)),ss:String(p.second).padStart(2,"0"),s:String(Number(p.second)),tt:am?(state.amSymbol||"AM"):(state.pmSymbol||"PM")};
+  const tokens=kind==="date"?/yyyy|dddd|ddd|dd|d|MMMM|MMM|MM|M|yy/g:/HH|H|hh|h|mm|m|ss|s|tt/g;
+  return pattern.replace(tokens,t=>vals[t]??t);
+}
+function dateOnly(ms){const fmt=state.shortDateFormat||({"dd/MM/yyyy":"dd/MM/yyyy","MM/dd/yyyy":"MM/dd/yyyy","yyyy-MM-dd":"yyyy-MM-dd","dddd, d MMMM yyyy":"dddd, d MMMM yyyy"}[state.dateFormat]||"MMM d, yyyy");return formatWindowsPattern(ms,fmt,"date")}
+function timeOnly(ms){return formatWindowsPattern(ms,state.shortTimeFormat||(state.timeFormat==="24h"?"HH:mm":"h:mm tt"),"time")}
+function dateTime(ms){return `${dateOnly(ms)} ${timeOnly(ms)}`}
+function inputDateNow(){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:zone(),year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const m=Object.fromEntries(parts.map(x=>[x.type,x.value]));return `${m.year}-${m.month}-${m.day}`}
+
+function tzOffset(z,ms=Date.now()){
+  try{
+    const parts=new Intl.DateTimeFormat("en-US",{timeZone:z,timeZoneName:"longOffset",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date(ms));
+    const v=parts.find(x=>x.type==="timeZoneName")?.value||"GMT";
+    const m=v.match(/GMT([+-])(\d{2}):(\d{2})/);
+    if(!m)return v==="GMT"?"UTC+00:00":v.replace("GMT","UTC");
+    return `UTC${m[1]}${m[2]}:${m[3]}`;
+  }catch{return "UTC+00:00"}
+}
+function tzLabel(z){return `(${tzOffset(z)}) ${z}`}
+function tzOptions(){
+  const zones=Intl.supportedValuesOf?Intl.supportedValuesOf("timeZone"):["UTC","Asia/Kolkata","America/New_York","America/Los_Angeles","Europe/London","Europe/Berlin","Asia/Tokyo","Asia/Singapore","Australia/Sydney"];
+  const current=zone();
+  if(!zones.includes(current))zones.unshift(current);
+  return zones.map(z=>`<option value="${esc(z)}" ${z===current?"selected":""}>${esc(tzLabel(z))}</option>`).join("");
+}
+
+async function internetNow(){try{const r=await fetch("/api/time",{cache:"no-store"});const j=await r.json();if(r.ok&&Number.isFinite(j.now))return j.now}catch{}return Date.now()}
+function hours(sec){return sec/3600}
+function pfind(id){return state.pursuits.find(p=>p.id===id)}
+function cfind(pid,id){return pfind(pid)?.categories?.find(c=>c.id===id)}
+function total(pid,cid=null){return state.entries.filter(e=>e.pursuitId===pid&&(!cid||e.categoryId===cid)).reduce((a,e)=>a+e.duration,0)}
+function allTotal(){return state.entries.reduce((a,e)=>a+e.duration,0)}
+function activePursuits(){return state.pursuits.filter(p=>!p.archived&&!p.deletedAt)}
+function archivedPursuits(){return state.pursuits.filter(p=>p.archived&&!p.deletedAt)}
+function recyclePursuits(){return state.pursuits.filter(p=>p.deletedAt)}
+
+function showToast(t,life=2200){
+  const x=$("#toast");clearTimeout(showToast.t);
+  x.classList.remove("toast-out");x.textContent=t;x.style.display="block";x.offsetWidth;
+  showToast.t=setTimeout(()=>{x.classList.add("toast-out");setTimeout(()=>{x.style.display="none";x.classList.remove("toast-out")},360)},life);
+}
+
+const screensaverScenes=[
+  {tag:"A little, often.",html:"Put in<br>the hours."},
+  {tag:"No grand gestures required.",html:"Just show<br>up."},
+  {tag:"Time is the proof.",html:"Keep<br>going."},
+  {tag:"One session at a time.",html:"Make the<br>hours count."},
+  {tag:"Less planning. More doing.",html:"Start<br>where you are."},
+  {tag:"Your time adds up.",html:"Stay with<br>the work."}
+];
+let lastScreensaverScene=-1;
+function openScreensaver(){
+  let n=Math.floor(Math.random()*screensaverScenes.length);
+  if(n===lastScreensaverScene)n=(n+1+Math.floor(Math.random()*(screensaverScenes.length-1)))%screensaverScenes.length;
+  lastScreensaverScene=n;
+  const scene=screensaverScenes[n];
+  $("#screensaverContent").innerHTML=`<span class="ssEyebrow">${scene.tag}</span><span class="ssBig">${scene.html}</span>`;
+  $("#screensaver").classList.add("open");
+}
+function closeScreensaver(){$("#screensaver").classList.remove("open")}
+
+function titleCaseTask(value){
+  return value.toLocaleLowerCase().replace(/\b([a-z])/g,m=>m.toLocaleUpperCase()).replace(/\b(a|an|the|and|but|or|nor|for|so|yet|as|at|by|in|of|on|per|to|up|via|with|from|into|onto|over|under|while)\b/gi,(m,word,offset)=>offset===0?m[0].toUpperCase()+m.slice(1).toLowerCase():m.toLowerCase());
+}
+
+function openModal(html){$("#modalBox").innerHTML=html;$("#modal").classList.add("open")}
+function closeModal(){$("#modal").classList.remove("open")}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+
+function showLoading(ms){
+  const el=$("#loadingScreen");if(!el)return;
+  el.classList.remove("hidden");
+  clearTimeout(window.__hoursLoadingTimer);
+  if(Number.isFinite(ms)&&ms>0)window.__hoursLoadingTimer=setTimeout(()=>el.classList.add("hidden"),ms);
+}
+
+function go(page,opts={}){
+  if(page==="timer"){
+    if(state.active){
+      timerFlow={step:"c",pursuitId:state.active.pursuitId,categoryId:state.active.categoryId||""};
+    }else{
+      timerFlow={step:opts.step||"a",pursuitId:opts.pursuitId||"",categoryId:opts.categoryId||""};
+    }
+  }
+  currentPage=page;
+  render();
+  if(!opts.noLoader)showLoading(260);
+}
+
+function onBraindumpInput(val){
+  state.braindump=val;
+  clearTimeout(braindumpSaveTimer);
+  braindumpSaveTimer=setTimeout(()=>persist(),500);
+}
+function flushBraindump(val){
+  if(typeof val==="string")state.braindump=val;
+  clearTimeout(braindumpSaveTimer);
+  persist();
+}
+
+function applyTheme(){
+  let t=state.theme||"dark";
+  if(state.themeMode==="timed"||t==="system"){
+    const hour=Number(new Intl.DateTimeFormat("en-US",{timeZone:zone(),hour:"2-digit",hourCycle:"h23"}).format(new Date()));
+    t=(hour>=18||hour<6)?"dark":"light";
+  }
+  document.body.className=t==="light"?"":t;
+}
+setInterval(()=>{if(state.themeMode==="timed")applyTheme()},60000);
+
+function cleanupRecycleBin(){
+  const cutoff=Date.now()-14*86400000;
+  const doomed=state.pursuits.filter(p=>p.deletedAt&&p.deletedAt<=cutoff).map(p=>p.id);
+  if(!doomed.length)return false;
+  state.entries=state.entries.filter(e=>!doomed.includes(e.pursuitId));
+  state.pursuits=state.pursuits.filter(p=>!doomed.includes(p.id));
+  persist();
+  return true;
+}
+
+async function boot(){
+  showLoading();
+  try{
+    const r=await fetch("/api/auth/me",{credentials:"include"});
+    if(r.ok){
+      const me=await r.json();
+      window.__hoursGuest=false;
+      window.__hoursEmail=me.user?.email||"";
+      const st=await fetch("/api/state",{credentials:"include",cache:"no-store"});
+      if(!st.ok)throw new Error("state unavailable");
+      state=normalizeLoadedState(await st.json());
+      window.__hoursLastRemote=JSON.stringify(state);
+      cleanupRecycleBin();
+      render();
+      connectRealtime();
+      showLoading(220);
+      return;
+    }
+    const g=await fetch("/api/guest",{credentials:"include",cache:"no-store"});
+    if(!g.ok){location.replace("/landing.html");return}
+    const gj=await g.json();
+    window.__hoursGuest=true;
+    state=normalizeLoadedState(gj.state);
+    window.__hoursLastRemote=JSON.stringify(state);
+    cleanupRecycleBin();
+    render();
+    connectRealtime();
+    showLoading(220);
+  }catch(e){
+    console.error(e);
+    location.replace("/landing.html");
+  }
+}
+
+function isUserTyping(){
+  const el=document.activeElement;
+  return !!(el&&["INPUT","TEXTAREA","SELECT"].includes(el.tagName));
+}
+
+function connectRealtime(){
+  if(window.__hoursEvents)window.__hoursEvents.close();
+  const es=new EventSource("/api/events");
+  window.__hoursEvents=es;
+  es.addEventListener("state",async()=>{
+    if(window.__hoursSaving||isUserTyping())return;
+    const r=await fetch("/api/state",{credentials:"include",cache:"no-store"});
+    if(r.ok){state=normalizeLoadedState(await r.json());window.__hoursLastRemote=JSON.stringify(state);render()}
+  });
+  es.onerror=()=>{};
+  if(window.__hoursPoll)clearInterval(window.__hoursPoll);
+  let lastSync=0;
+  window.__hoursPoll=setInterval(async()=>{
+    if(document.hidden||window.__hoursSaving||isUserTyping())return;
+    try{
+      const r=await fetch("/api/state",{credentials:"include",cache:"no-store"});
+      if(!r.ok)return;
+      const next=normalizeLoadedState(await r.json());
+      const stamp=JSON.stringify(next);
+      if(stamp!==window.__hoursLastRemote&&Date.now()-lastSync>1500){
+        window.__hoursLastRemote=stamp;lastSync=Date.now();
+        state=next;render();
+      }
+    }catch{}
+  },2500);
+}
+
+/* =========================================================
+   PAGE 1: ENTRY SCREEN (1.png)
+   ========================================================= */
+function entryPage(){
+  const active=state.active;
+  const runText=active?`<span class="liveBadge" id="entryLiveBadge">${secFmt(timerElapsed(active))}</span>`:"";
+  return `
+  <section class="entryFrame">
+    <div class="entryLeft">
+      <label class="entryLabel" for="entryBraindump">Enter braindump</label>
+      <textarea id="entryBraindump" class="braindumpBox" placeholder="Dump everything on your mind here. It stays right here until you act on it…" oninput="onBraindumpInput(this.value)" onblur="flushBraindump(this.value)">${esc(state.braindump||"")}</textarea>
+      <div class="entryBrandRow">
+        <span class="entryLogo">hours.</span>
+        <button type="button" class="jsuPipeBtn" onclick="openJSUModal()" title="Just Show Up">JSU</button>
+      </div>
+    </div>
+    <div class="entryRight">
+      <div class="entryNavStack">
+        <button class="entryPillBtn" onclick="go('edit-goals')">edit goals</button>
+        <button class="entryPillBtn" onclick="go('view-goals')">view goals</button>
+        <button class="entryPillBtn ${active?'runningPill':''}" onclick="go('timer')">start a timer ${runText}</button>
+        <button class="entryPillBtn" onclick="go('settings')">settings</button>
+      </div>
+      <div class="jsuMantra">
+        <strong>JUST SHOW UP</strong>
+        <span>Don't need to be award-winning</span>
+        <span>Just need to put in the hours</span>
+        <span>Just need to NOT quit</span>
+      </div>
+    </div>
+  </section>
+  <div class="entryFooterLinks">
+    <button class="linkBtn" onclick="go('history')">History (${state.entries.length})</button>
+    <button class="linkBtn" onclick="go('analytics')">Analytics</button>
+    <button class="linkBtn" onclick="go('archived')">Archived</button>
+    <button class="linkBtn" onclick="openScreensaver()">Turn off</button>
+  </div>`;
+}
+
+function lastShowedUp(pid,cid=null){
+  const es=state.entries.filter(e=>e.pursuitId===pid&&(!cid||e.categoryId===cid));
+  return es.length?Math.max(...es.map(e=>e.start)):0;
+}
+function openJSUModal(){
+  const now=Date.now(), items=[];
+  for(const p of activePursuits()){
+    const last=lastShowedUp(p.id);
+    if(!last||now-last>=3*86400000)items.push({name:p.name,type:"Goal",last,pid:p.id,cid:null});
+    for(const c of (p.categories||[]).filter(c=>!c.archived)){
+      const cl=lastShowedUp(p.id,c.id);
+      if(!cl||now-cl>=3*86400000)items.push({name:p.name+" · "+c.name,type:"Action",last:cl,pid:p.id,cid:c.id});
+    }
+  }
+  openModal(`
+    <div class="row"><h2>JUST SHOW UP · JSU</h2><button class="ghost" onclick="closeModal()">×</button></div>
+    <p class="muted small">No time logged yet, or 3+ days since you last showed up.</p>
+    <div style="margin-top:12px">
+      ${items.map(x=>`<div class="jsuItem row"><div><b>${esc(x.name)}</b><div class="muted small">${x.type} · ${x.last?'Last logged '+dateOnly(x.last):'No time logged yet'}</div></div><button class="primary" onclick="closeModal();quickStartDirect('${x.pid}','${x.cid||''}')">SHOW UP</button></div>`).join("")||'<div class="muted">You have shown up recently for every active goal and action.</div>'}
+    </div>
+  `);
+}
+
+/* =========================================================
+   PAGE 2: EDIT GOALS (2.png) — Everything Reorderable
+   ========================================================= */
+function editGoalsPage(){
+  const ps=activePursuits();
+  return `
+  <section>
+    <div class="screenTop">
+      <div class="screenTopLeft">
+        <button class="circleBtn" aria-label="Back to entry screen" onclick="go('entry')">←</button>
+        <span class="pillHeading">edit goals</span>
+      </div>
+      <div class="actions" style="margin:0">
+        <button class="primary" onclick="addGoalInline()">+ New Goal</button>
+      </div>
+    </div>
+
+    <div class="editGoalsLayout">
+      <div class="braindumpSide">
+        <h3 class="braindumpSideTitle">braindump</h3>
+        <textarea class="braindumpScroll" placeholder="Your braindump stays here while you organize goals…" oninput="onBraindumpInput(this.value)" onblur="flushBraindump(this.value)">${esc(state.braindump||"")}</textarea>
+      </div>
+
+      <div class="goalsEditorPanel" id="goalsEditorPanel">
+        ${ps.length?ps.map((p,idx)=>renderEditGoalBlock(p,idx,ps.length)).join(""):`<div class="empty">No goals yet.<br><br><button class="primary" onclick="addGoalInline()">+ Add your first goal</button></div>`}
+      </div>
+    </div>
+
+    <div class="editGoalsNote">
+      <p>give main (not sub) goals 10 hours if unsure, 100 hours if you wanna stop being a noob.</p>
+      <p>1000 hours once you finish 100 hours. 10000 hours after that. But first reach a 100 hours.</p>
+    </div>
+  </section>`;
+}
+
+function renderEditGoalBlock(p,idx,totalGoals){
+  const subs=(p.categories||[]).filter(c=>!c.archived);
+  return `
+  <div class="goalBlock" draggable="true" data-drag-type="goal" data-goal-id="${esc(p.id)}">
+    <div class="goalHeaderRow">
+      <div class="dragBox" title="Drag to reorder goal">⠿</div>
+      <input type="text" value="${esc(p.name)}" placeholder="Goal name" onchange="renameGoalInline('${p.id}',this.value)">
+      <input type="number" class="hrsCircle" min="0" step="1" value="${p.target||''}" placeholder="100" title="Goal target hours" onchange="setGoalTargetInline('${p.id}',this.value)">
+      <div class="miniBtns">
+        <button class="miniBtn" title="Add sub-task" onclick="addSubInline('${p.id}')">+ sub</button>
+        <button class="miniBtn" title="Move goal up" ${idx===0?"disabled":""} onclick="moveGoal('${p.id}',-1)">↑</button>
+        <button class="miniBtn" title="Move goal down" ${idx===totalGoals-1?"disabled":""} onclick="moveGoal('${p.id}',1)">↓</button>
+        <button class="miniBtn" title="More options" onclick="editPursuit('${p.id}')">⋯</button>
+      </div>
+    </div>
+    <div class="subList" data-sublist-goal="${esc(p.id)}">
+      ${subs.map((c,sidx)=>`
+        <div class="subRow" draggable="true" data-drag-type="sub" data-goal-id="${esc(p.id)}" data-sub-id="${esc(c.id)}">
+          <div class="dragBox" title="Drag to reorder sub-task (even across goals)">⠿</div>
+          <input type="text" value="${esc(c.name)}" placeholder="Sub-task / autistic action" onchange="renameSubInline('${p.id}','${c.id}',this.value)">
+          <input type="number" class="hrsCircle" min="0" step="0.5" value="${c.target||''}" placeholder="10" title="Sub-task target hours" onchange="setSubTargetInline('${p.id}','${c.id}',this.value)">
+          <div class="miniBtns">
+            <button class="miniBtn" title="Move up" ${sidx===0?"disabled":""} onclick="moveSub('${p.id}','${c.id}',-1)">↑</button>
+            <button class="miniBtn" title="Move down" ${sidx===subs.length-1?"disabled":""} onclick="moveSub('${p.id}','${c.id}',1)">↓</button>
+            <button class="miniBtn" title="Archive sub-task" onclick="archiveSubInline('${p.id}','${c.id}')">×</button>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  </div>`;
+}
+
+function addGoalInline(){
+  const g={id:uid(),name:"New Goal",description:"",target:100,wishful:state.wishfulDefault||8,categories:[],archived:false,createdAt:Date.now()};
+  state.pursuits.push(g);
+  persist();render();
+  const inp=document.querySelector(`.goalBlock[data-goal-id="${g.id}"] .goalHeaderRow input[type="text"]`);
+  if(inp){inp.focus();inp.select();}
+}
+function addSubInline(pid){
+  const p=pfind(pid);if(!p)return;
+  if(!Array.isArray(p.categories))p.categories=[];
+  const c={id:uid(),name:"New Sub Task",target:10,archived:false,createdAt:Date.now()};
+  p.categories.push(c);
+  persist();render();
+  const inp=document.querySelector(`.subRow[data-sub-id="${c.id}"] input[type="text"]`);
+  if(inp){inp.focus();inp.select();}
+}
+function renameGoalInline(pid,val){
+  const p=pfind(pid);if(!p)return;
+  const clean=val.trim();if(clean)p.name=clean;
+  persist();
+}
+function setGoalTargetInline(pid,val){
+  const p=pfind(pid);if(!p)return;
+  p.target=Math.max(0,Number(val)||0);
+  persist();
+}
+function renameSubInline(pid,cid,val){
+  const c=cfind(pid,cid);if(!c)return;
+  let clean=val.trim();
+  if(clean){
+    if(state.titleCaseTasks)clean=titleCaseTask(clean);
+    c.name=clean;
+    persist();
+  }
+}
+function setSubTargetInline(pid,cid,val){
+  const c=cfind(pid,cid);if(!c)return;
+  c.target=Math.max(0,Number(val)||0);
+  persist();
+}
+function archiveSubInline(pid,cid){
+  const c=cfind(pid,cid);if(!c)return;
+  c.archived=true;persist();render();showToast("Sub-task removed.");
+}
+function moveGoal(pid,dir){
+  const active=activePursuits();
+  const idx=active.findIndex(p=>p.id===pid);
+  const swapIdx=idx+dir;
+  if(idx<0||swapIdx<0||swapIdx>=active.length)return;
+  const aId=active[idx].id, bId=active[swapIdx].id;
+  const iA=state.pursuits.findIndex(p=>p.id===aId), iB=state.pursuits.findIndex(p=>p.id===bId);
+  [state.pursuits[iA],state.pursuits[iB]]=[state.pursuits[iB],state.pursuits[iA]];
+  state.pursuitSort="custom";
+  persist();render();
+}
+function moveSub(pid,cid,dir){
+  const p=pfind(pid);if(!p)return;
+  const subs=p.categories.filter(c=>!c.archived);
+  const idx=subs.findIndex(c=>c.id===cid);
+  const swapIdx=idx+dir;
+  if(idx<0||swapIdx<0||swapIdx>=subs.length)return;
+  const iA=p.categories.findIndex(c=>c.id===subs[idx].id);
+  const iB=p.categories.findIndex(c=>c.id===subs[swapIdx].id);
+  [p.categories[iA],p.categories[iB]]=[p.categories[iB],p.categories[iA]];
+  persist();render();
+}
+
+function bindEditGoalsDnD(){
+  const panel=$("#goalsEditorPanel");if(!panel)return;
+  let dragInfo=null;
+
+  panel.querySelectorAll(".goalBlock").forEach(block=>{
+    block.addEventListener("dragstart",e=>{
+      if(e.target.closest(".subRow"))return;
+      if(["INPUT","BUTTON","TEXTAREA","SELECT"].includes(e.target.tagName)){e.preventDefault();return}
+      dragInfo={type:"goal",goalId:block.dataset.goalId};
+      block.classList.add("dragging");
+      e.dataTransfer.effectAllowed="move";
+      e.dataTransfer.setData("text/plain","goal:"+dragInfo.goalId);
+    });
+    block.addEventListener("dragend",()=>{
+      dragInfo=null;
+      panel.querySelectorAll(".dragging,.dragOver").forEach(el=>el.classList.remove("dragging","dragOver"));
+    });
+    block.addEventListener("dragover",e=>{
+      if(!dragInfo)return;
+      e.preventDefault();
+      if(dragInfo.type==="goal"&&dragInfo.goalId!==block.dataset.goalId){
+        block.classList.add("dragOver");
+      }else if(dragInfo.type==="sub"&&!e.target.closest(".subRow")){
+        block.classList.add("dragOver");
+      }
+    });
+    block.addEventListener("dragleave",e=>{
+      if(!block.contains(e.relatedTarget))block.classList.remove("dragOver");
+    });
+    block.addEventListener("drop",e=>{
+      if(!dragInfo)return;
+      e.preventDefault();
+      block.classList.remove("dragOver");
+      if(dragInfo.type==="goal"){
+        const fromId=dragInfo.goalId, toId=block.dataset.goalId;
+        if(!fromId||!toId||fromId===toId)return;
+        const fromIdx=state.pursuits.findIndex(p=>p.id===fromId);
+        if(fromIdx<0)return;
+        const [item]=state.pursuits.splice(fromIdx,1);
+        const toIdx=state.pursuits.findIndex(p=>p.id===toId);
+        state.pursuits.splice(toIdx,0,item);
+        state.pursuitSort="custom";
+        persist();render();showToast("Goal order saved.");
+      }else if(dragInfo.type==="sub"&&!e.target.closest(".subRow")){
+        // Dropped sub-task onto a goal block header -> move to end of that goal
+        moveSubAcross(dragInfo.goalId,dragInfo.subId,block.dataset.goalId,null);
+      }
+    });
+  });
+
+  panel.querySelectorAll(".subRow").forEach(row=>{
+    row.addEventListener("dragstart",e=>{
+      if(["INPUT","BUTTON","TEXTAREA","SELECT"].includes(e.target.tagName)){e.preventDefault();return}
+      e.stopPropagation();
+      dragInfo={type:"sub",goalId:row.dataset.goalId,subId:row.dataset.subId};
+      row.classList.add("dragging");
+      e.dataTransfer.effectAllowed="move";
+      e.dataTransfer.setData("text/plain","sub:"+dragInfo.subId);
+    });
+    row.addEventListener("dragend",()=>{
+      dragInfo=null;
+      panel.querySelectorAll(".dragging,.dragOver").forEach(el=>el.classList.remove("dragging","dragOver"));
+    });
+    row.addEventListener("dragover",e=>{
+      if(!dragInfo||dragInfo.type!=="sub")return;
+      e.preventDefault();e.stopPropagation();
+      if(dragInfo.subId!==row.dataset.subId)row.classList.add("dragOver");
+    });
+    row.addEventListener("dragleave",()=>row.classList.remove("dragOver"));
+    row.addEventListener("drop",e=>{
+      if(!dragInfo||dragInfo.type!=="sub")return;
+      e.preventDefault();e.stopPropagation();
+      row.classList.remove("dragOver");
+      if(dragInfo.subId===row.dataset.subId)return;
+      moveSubAcross(dragInfo.goalId,dragInfo.subId,row.dataset.goalId,row.dataset.subId);
+    });
+  });
+}
+
+function moveSubAcross(fromGoalId,subId,toGoalId,beforeSubId){
+  const fromGoal=pfind(fromGoalId), toGoal=pfind(toGoalId);
+  if(!fromGoal||!toGoal)return;
+  const fromIdx=fromGoal.categories.findIndex(c=>c.id===subId);
+  if(fromIdx<0)return;
+  const [sub]=fromGoal.categories.splice(fromIdx,1);
+  if(fromGoalId!==toGoalId){
+    // Keep historical entries linked to this sub-task aligned with its new goal
+    state.entries.forEach(e=>{if(e.pursuitId===fromGoalId&&e.categoryId===subId)e.pursuitId=toGoalId;});
+  }
+  if(beforeSubId){
+    const toIdx=toGoal.categories.findIndex(c=>c.id===beforeSubId);
+    if(toIdx>=0)toGoal.categories.splice(toIdx,0,sub);
+    else toGoal.categories.push(sub);
+  }else{
+    toGoal.categories.push(sub);
+  }
+  persist();render();showToast("Sub-task order saved.");
+}
+
+/* =========================================================
+   PAGE 3: VIEW GOALS (3.png) — Custom Order vs Reasonable
+   ========================================================= */
+function setGoalViewMode(mode){
+  state.goalViewMode=mode==="reasonable"?"reasonable":"custom";
+  persist();render();
+}
+
+function estimateGoalCardHeight(p){
+  const subs=(p.categories||[]).filter(c=>!c.archived).length;
+  const titleLines=Math.max(1,Math.ceil((p.name||"").length/18));
+  return 125 + titleLines*28 + subs*40;
+}
+
+function packGoalsIntoColumns(ps,mode,numCols=2){
+  const indexed=ps.map((p,i)=>({p,num:i+1,h:estimateGoalCardHeight(p)}));
+  const cols=Array.from({length:numCols},()=>({items:[],height:0}));
+  if(mode==="reasonable"){
+    // Algorithmically sane rectangle fitting (First-Fit Decreasing by height into shortest column)
+    const sorted=[...indexed].sort((a,b)=>b.h-a.h);
+    for(const item of sorted){
+      let best=cols[0];
+      for(const col of cols){if(col.height<best.height)best=col;}
+      best.items.push(item);
+      best.height+=item.h;
+    }
+  }else{
+    // Custom Order: strictly preserve user's card order left-to-right
+    indexed.forEach((item,idx)=>{
+      cols[idx%numCols].items.push(item);
+    });
+  }
+  return cols;
+}
+
+function viewGoalsPage(){
+  const ps=activePursuits();
+  const mode=state.goalViewMode==="reasonable"?"reasonable":"custom";
+  const cols=packGoalsIntoColumns(ps,mode,2);
+
+  return `
+  <section>
+    <div class="screenTop">
+      <div class="screenTopLeft">
+        <button class="circleBtn" aria-label="Back to entry screen" onclick="go('entry')">←</button>
+        <h1 class="plainHeading">VIEW GOALS</h1>
+      </div>
+      <div class="actions" style="margin:0">
+        <button class="ghost" onclick="go('edit-goals')">Edit goals</button>
+        <button class="primary" onclick="manualPicker()">+ Add manual time</button>
+      </div>
+    </div>
+
+    <div class="modeToggleWrap">
+      <div class="modeToggle" role="tablist" aria-label="Goal layout mode">
+        <button role="tab" aria-selected="${mode==='custom'}" class="${mode==='custom'?'active':''}" onclick="setGoalViewMode('custom')">Custom Order</button>
+        <button role="tab" aria-selected="${mode==='reasonable'}" class="${mode==='reasonable'?'active':''}" onclick="setGoalViewMode('reasonable')">Reasonable</button>
+      </div>
+    </div>
+
+    <div class="viewGoalsLayout">
+      <div>
+        ${ps.length?`
+          <div class="goalColumns">
+            ${cols.map(col=>`
+              <div class="goalCol">
+                ${col.items.map(({p,num})=>renderViewGoalCard(p,num,ps.length)).join("")}
+              </div>
+            `).join("")}
+          </div>
+        `:`<div class="card empty">No goals yet.<br><br><button class="primary" onclick="go('edit-goals')">Create goals</button></div>`}
+      </div>
+
+      <aside class="braindumpSide">
+        <h3 class="braindumpSideTitle">Braindump</h3>
+        <textarea class="braindumpScroll" placeholder="Retained braindump…" oninput="onBraindumpInput(this.value)" onblur="flushBraindump(this.value)">${esc(state.braindump||"")}</textarea>
+      </aside>
+    </div>
+  </section>`;
+}
+
+function renderViewGoalCard(p,num,totalCount){
+  const t=total(p.id);
+  const target=p.target||0;
+  const pct=target?Math.min(100,(t/(target*3600))*100):0;
+  const subs=(p.categories||[]).filter(c=>!c.archived);
+
+  return `
+  <article class="goalCardWrap">
+    <div class="goalTab">${num} of ${totalCount}</div>
+    <div class="goalCard">
+      <div class="goalCardHead" onclick="openPursuit('${p.id}')" title="Open goal details">
+        <div class="goalCardName">${esc(p.name)}</div>
+        <div class="goalTargetBubble">${target?fmtHrsShort(target):human(t)}</div>
+      </div>
+
+      ${subs.length?`
+        <div class="goalSubItems">
+          ${subs.map(c=>{
+            const ct=total(p.id,c.id);
+            const hrsText=c.target?fmtHrsShort(c.target):human(ct);
+            return `<div class="goalSubItem" onclick="quickStartDirect('${p.id}','${c.id}')" title="Click to start timer for ${esc(c.name)}">
+              <span class="goalSubPill">${esc(c.name)}</span>
+              <span class="goalSubHrs">${hrsText}</span>
+            </div>`;
+          }).join("")}
+        </div>
+      `:`<div class="muted small">No sub-tasks yet.</div>`}
+
+      <div>
+        <div class="bar"><div class="fill ${pct>=100?'done':''}" style="width:${pct}%"></div></div>
+        <div class="goalProgressMeta">
+          <span>Completed ${target?pct.toFixed(0)+"%":"—"}</span>
+          <span>${human(t)}${target?" / "+target+"h":""}</span>
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+
+/* =========================================================
+   PAGE 4: START A TIMER (5.png — a -> b -> c)
+   ========================================================= */
+function timerPage(){
+  if(state.active){
+    timerFlow.step="c";
+    return timerStepC();
+  }
+  if(timerFlow.step==="b"&&timerFlow.pursuitId&&pfind(timerFlow.pursuitId)){
+    return timerStepB();
+  }
+  timerFlow.step="a";
+  return timerStepA();
+}
+
+function timerStepA(){
+  const ps=activePursuits();
+  return `
+  <section class="timerFlowCard">
+    <div class="screenTop" style="margin-bottom:10px">
+      <div class="screenTopLeft">
+        <button class="circleBtn" aria-label="Back to entry screen" onclick="go('entry')">←</button>
+        <span class="pillHeading">Start a Timer</span>
+      </div>
+    </div>
+
+    ${ps.length?`
+      <div class="timerStepPicker">
+        <select id="timerGoalSelect" class="timerBigSelect" onchange="timerFlow.pursuitId=this.value">
+          <option value="" ${!timerFlow.pursuitId?"selected":""} disabled>Dropdown list — select a goal</option>
+          ${ps.map(p=>`<option value="${p.id}" ${timerFlow.pursuitId===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}
+        </select>
+        <div class="timerArrows">
+          <button type="button" class="timerArrowBtn" aria-label="Previous goal" onclick="stepSelect('timerGoalSelect',-1)">∧</button>
+          <button type="button" class="timerArrowBtn" aria-label="Next goal" onclick="stepSelect('timerGoalSelect',1)">∨</button>
+        </div>
+      </div>
+      <div class="timerStepFoot">
+        <div class="timerStepPrompt">Select a Goal</div>
+        <button class="circleBtn" aria-label="Next step" onclick="timerNextToB()">→</button>
+      </div>
+    `:`<div class="empty">Create a goal first to start a timer.<br><br><button class="primary" onclick="go('edit-goals')">Edit goals</button></div>`}
+  </section>`;
+}
+
+function timerStepB(){
+  const p=pfind(timerFlow.pursuitId);
+  const subs=(p?.categories||[]).filter(c=>!c.archived);
+  return `
+  <section class="timerFlowCard">
+    <div class="screenTop" style="margin-bottom:10px">
+      <div class="screenTopLeft">
+        <button class="circleBtn" aria-label="Back to goal selection" onclick="timerFlow.step='a';render()">←</button>
+        <span class="pillHeading">Start a Timer</span>
+      </div>
+      <span class="pill">${esc(p.name)}</span>
+    </div>
+
+    <div class="timerStepPicker">
+      <select id="timerActionSelect" class="timerBigSelect" onchange="onTimerActionSelectChange(this)">
+        <option value="" ${!timerFlow.categoryId?"selected":""} disabled>Dropdown list — select an autistic action</option>
+        <option value="__general__" ${timerFlow.categoryId==="__general__"?"selected":""}>General / no action step</option>
+        ${subs.map(c=>`<option value="${c.id}" ${timerFlow.categoryId===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}
+        <option value="__add__">+ Add new autistic action…</option>
+      </select>
+      <div class="timerArrows">
+        <button type="button" class="timerArrowBtn" aria-label="Previous action" onclick="stepSelect('timerActionSelect',-1)">∧</button>
+        <button type="button" class="timerArrowBtn" aria-label="Next action" onclick="stepSelect('timerActionSelect',1)">∨</button>
+      </div>
+    </div>
+
+    <div class="timerStepFoot">
+      <div class="timerStepPrompt">Select an autistic action</div>
+      <button class="circleBtn" aria-label="Start timer" onclick="timerStartFromB()">→</button>
+    </div>
+  </section>`;
+}
+
+function timerStepC(){
+  const a=state.active;
+  const p=pfind(a.pursuitId);
+  const c=cfind(a.pursuitId,a.categoryId);
+  const fullAction=c?c.name:(p?p.name:"Active Session");
+  return `
+  <section class="timerRunCard">
+    <div class="row wrap">
+      <div class="screenTopLeft">
+        <button class="circleBtn" aria-label="Back to entry screen" onclick="go('entry')">←</button>
+        <span class="muted small">${esc(p?.name||"Goal")}${a.pausedAt?" · PAUSED":" · RUNNING"}</span>
+      </div>
+      <span class="muted small">Started ${dateTime(a.start)}</span>
+    </div>
+
+    <div class="timerActionBox" id="timerActionBox">
+      <div class="timerActionFit" id="timerActionFit">${esc(fullAction)}</div>
+    </div>
+
+    <div class="timerRunBottom">
+      <div class="timerClockBox">
+        <div id="liveTimer" class="timerDigits ${a.pausedAt?'':'running'}">${secFmt(timerElapsed(a))}</div>
+      </div>
+      <div class="timerRunBtns">
+        <button class="timerRunPill" onclick="togglePauseTimer()">${a.pausedAt?"RESUME TIMER":"PAUSE TIMER"}</button>
+        <button class="timerRunPill primaryPill" onclick="stopTimer()">STOP AND ADD TO HISTORY</button>
+        <button class="timerRunPill quitPill" onclick="quitTimer()">QUIT</button>
+      </div>
+    </div>
+  </section>`;
+}
+
+function stepSelect(id,delta){
+  const sel=$("#"+id);if(!sel)return;
+  const valid=[...sel.options].filter(o=>!o.disabled&&o.value!=="__add__");
+  if(!valid.length)return;
+  const curIdx=valid.findIndex(o=>o.value===sel.value);
+  let nextIdx;
+  if(curIdx<0)nextIdx=delta>0?0:valid.length-1;
+  else nextIdx=(curIdx+delta+valid.length)%valid.length;
+  sel.value=valid[nextIdx].value;
+  sel.dispatchEvent(new Event("change"));
+}
+
+function timerNextToB(){
+  const sel=$("#timerGoalSelect");
+  const pid=sel?.value||timerFlow.pursuitId;
+  if(!pid){showToast("Select a goal first.");return}
+  timerFlow.pursuitId=pid;
+  timerFlow.categoryId="";
+  timerFlow.step="b";
+  render();
+}
+
+function onTimerActionSelectChange(sel){
+  if(sel.value==="__add__"){
+    const name=prompt("New autistic action name:");
+    if(!name||!name.trim()){sel.value="";timerFlow.categoryId="";return}
+    const p=pfind(timerFlow.pursuitId);if(!p)return;
+    let clean=name.trim();if(state.titleCaseTasks)clean=titleCaseTask(clean);
+    const c={id:uid(),name:clean,target:10,archived:false,createdAt:Date.now()};
+    p.categories.push(c);
+    timerFlow.categoryId=c.id;
+    persist();render();showToast("Action added.");
+    return;
+  }
+  timerFlow.categoryId=sel.value;
+}
+
+async function timerStartFromB(){
+  if(state.active){go("timer");return}
+  const pid=timerFlow.pursuitId;
+  const rawCat=$("#timerActionSelect")?.value||timerFlow.categoryId;
+  if(!rawCat){showToast("Select an autistic action.");return}
+  const cid=rawCat==="__general__"?null:rawCat;
+  const now=await internetNow();
+  state.active={id:uid(),pursuitId:pid,categoryId:cid,start:now};
+  timerFlow.step="c";
+  persist();render();showToast("Timer started.");
+}
+
+async function quickStartDirect(pid,cid){
+  if(state.active){go("timer");showToast("A timer is already running.");return}
+  const now=await internetNow();
+  state.active={id:uid(),pursuitId:pid,categoryId:cid||null,start:now};
+  currentPage="timer";
+  timerFlow={step:"c",pursuitId:pid,categoryId:cid||""};
+  persist();render();showToast("Timer started.");
+}
+
+function fitTimerActionText(){
+  const box=$("#timerActionBox"), el=$("#timerActionFit");
+  if(!box||!el)return;
+  const maxW=box.clientWidth-44, maxH=box.clientHeight-34;
+  if(maxW<=0||maxH<=0)return;
+  let lo=14, hi=96, best=14;
+  while(lo<=hi){
+    const mid=Math.floor((lo+hi)/2);
+    el.style.fontSize=mid+"px";
+    if(el.scrollWidth<=maxW&&el.scrollHeight<=maxH){best=mid;lo=mid+1;}
+    else{hi=mid-1;}
+  }
+  el.style.fontSize=best+"px";
+}
+window.addEventListener("resize",fitTimerActionText);
+
+function timerElapsed(a){
+  return Math.max(0,(a.pausedAt?(a.pausedAt-a.start):(Date.now()-a.start))-(a.pausedTotal||0))/1000;
+}
+function togglePauseTimer(){
+  const a=state.active;if(!a)return;
+  if(a.pausedAt){
+    a.pausedTotal=(a.pausedTotal||0)+(Date.now()-a.pausedAt);
+    a.pausedAt=null;showToast("Timer resumed.");
+  }else{
+    a.pausedAt=Date.now();showToast("Timer paused.");
+  }
+  persist();render();
+}
+function startDisplayLoop(){
+  clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(!state.active)return;
+    const text=secFmt(timerElapsed(state.active));
+    const x=$("#liveTimer");if(x)x.textContent=text;
+    const b=$("#entryLiveBadge");if(b)b.textContent=text;
+  },250);
+}
+async function stopTimer(){
+  if(!state.active)return;
+  const a=state.active, end=await internetNow(), duration=Math.max(1,timerElapsed(a));
+  state.entries.push({id:a.id,pursuitId:a.pursuitId,categoryId:a.categoryId,start:a.start,end,duration,note:"",entryType:"timer",insertedAt:end});
+  state.active=null;
+  clearInterval(timerInterval);
+  persist();
+  go("entry",{noLoader:true});
+  showToast("Stopped and added to history.");
+}
+function quitTimer(){
+  if(!state.active)return;
+  if(!confirm("Quit timer without saving to history?"))return;
+  state.active=null;
+  clearInterval(timerInterval);
+  persist();
+  go("entry",{noLoader:true});
+  showToast("Timer discarded.");
+}
+
+/* =========================================================
+   PAGE 5: SETTINGS (6.png)
+   ========================================================= */
+function settingsPage(){
+  const isTimed=state.themeMode==="timed";
+  const themes=[
+    ["dark","Dark"],["light","Light"],["paper","Paper"],["midnight","Midnight"],
+    ["amoled","AMOLED"],["graphite","Graphite"],["terminal","Terminal"],["matrix","Matrix"],
+    ["typewriter","Typewriter"],["newspaper","Newspaper"],["brutalist","Brutalist"],
+    ["cyberpunk","Cyberpunk"],["frost","Frost"],["deep-blue","Deep Blue"]
+  ];
+  return `
+  <section>
+    <div class="screenTop">
+      <div class="screenTopLeft">
+        <button class="circleBtn" aria-label="Back to entry screen" onclick="go('entry')">←</button>
+        <h1 class="plainHeading">Settings</h1>
+      </div>
+    </div>
+
+    <div class="settingsGrid">
+      <!-- ACCOUNT -->
+      <div class="card">
+        <h2>ACCOUNT</h2>
+        ${window.__hoursGuest?`
+          <p class="muted small">You are using hours. in guest mode. Sync with an account to keep your data everywhere.</p>
+          <div class="actions"><button class="primary" onclick="claimGuest()">CREATE / SIGN IN TO SYNC</button></div>
+        `:`
+          <p class="muted small" style="margin:0 0 10px">Signed in as <b>${esc(window.__hoursEmail||"account")}</b></p>
+          <label for="changeEmailInput">Change Email</label>
+          <div class="row" style="gap:8px">
+            <input id="changeEmailInput" type="email" placeholder="new@example.com">
+            <button class="ghost" style="white-space:nowrap" onclick="changeAccountEmail()">Update</button>
+          </div>
+          <label for="accountPassword">Password</label>
+          <input id="accountPassword" type="password" autocomplete="new-password" placeholder="New password (8+ chars)">
+          <div class="actions">
+            <button class="ghost" onclick="setAccountPassword()">Set Password</button>
+            <button class="ghost" onclick="resetCurrentPassword()">Reset Password</button>
+            <button class="ghost" onclick="signOut()">Sign Out</button>
+          </div>
+          <div class="actions">
+            <button class="danger" onclick="deleteAccount()">Delete A/C</button>
+          </div>
+        `}
+      </div>
+
+      <!-- THEME (Fixed Theme vs Timed Themes) -->
+      <div class="card">
+        <h2>THEME</h2>
+        <label class="themeChoice ${!isTimed?'active':''}" onclick="setThemeMode('fixed')">
+          <input type="radio" name="themeMode" ${!isTimed?'checked':''} onchange="setThemeMode('fixed')">
+          <span><b>Fixed Theme</b></span>
+        </label>
+        <div style="margin:0 0 14px">
+          <select id="themeSelect" ${isTimed?'disabled':''} onchange="setTheme(this.value)">
+            ${themes.map(([v,lbl])=>`<option value="${v}" ${state.theme===v?'selected':''}>${lbl}</option>`).join("")}
+          </select>
+        </div>
+
+        <label class="themeChoice ${isTimed?'active':''}" onclick="setThemeMode('timed')">
+          <input type="radio" name="themeMode" ${isTimed?'checked':''} onchange="setThemeMode('timed')">
+          <span><b>Timed themes</b></span>
+        </label>
+        <p class="muted small" style="margin:4px 0 0">Automatically switches by local time: Light from 06:00 to 17:59, Dark from 18:00 to 05:59.</p>
+      </div>
+
+      <!-- DATE FORMAT (Short / Long as currently is) -->
+      <div class="card windowsFormats" style="grid-column:1/-1">
+        <h2>Date Format</h2>
+        <div class="winFormatGrid">
+          <fieldset class="winGroup">
+            <legend>Date</legend>
+            <fieldset class="winGroup winExample">
+              <legend>Example</legend>
+              <div class="winExampleRow"><span>Short date:</span><output>${esc(formatWindowsPattern(Date.now(),state.shortDateFormat||"MMM d, yyyy","date"))}</output></div>
+              <div class="winExampleRow"><span>Long date:</span><output>${esc(formatWindowsPattern(Date.now(),state.longDateFormat||"dddd - MMMM d, yyyy","date"))}</output></div>
+            </fieldset>
+            <div class="winControlRow"><label for="shortDateFormat">Short date:</label><select id="shortDateFormat" onchange="saveWindowsFormat('shortDateFormat',this.value)">${formatOptions(state.shortDateFormat||"MMM d, yyyy",[["M/d/yyyy","M/d/yyyy"],["MM/dd/yyyy","MM/dd/yyyy"],["dd/MM/yyyy","dd/MM/yyyy"],["dd-MM-yyyy","dd-MM-yyyy"],["yyyy-MM-dd","yyyy-MM-dd"],["MMM d, yyyy","MMM d, yyyy"],["d MMM yyyy","d MMM yyyy"]])}</select></div>
+            <div class="winControlRow"><label for="longDateFormat">Long date:</label><select id="longDateFormat" onchange="saveWindowsFormat('longDateFormat',this.value)">${formatOptions(state.longDateFormat||"dddd - MMMM d, yyyy",[["dddd, MMMM d, yyyy","dddd, MMMM d, yyyy"],["dddd - MMMM d, yyyy","dddd - MMMM d, yyyy"],["dddd, d MMMM yyyy","dddd, d MMMM yyyy"],["d MMMM yyyy","d MMMM yyyy"]])}</select></div>
+            <p class="winHelp">Notation: d, dd = day; ddd, dddd = day of week; M = month; y = year</p>
+          </fieldset>
+          <fieldset class="winGroup">
+            <legend>Time</legend>
+            <fieldset class="winGroup winExample">
+              <legend>Example</legend>
+              <div class="winExampleRow"><span>Short time:</span><output>${esc(formatWindowsPattern(Date.now(),state.shortTimeFormat||"HH:mm","time"))}</output></div>
+              <div class="winExampleRow"><span>Long time:</span><output>${esc(formatWindowsPattern(Date.now(),state.longTimeFormat||"HH:mm:ss","time"))}</output></div>
+            </fieldset>
+            <div class="winControlRow"><label for="shortTimeFormat">Short time:</label><select id="shortTimeFormat" onchange="saveWindowsFormat('shortTimeFormat',this.value)">${formatOptions(state.shortTimeFormat||"HH:mm",[["HH:mm","HH:mm"],["H:mm","H:mm"],["h:mm tt","h:mm tt"],["hh:mm tt","hh:mm tt"]])}</select></div>
+            <div class="winControlRow"><label for="longTimeFormat">Long time:</label><select id="longTimeFormat" onchange="saveWindowsFormat('longTimeFormat',this.value)">${formatOptions(state.longTimeFormat||"HH:mm:ss",[["HH:mm:ss","HH:mm:ss"],["H:mm:ss","H:mm:ss"],["h:mm:ss tt","h:mm:ss tt"],["hh:mm:ss tt","hh:mm:ss tt"]])}</select></div>
+            <div class="winControlRow"><label for="amSymbol">AM symbol:</label><select id="amSymbol" onchange="saveWindowsFormat('amSymbol',this.value)">${formatOptions(state.amSymbol||"AM",[["AM","AM"],["am","am"],["a.m.","a.m."]])}</select></div>
+            <div class="winControlRow"><label for="pmSymbol">PM symbol:</label><select id="pmSymbol" onchange="saveWindowsFormat('pmSymbol',this.value)">${formatOptions(state.pmSymbol||"PM",[["PM","PM"],["pm","pm"],["p.m.","p.m."]])}</select></div>
+            <p class="winHelp">Notation: h = 12-hour; H = 24-hour; m = minute; s = second; tt = AM/PM.</p>
+          </fieldset>
+        </div>
+      </div>
+
+      <!-- TIME-ZONE (UTC Offset) -->
+      <div class="card">
+        <h2>Time-Zone</h2>
+        <label for="tz">UTC Offset</label>
+        <select id="tz" onchange="saveTimeZone(this.value)">${tzOptions()}</select>
+        <p class="muted small" style="margin-top:8px">Entry timestamps use the server clock and display in this UTC offset.</p>
+      </div>
+
+      <!-- EXPORT CSV / IMPORT CSV -->
+      <div class="card">
+        <h2>Export CSV / Import CSV</h2>
+        <p class="muted small">All persistent data is server-stored. CSV is the portable backup format.</p>
+        <div class="actions">
+          <button class="primary" onclick="exportCSV()">Export CSV</button>
+          <button class="ghost" onclick="importCSV()">Import CSV</button>
+        </div>
+      </div>
+
+      <!-- WHAT COUNTS -->
+      <div class="card" style="grid-column:1/-1">
+        <h2>What counts?</h2>
+        <p class="quote">Don't track every minute of your phone. Track things you're deliberately trying to become good at.</p>
+        <p class="muted" style="margin:0">Skills like study, business, diet, singing or dancing can count when they're genuinely part of what you're trying to improve.</p>
+      </div>
+    </div>
+  </section>`;
+}
+
+function setThemeMode(mode){
+  state.themeMode=mode==="timed"?"timed":"fixed";
+  persist();applyTheme();render();
+}
+function setTheme(v){
+  state.theme=v;state.themeMode="fixed";
+  persist();applyTheme();render();
+}
+function formatOptions(selected,items){
+  return items.map(([v,label])=>`<option value="${esc(v)}" ${v===selected?"selected":""}>${esc(label)}</option>`).join("");
+}
+function saveWindowsFormat(key,value){
+  state[key]=value;
+  if(key==="shortTimeFormat"){state.timeFormat=/^(H|HH)/.test(value)?"24h":"12h";}
+  persist();render();showToast("Date/time format saved.");
+}
+function saveTimeZone(tz){
+  state.timeZone=tz||"UTC";
+  persist();render();showToast("Time-zone saved.");
+}
+
+async function changeAccountEmail(){
+  const email=$("#changeEmailInput")?.value.trim().toLowerCase();
+  if(!email)return showToast("Enter a new email.");
+  const r=await fetch("/api/auth/change-email",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({email})});
+  const j=await r.json();
+  if(!r.ok)return showToast(j.error||"Could not update email.");
+  window.__hoursEmail=j.email||email;
+  render();showToast("Email updated.");
+}
+function claimGuest(){
+  openModal('<h2>Sync guest data</h2><p class="muted">Enter an email and verify the OTP. Your guest data will be moved into your account.</p><label>Email</label><input id="claimEmail" type="email" placeholder="you@example.com"><div class="actions"><button class="primary" onclick="sendClaimOTP()">SEND OTP</button></div><div id="claimOTPBox"></div>');
+}
+async function sendClaimOTP(){
+  const email=$("#claimEmail").value.trim().toLowerCase();
+  if(!email)return showToast("Email required.");
+  const r=await fetch("/api/auth/send-otp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})});
+  const j=await r.json();
+  if(!r.ok)return showToast(j.error||"Could not send OTP");
+  $("#claimOTPBox").innerHTML='<label>Email OTP</label><input id="claimOTP" inputmode="numeric" maxlength="8"><div class="actions"><button class="primary" onclick="verifyClaimOTP()">VERIFY &amp; SYNC</button></div>';
+}
+async function verifyClaimOTP(){
+  const email=$("#claimEmail").value.trim().toLowerCase(),token=$("#claimOTP").value.trim();
+  const r=await fetch("/api/auth/verify-otp",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({email,token})});
+  const j=await r.json();
+  if(!r.ok)return showToast(j.error||"Invalid OTP");
+  window.__hoursGuest=false;closeModal();await boot();showToast("Guest data synced to your account.");
+}
+async function setAccountPassword(){
+  const password=$("#accountPassword").value;
+  if(password.length<8)return showToast("Password must be at least 8 characters.");
+  const r=await fetch("/api/auth/set-password",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({password})});
+  const j=await r.json();
+  if(!r.ok)return showToast(j.error||"Could not set password");
+  $("#accountPassword").value="";
+  showToast("Password updated.");
+}
+async function resetCurrentPassword(){
+  const email=window.__hoursEmail||"";
+  if(!email)return showToast("Account email unavailable.");
+  const r=await fetch("/api/auth/reset-password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})});
+  const j=await r.json();
+  if(!r.ok)return showToast(j.error||"Could not send reset email");
+  showToast("Password reset email sent.");
+}
+async function signOut(){
+  await fetch("/api/auth/signout",{method:"POST",credentials:"include"});
+  if(window.__hoursEvents)window.__hoursEvents.close();
+  location.replace("/landing.html");
+}
+async function deleteAccount(){
+  if(!confirm("Permanently delete your account and all HOURS data? This cannot be undone."))return;
+  const r=await fetch("/api/auth/delete-account",{method:"DELETE",credentials:"include"});
+  const j=await r.json();
+  if(!r.ok)return showToast(j.error||"Could not delete account");
+  if(window.__hoursEvents)window.__hoursEvents.close();
+  state=defaultState();window.__hoursGuest=false;location.replace("/landing.html");
+}
+
+/* =========================================================
+   SECONDARY PAGES: HISTORY, ANALYTICS, ARCHIVED + MODALS
+   ========================================================= */
+function historyPage(){
+  const es=[...state.entries].sort((a,b)=>b.start-a.start);
+  return `
+  <section>
+    <div class="screenTop">
+      <div class="screenTopLeft">
+        <button class="circleBtn" aria-label="Back to entry screen" onclick="go('entry')">←</button>
+        <h1 class="plainHeading">HISTORY</h1>
+      </div>
+      <div class="actions" style="margin:0">
+        <button class="ghost" onclick="manualPicker()">+ Add manual time</button>
+        <button class="primary" onclick="go('timer')">Start a timer</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="muted" style="margin-bottom:12px">${es.length} entries · ${human(allTotal())} total</div>
+      <div class="tableWrap">
+        ${es.length?`<table class="table"><thead><tr><th>Inserted</th><th>Goal</th><th>Autistic Action</th><th>Duration</th><th>Type</th><th>Note</th><th></th></tr></thead><tbody>${es.map(e=>`<tr><td>${dateTime(e.insertedAt||e.start)}</td><td>${esc(pfind(e.pursuitId)?.name||"Deleted")}</td><td>${esc(cfind(e.pursuitId,e.categoryId)?.name||"General")}</td><td><b>${human(e.duration)}</b></td><td>${esc(e.entryType||"manual")}</td><td>${esc(e.note||"")}</td><td><button class="ghost" onclick="editEntry('${e.id}')">Edit</button> <button class="ghost" onclick="deleteEntry('${e.id}')">×</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty">No hours logged yet.</div>`}
+      </div>
+    </div>
+  </section>`;
+}
+
+function analyticsPage(){
+  const totalS=allTotal();
+  const activeDays=new Set(state.entries.map(e=>{const d=new Date(e.start);return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;})).size;
+  const avg=activeDays?hours(totalS)/activeDays:0;
+  const ranked=[...activePursuits()].sort((a,b)=>total(b.id)-total(a.id));
+  const last28=[];
+  for(let i=27;i>=0;i--){
+    const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);
+    const a=d.getTime(),b=a+86400000;
+    last28.push(state.entries.filter(e=>e.start>=a&&e.start<b).reduce((s,e)=>s+e.duration,0));
+  }
+  return `
+  <section>
+    <div class="screenTop">
+      <div class="screenTopLeft">
+        <button class="circleBtn" aria-label="Back to entry screen" onclick="go('entry')">←</button>
+        <h1 class="plainHeading">ANALYTICS</h1>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="muted small">TOTAL</div><div class="num">${human(totalS)}</div></div>
+      <div class="kpi"><div class="muted small">TRACKED AVG / DAY</div><div class="num">${avg?avgPerDayText(avg):"—"}</div></div>
+      <div class="kpi"><div class="muted small">ENTRIES</div><div class="num">${state.entries.length}</div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h2>Last 28 days</h2><div class="heat">${last28.map(s=>`<div class="cell" data-level="${s?Math.min(4,Math.ceil(hours(s)/2)):0}" title="${human(s)}"></div>`).join("")}</div><div class="row small muted" style="margin-top:8px"><span>less</span><span>more</span></div></div>
+    <div class="card" style="margin-top:14px"><h2>By goal</h2>${ranked.map(p=>{const t=total(p.id),pct=totalS?t/totalS*100:0;return `<div style="margin:16px 0"><div class="row"><b>${esc(p.name)}</b><span>${human(t)} · ${pct.toFixed(0)}%</span></div><div class="bar"><div class="fill" style="width:${pct}%"></div></div></div>`}).join("")||'<div class="muted">No data yet.</div>'}</div>
+  </section>`;
+}
+
+function archivedPage(){
+  cleanupRecycleBin();
+  const archived=archivedPursuits(), recycle=recyclePursuits();
+  return `
+  <section>
+    <div class="screenTop">
+      <div class="screenTopLeft">
+        <button class="circleBtn" aria-label="Back to entry screen" onclick="go('entry')">←</button>
+        <h1 class="plainHeading">ARCHIVED</h1>
+      </div>
+      <button class="ghost" onclick="emptyRecycleBin()" ${recycle.length?"":"disabled"}>EMPTY RECYCLE BIN</button>
+    </div>
+    <div class="sectionTitle">ARCHIVED GOALS · ${archived.length}</div>
+    <div class="grid3">${archived.map(p=>`<article class="card"><div class="row"><h2 style="margin:0">${esc(p.name)}</h2><span class="pill">ARCHIVED</span></div><div class="hours">${human(total(p.id))}</div><div class="actions"><button class="primary" onclick="unarchivePursuit('${p.id}')">Restore</button><button class="danger" onclick="sendToRecycle('${p.id}')">Delete</button></div></article>`).join("")||'<div class="card empty">No archived goals.</div>'}</div>
+    <div class="sectionTitle">RECYCLE BIN · ${recycle.length}</div>
+    <div class="grid3">${recycle.map(p=>{const daysLeft=Math.max(0,14-Math.floor((Date.now()-p.deletedAt)/86400000));return `<article class="card"><div class="row"><h2 style="margin:0">${esc(p.name)}</h2><span class="pill">${daysLeft}d LEFT</span></div><div class="muted small">Deleted ${dateOnly(p.deletedAt)}</div><div class="hours">${human(total(p.id))}</div><div class="actions"><button class="primary" onclick="restorePursuit('${p.id}')">Restore</button><button class="danger" onclick="deleteForever('${p.id}')">Delete forever</button></div></article>`}).join("")||'<div class="card empty">Recycle bin is empty.</div>'}</div>
+  </section>`;
+}
+
+/* Pursuit/Entry helpers & modals */
+function avgPerDayText(hoursPerDay){return human(hoursPerDay*3600)+"/day"}
+function countDaysForRate(firstMs,lastMs=Date.now()){
+  const a=new Date(firstMs),b=new Date(lastMs);a.setHours(0,0,0,0);b.setHours(0,0,0,0);let count=0;
+  for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){if(!state.weekendMode||![0,6].includes(d.getDay()))count++;}
+  return Math.max(1,count);
+}
+function trackedAvg(pid){
+  const es=state.entries.filter(e=>e.pursuitId===pid);if(!es.length)return 0;
+  const first=Math.min(...es.map(e=>e.start));return hours(total(pid))/countDaysForRate(first);
+}
+function etaInfo(p,t){
+  if(!p.target)return {wish:"—",tracked:"—"};
+  const rem=Math.max(0,p.target-hours(t)),w=+p.wishful||0,ta=trackedAvg(p.id);
+  const date=(rate)=>{if(rem<=0)return"COMPLETED";if(!rate)return"Not enough data";const d=Math.ceil(rem/rate);let x=new Date();let added=0;while(added<d){x.setDate(x.getDate()+1);if(!state.weekendMode||![0,6].includes(x.getDay()))added++;}return dateOnly(x.getTime())};
+  return {wish:date(w),tracked:date(ta)};
+}
+
+function openPursuit(id){
+  const p=pfind(id);if(!p)return;
+  const t=total(id), target=p.target||0, pct=target?Math.min(100,t/(target*3600)*100):0;
+  const tracked=trackedAvg(id), eta=etaInfo(p,t);
+  openModal(`
+    <div class="row"><div><div class="sub">GOAL</div><h2>${esc(p.name)}</h2></div><button class="ghost" onclick="closeModal()">×</button></div>
+    <div class="hours">${human(t)}</div>
+    ${target?`<div class="bar"><div class="fill ${pct>=100?'done':''}" style="width:${pct}%"></div></div><div class="muted">${human(t)} / ${target}h · ${pct.toFixed(1)}%</div>`:""}
+    <div class="kpis"><div class="kpi"><div class="muted small">TRACKED AVG</div><div class="num">${tracked?avgPerDayText(tracked):"—"}</div></div><div class="kpi"><div class="muted small">REMAINING</div><div class="num">${target?human(Math.max(0,(target-hours(t))*3600)):"—"}</div></div></div>
+    ${target?`<div class="etaGrid" style="margin-top:12px"><div class="etaBox"><div class="muted small">WISHFUL ETA</div><strong>${eta.wish}</strong></div><div class="etaBox"><div class="muted small">TRACKED ETA</div><strong>${eta.tracked}</strong></div></div>`:""}
+    <div class="sectionTitle">AUTISTIC ACTIONS</div>
+    <div class="categoryTree">${(p.categories||[]).filter(c=>!c.archived).map(c=>{const ct=total(p.id,c.id);return `<div class="catRow"><div style="flex:1"><div class="row"><span>${esc(c.name)}</span><span>${human(ct)}${c.target?" / "+c.target+"h":""}</span></div></div><button class="ghost" onclick="closeModal();quickStartDirect('${p.id}','${c.id}')">Start</button></div>`}).join("")||'<div class="muted">No sub-tasks yet.</div>'}</div>
+    <div class="actions">
+      <button class="primary" onclick="closeModal();go('timer',{step:'b',pursuitId:'${id}'})">Start timer</button>
+      <button class="ghost" onclick="manualFor('${id}')">Add hours</button>
+      <button class="ghost" onclick="editPursuit('${id}')">Edit</button>
+      <button class="danger" onclick="sendToRecycle('${id}')">Delete</button>
+    </div>
+  `);
+}
+
+function editPursuit(id){
+  const p=pfind(id);if(!p)return;
+  const action=p.archived?`<button class="primary" onclick="unarchivePursuit('${id}')">Restore</button>`:`<button class="ghost" onclick="archivePursuit('${id}')">Archive</button>`;
+  openModal(`
+    <h2>Edit goal</h2>
+    <label>Name</label><input id="en" value="${esc(p.name)}">
+    <label>Description</label><textarea id="ed">${esc(p.description||"")}</textarea>
+    <label>Target hours</label><input id="et" type="number" min="0" step="1" value="${p.target||0}">
+    <label>Wishful daily average (hrs/day)</label><input id="ea" type="number" min="0" step=".1" value="${p.wishful||8}">
+    <div class="actions">
+      <button class="primary" onclick="updateP('${id}')">Save</button>
+      ${action}
+      <button class="danger" onclick="sendToRecycle('${id}')">Move to recycle bin</button>
+    </div>
+  `);
+}
+function updateP(id){
+  const p=pfind(id);if(!p)return;
+  p.name=$("#en").value.trim()||p.name;
+  p.description=$("#ed").value.trim();
+  p.target=Math.max(0,+$("#et").value||0);
+  p.wishful=Math.max(0,+$("#ea").value||8);
+  persist();closeModal();render();
+}
+function archivePursuit(id){const p=pfind(id);if(!p)return;p.archived=true;p.deletedAt=null;persist();closeModal();render();showToast("Archived.")}
+function unarchivePursuit(id){const p=pfind(id);if(!p)return;p.archived=false;persist();render();showToast("Restored.")}
+async function sendToRecycle(id){
+  const p=pfind(id);if(!p)return;
+  p.deletedAt=Date.now();p.archived=false;
+  if(state.active?.pursuitId===id){state.active=null;clearInterval(timerInterval)}
+  try{await persist();closeModal();render();showToast("Moved to recycle bin (auto-deletes in 14 days).")}catch{}
+}
+async function restorePursuit(id){const p=pfind(id);if(!p)return;p.deletedAt=null;p.archived=false;try{await persist();render();showToast("Restored.")}catch{}}
+async function deleteForever(id){
+  const p=pfind(id);if(!p)return;
+  if(!confirm(`Permanently delete "${p.name}" and all its logged time?`))return;
+  state.entries=state.entries.filter(e=>e.pursuitId!==id);
+  state.pursuits=state.pursuits.filter(x=>x.id!==id);
+  try{await persist();render();showToast("Permanently deleted.")}catch{}
+}
+async function emptyRecycleBin(){
+  const recycle=recyclePursuits();if(!recycle.length)return;
+  if(!confirm(`Permanently delete ${recycle.length} goal(s) and their logged time?`))return;
+  const ids=new Set(recycle.map(p=>p.id));
+  state.entries=state.entries.filter(e=>!ids.has(e.pursuitId));
+  state.pursuits=state.pursuits.filter(p=>!ids.has(p.id));
+  try{await persist();render();showToast("Recycle bin emptied.")}catch{}
+}
+
+function manualFor(pid){
+  const p=pfind(pid);if(!p)return;
+  openModal(`<h2>Add hours</h2><label>Goal</label><input value="${esc(p.name)}" disabled><label>Autistic Action</label><select id="mc"><option value="">General / no action step</option>${(p.categories||[]).filter(c=>!c.archived).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select><label>Date</label><input id="mdate" type="date" value="${inputDateNow()}"><label>Duration</label><div class="timerSelects"><div><label>Hours</label><input id="minsHours" type="number" min="0" value="1"></div><div><label>Minutes</label><input id="minsMinutes" type="number" min="0" max="59" value="0"></div></div><label>Note</label><textarea id="mnote" placeholder="What did you actually do?"></textarea><div class="actions"><button class="primary" onclick="saveManual('${pid}')">SAVE HOURS</button></div>`);
+}
+async function saveManual(pid){
+  const mins=Math.max(0,+$("#minsHours").value||0)*60+Math.max(0,Math.min(59,+$("#minsMinutes").value||0));
+  if(!mins||mins<1)return showToast("Enter a valid duration.");
+  const insertedAt=await internetNow();
+  const d=$("#mdate").value, start=new Date(d+"T12:00:00").getTime();
+  state.entries.push({id:uid(),pursuitId:pid,categoryId:$("#mc").value||null,start,end:start+mins*60000,duration:mins*60,note:$("#mnote").value.trim(),entryType:"manual",insertedAt});
+  persist();closeModal();render();showToast("Hours added.");
+}
+function manualPicker(){
+  const ps=activePursuits();
+  if(!ps.length){go("edit-goals");return showToast("Create a goal first.")}
+  const opts=ps.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("");
+  openModal(`<h2>Add hours</h2><label>Goal</label><select id="picker" onchange="pickerCats()">${opts}</select><div id="pickerCats"></div><label>Date</label><input id="pdate" type="date" value="${inputDateNow()}"><label>Duration</label><div class="timerSelects"><div><label>Hours</label><input id="pminsHours" type="number" min="0" value="1"></div><div><label>Minutes</label><input id="pminsMinutes" type="number" min="0" max="59" value="0"></div></div><label>Note</label><textarea id="pnote"></textarea><div class="actions"><button class="primary" onclick="savePicker()">Save</button></div>`);
+  pickerCats();
+}
+function pickerCats(){
+  const p=pfind($("#picker").value);if(!p)return;
+  $("#pickerCats").innerHTML=`<label>Autistic Action</label><select id="pcat"><option value="">General / no action step</option>${(p.categories||[]).filter(c=>!c.archived).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select>`;
+}
+async function savePicker(){
+  const pid=$("#picker").value, mins=Math.max(0,+$("#pminsHours").value||0)*60+Math.max(0,Math.min(59,+$("#pminsMinutes").value||0));
+  if(!mins||mins<1)return showToast("Invalid duration.");
+  const insertedAt=await internetNow(), st=new Date($("#pdate").value+"T12:00:00").getTime();
+  state.entries.push({id:uid(),pursuitId:pid,categoryId:$("#pcat").value||null,start:st,end:st+mins*60000,duration:mins*60,note:$("#pnote").value.trim(),entryType:"manual",insertedAt});
+  persist();closeModal();render();showToast("Hours added.");
+}
+function editEntry(id){
+  const e=state.entries.find(x=>x.id===id);if(!e)return;
+  openModal(`<h2>Edit time entry</h2><label>Duration</label><div class="timerSelects"><div><label>Hours</label><input id="eeHours" type="number" min="0" value="${Math.floor(e.duration/3600)}"></div><div><label>Minutes</label><input id="eeMinutes" type="number" min="0" max="59" value="${Math.floor((e.duration%3600)/60)}"></div></div><label>Note</label><textarea id="enote">${esc(e.note||"")}</textarea><div class="actions"><button class="primary" onclick="saveEntry('${id}')">Save</button></div>`);
+}
+function saveEntry(id){
+  const e=state.entries.find(x=>x.id===id), mins=Math.max(0,+$("#eeHours").value||0)*60+Math.max(0,Math.min(59,+$("#eeMinutes").value||0));
+  if(!mins||mins<1)return showToast("Invalid duration.");
+  e.duration=mins*60;e.end=e.start+e.duration*1000;e.note=$("#enote").value.trim();
+  persist();closeModal();render();
+}
+function deleteEntry(id){
+  if(confirm("Delete this time entry?")){state.entries=state.entries.filter(e=>e.id!==id);persist();render();showToast("Deleted.")}
+}
+
+/* CSV Export / Import */
+function exportCSV(){
+  const rows=[["date","pursuit","category","start","end","duration_minutes","inserted_at","note","entry_type"],...state.entries.map(e=>[new Date(e.start).toISOString(),pfind(e.pursuitId)?.name||"",cfind(e.pursuitId,e.categoryId)?.name||"General",new Date(e.start).toISOString(),new Date(e.end).toISOString(),Math.round(e.duration/60),new Date(e.insertedAt||e.start).toISOString(),e.note||"",e.entryType||"manual"])];
+  const csv=rows.map(r=>r.map(x=>`"${String(x).replaceAll('"','""')}"`).join(",")).join("\n");
+  downloadBlob(csv,"hours-export.csv","text/csv");
+}
+function parseCSV(text){
+  const rows=[];let row=[],cell="",quote=false;
+  for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'){if(quote&&n==='"'){cell+='"';i++}else quote=!quote}else if(c===','&&!quote){row.push(cell);cell=""}else if((c==='\n'||c==='\r')&&!quote){if(c==='\r'&&n==='\n')i++;row.push(cell);if(row.some(x=>x!==""))rows.push(row);row=[];cell=""}else cell+=c}
+  if(cell!==""||row.length){row.push(cell);if(row.some(x=>x!==""))rows.push(row)}
+  return rows;
+}
+function importCSV(){
+  const input=document.createElement("input");input.type="file";input.accept=".csv,text/csv";
+  input.onchange=async()=>{
+    const f=input.files[0];if(!f)return;
+    try{
+      const rows=parseCSV(await f.text());
+      if(rows.length<2)throw new Error("empty");
+      const h=rows[0].map(x=>x.trim().toLowerCase());
+      const idx=x=>h.indexOf(x);
+      if(idx("pursuit")<0||idx("start")<0||idx("duration_minutes")<0)throw new Error("columns");
+      window.__importRows={rows,h};
+      openModal(`<h2>Import CSV</h2><p class="muted">${rows.length-1} entries found.</p><div class="actions"><button class="primary" onclick="finishImportCSV(window.__importRows,'add')">ADD TO CURRENT DATA</button><button class="ghost" onclick="finishImportCSV(window.__importRows,'replace')">REPLACE EVERYTHING</button></div>`);
+    }catch{showToast("Invalid CSV export.")}
+  };
+  input.click();
+}
+function finishImportCSV(payload,mode){
+  const {rows,h}=payload, idx=x=>h.indexOf(x);
+  const nextState=mode==="replace"?defaultState():JSON.parse(JSON.stringify(state));
+  const pMap=new Map(nextState.pursuits.map(p=>[p.name.toLowerCase(),p]));
+  for(let i=1;i<rows.length;i++){
+    const r=rows[i], pname=r[idx("pursuit")]||"Imported", cname=r[idx("category")]||"General", pkey=pname.toLowerCase();
+    let p=pMap.get(pkey);
+    if(!p){p={id:uid(),name:pname,description:"",target:0,wishful:nextState.wishfulDefault||8,categories:[],archived:false,createdAt:Date.now()};nextState.pursuits.push(p);pMap.set(pkey,p)}
+    let c=null;
+    if(cname&&cname!=="General"){
+      c=p.categories.find(x=>x.name.toLowerCase()===cname.toLowerCase());
+      if(!c){c={id:uid(),name:cname,target:0,archived:false,createdAt:Date.now()};p.categories.push(c)}
+    }
+    const start=Date.parse(r[idx("start")]||r[idx("date")]);
+    const mins=Number(r[idx("duration_minutes")]);
+    if(!Number.isFinite(start)||!Number.isFinite(mins)||mins<=0)continue;
+    nextState.entries.push({id:uid(),pursuitId:p.id,categoryId:c?.id||null,start,end:start+mins*60000,duration:mins*60,note:r[idx("note")]||"",entryType:r[idx("entry_type")]||"manual",insertedAt:Date.parse(r[idx("inserted_at")])||start});
+  }
+  state=nextState;persist();closeModal();render();showToast(mode==="add"?"CSV added.":"CSV imported as replacement.");
+}
+function downloadBlob(data,name,type){
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+/* =========================================================
+   MASTER RENDER
+   ========================================================= */
+function render(){
+  applyTheme();
+  const v=$("#view");
+  if(currentPage==="entry")v.innerHTML=entryPage();
+  else if(currentPage==="edit-goals")v.innerHTML=editGoalsPage();
+  else if(currentPage==="view-goals")v.innerHTML=viewGoalsPage();
+  else if(currentPage==="timer")v.innerHTML=timerPage();
+  else if(currentPage==="settings")v.innerHTML=settingsPage();
+  else if(currentPage==="history")v.innerHTML=historyPage();
+  else if(currentPage==="analytics")v.innerHTML=analyticsPage();
+  else if(currentPage==="archived")v.innerHTML=archivedPage();
+
+  if(currentPage==="edit-goals")bindEditGoalsDnD();
+  if(currentPage==="timer"&&state.active)requestAnimationFrame(fitTimerActionText);
+  if(state.active)startDisplayLoop();
+}
+
+boot();
+</script>
+</body>
+</html>
