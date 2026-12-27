@@ -23,8 +23,6 @@ app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: '500kb' }));
 app.use(cookieParser());
 
-// Apply rate limits to sensitive authentication endpoints only.
-// Static files, normal app usage, state sync, and SSE connections are not globally throttled.
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 30,
@@ -78,6 +76,25 @@ const VALID_THEMES = new Set([
   'cyberpunk', 'frost', 'deep-blue'
 ]);
 
+const DEFAULT_TIMED_THEMES = [
+  { start: '00:00', end: '05:59', theme: 'dark' },
+  { start: '06:00', end: '17:59', theme: 'light' },
+  { start: '18:00', end: '23:59', theme: 'dark' }
+];
+
+function sanitizeTimedThemes(arr) {
+  if (!Array.isArray(arr) || !arr.length) return JSON.parse(JSON.stringify(DEFAULT_TIMED_THEMES));
+  const cleaned = arr
+    .filter(x => x && typeof x.start === 'string' && typeof x.end === 'string')
+    .slice(0, 24)
+    .map(x => ({
+      start: /^\d{2}:\d{2}$/.test(x.start) ? x.start : '00:00',
+      end: /^\d{2}:\d{2}$/.test(x.end) ? x.end : '23:59',
+      theme: VALID_THEMES.has(x.theme) ? x.theme : 'dark'
+    }));
+  return cleaned.length ? cleaned : JSON.parse(JSON.stringify(DEFAULT_TIMED_THEMES));
+}
+
 function defaultState() {
   return {
     pursuits: [],
@@ -86,7 +103,8 @@ function defaultState() {
     braindump: '',
     goalViewMode: 'custom',
     themeMode: 'fixed',
-    theme: 'dark',
+    theme: 'system',
+    timedThemes: JSON.parse(JSON.stringify(DEFAULT_TIMED_THEMES)),
     wishfulDefault: 8,
     pursuitSort: 'custom',
     timeZone: '',
@@ -99,26 +117,31 @@ function defaultState() {
     longTimeFormat: 'HH:mm:ss',
     amSymbol: 'AM',
     pmSymbol: 'PM',
-    titleCaseTasks: false
+    titleCaseTasks: false,
+    titleCaseMode: 'none',
+    quitLogs: []
   };
 }
 
 function sanitizeState(s) {
   if (!s || typeof s !== 'object') throw new Error('bad state');
-  const rawTheme = String(s.theme || 'dark');
-  const theme = VALID_THEMES.has(rawTheme) ? rawTheme : 'dark';
-  const themeMode = s.themeMode === 'timed'
-    ? 'timed'
-    : (s.themeMode === 'fixed' ? 'fixed' : (rawTheme === 'system' ? 'timed' : 'fixed'));
+  const rawTheme = String(s.theme || 'system');
+  const theme = VALID_THEMES.has(rawTheme) ? rawTheme : 'system';
+  const themeMode = s.themeMode === 'timed' ? 'timed' : 'fixed';
+  const goalViewMode = ['custom', 'reasonable', 'az', 'za'].includes(s.goalViewMode) ? s.goalViewMode : 'custom';
+  const titleCaseMode = ['none', 'without-prep', 'with-prep'].includes(s.titleCaseMode)
+    ? s.titleCaseMode
+    : (s.titleCaseTasks ? 'without-prep' : 'none');
 
   return {
     pursuits: Array.isArray(s.pursuits) ? JSON.parse(JSON.stringify(s.pursuits)) : [],
     entries: Array.isArray(s.entries) ? JSON.parse(JSON.stringify(s.entries)) : [],
     active: s.active || null,
     braindump: typeof s.braindump === 'string' ? s.braindump.slice(0, 50000) : '',
-    goalViewMode: s.goalViewMode === 'reasonable' ? 'reasonable' : 'custom',
+    goalViewMode,
     themeMode,
-    theme: theme === 'system' ? 'dark' : theme,
+    theme,
+    timedThemes: sanitizeTimedThemes(s.timedThemes),
     wishfulDefault: Number(s.wishfulDefault || 0),
     pursuitSort: ['custom', 'az', 'za'].includes(s.pursuitSort) ? s.pursuitSort : 'custom',
     timeZone: typeof s.timeZone === 'string' ? s.timeZone.slice(0, 80) : '',
@@ -131,12 +154,30 @@ function sanitizeState(s) {
     longTimeFormat: typeof s.longTimeFormat === 'string' && s.longTimeFormat.length <= 30 ? s.longTimeFormat : 'HH:mm:ss',
     amSymbol: typeof s.amSymbol === 'string' && s.amSymbol.length <= 10 ? s.amSymbol : 'AM',
     pmSymbol: typeof s.pmSymbol === 'string' && s.pmSymbol.length <= 10 ? s.pmSymbol : 'PM',
-    titleCaseTasks: !!s.titleCaseTasks
+    titleCaseTasks: titleCaseMode !== 'none',
+    titleCaseMode,
+    quitLogs: Array.isArray(s.quitLogs) ? JSON.parse(JSON.stringify(s.quitLogs)).slice(-200) : []
   };
 }
 
 function hasData(s) {
   return !!(s && ((s.pursuits?.length || 0) || (s.entries?.length || 0) || (s.braindump && s.braindump.trim())));
+}
+
+async function emailHasAccount(email) {
+  try {
+    let page = 1;
+    while (page <= 10) {
+      const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 200 });
+      if (error || !data?.users?.length) return false;
+      if (data.users.some(u => (u.email || '').toLowerCase() === email)) return true;
+      if (data.users.length < 200) return false;
+      page++;
+    }
+    return false;
+  } catch {
+    return true; // fail open if admin list unavailable
+  }
 }
 
 async function readAccountState(userId) {
@@ -235,9 +276,7 @@ async function mergeGuestIntoAccount(userId, guestId) {
     const merged = JSON.parse(JSON.stringify(account));
     const pursuitsById = new Map((merged.pursuits || []).map(p => [p.id, p]));
     for (const p of guest.pursuits || []) {
-      if (!pursuitsById.has(p.id)) {
-        merged.pursuits.push(p);
-      }
+      if (!pursuitsById.has(p.id)) merged.pursuits.push(p);
     }
     const entryIds = new Set((merged.entries || []).map(e => e.id));
     for (const e of guest.entries || []) {
@@ -250,7 +289,8 @@ async function mergeGuestIntoAccount(userId, guestId) {
     }
     merged.goalViewMode = account.goalViewMode || guest.goalViewMode || 'custom';
     merged.themeMode = account.themeMode || guest.themeMode || 'fixed';
-    merged.theme = account.theme || guest.theme || 'dark';
+    merged.theme = account.theme || guest.theme || 'system';
+    merged.timedThemes = account.timedThemes || guest.timedThemes || DEFAULT_TIMED_THEMES;
     merged.wishfulDefault = account.wishfulDefault || guest.wishfulDefault || 8;
     merged.pursuitSort = account.pursuitSort || guest.pursuitSort || 'custom';
     merged.timeZone = account.timeZone || guest.timeZone || '';
@@ -263,12 +303,15 @@ async function mergeGuestIntoAccount(userId, guestId) {
     merged.longTimeFormat = account.longTimeFormat || guest.longTimeFormat || 'HH:mm:ss';
     merged.amSymbol = account.amSymbol || guest.amSymbol || 'AM';
     merged.pmSymbol = account.pmSymbol || guest.pmSymbol || 'PM';
-    merged.titleCaseTasks = account.titleCaseTasks ?? guest.titleCaseTasks ?? false;
+    merged.titleCaseMode = account.titleCaseMode || guest.titleCaseMode || 'none';
+    merged.titleCaseTasks = merged.titleCaseMode !== 'none';
     await writeAccountState(userId, merged);
   }
 
   await admin.from('guest_state').delete().eq('guest_id', guestId);
 }
+
+app.get('/landing.html', (req, res) => res.redirect(301, '/login.html'));
 
 app.post('/api/auth/register/send-otp', authLimiter, async (req, res) => {
   const email = String(req.body.email || '').trim().toLowerCase();
@@ -297,7 +340,6 @@ app.post('/api/auth/register/verify-otp', authLimiter, async (req, res) => {
   res.json({ ok: true });
 });
 
-// Guest claim / passwordless OTP endpoints
 app.post('/api/auth/send-otp', authLimiter, async (req, res) => {
   const email = String(req.body.email || '').trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'invalid email' });
@@ -326,6 +368,10 @@ app.post('/api/auth/password', authLimiter, async (req, res) => {
   const email = String(req.body.email || '').trim().toLowerCase();
   const password = String(req.body.password || '');
   if (!email || !password) return res.status(400).json({ error: 'email and password required' });
+
+  const exists = await emailHasAccount(email);
+  if (!exists) return res.status(404).json({ error: 'This email has no account with us.' });
+
   const r = await auth.auth.signInWithPassword({ email, password });
   if (r.error || !r.data.session) return res.status(401).json({ error: r.error?.message || 'invalid credentials' });
   try { await mergeGuestIntoAccount(r.data.user.id, req.cookies.hours_guest); } catch {}
@@ -346,7 +392,11 @@ app.post('/api/auth/change-email', authLimiter, getUser, async (req, res) => {
 app.post('/api/auth/reset-password', authLimiter, async (req, res) => {
   const email = String(req.body.email || '').trim().toLowerCase();
   if (!email) return res.status(400).json({ error: 'email required' });
-  const r = await auth.auth.resetPasswordForEmail(email, { redirectTo: `${APP_URL}/` });
+
+  const exists = await emailHasAccount(email);
+  if (!exists) return res.status(404).json({ error: 'This email has no account with us.' });
+
+  const r = await auth.auth.resetPasswordForEmail(email, { redirectTo: `${APP_URL}/login.html` });
   if (r.error) return res.status(400).json({ error: r.error.message });
   res.json({ ok: true });
 });

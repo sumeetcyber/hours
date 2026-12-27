@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <link rel="icon" type="image/svg+xml" href="/hours-mark.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#6370C7">
 <title>hours. — dashboard</title>
 <style>
 *{box-sizing:border-box}
 :root{
   --bg:#f5f5f2;--panel:#fff;--panel2:#f0f0ec;--text:#111;--muted:#73736d;
   --line:#deded8;--accent:#111;--accentText:#fff;--good:#168447;--danger:#b52c2c;
-  --shadow:0 8px 30px rgba(0,0,0,.05)
+  --indigo:#6370C7;--shadow:0 8px 30px rgba(0,0,0,.05)
 }
 body.dark{
   --bg:#101010;--panel:#181818;--panel2:#222;--text:#f3f3f0;--muted:#999;
@@ -40,10 +40,10 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,ui-san
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.45;cursor:not-allowed}
-.app{max-width:1200px;margin:auto;padding:24px 20px 64px;min-height:100vh}
+.app{max-width:1240px;margin:auto;padding:24px 20px 64px;min-height:100vh}
 .sub,.muted{color:var(--muted)}
 .small{font-size:12px}
-h1{font-size:38px;line-height:1.08;letter-spacing:-1.8px;margin:0}
+h1{font-size:36px;line-height:1.08;letter-spacing:-1.6px;margin:0}
 h2{letter-spacing:-.6px;margin:0 0 10px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .wrap{flex-wrap:wrap}
@@ -56,8 +56,8 @@ h2{letter-spacing:-.6px;margin:0 0 10px}
 .danger:hover{border-color:var(--danger)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
 .pill{padding:4px 10px;border-radius:999px;background:var(--panel2);font-size:12px;border:1px solid var(--line)}
-.hours{font-size:36px;font-weight:900;letter-spacing:-1.8px}
-.bar{height:10px;background:var(--panel2);border-radius:999px;overflow:hidden;margin:12px 0 6px;border:1px solid var(--line)}
+.hours{font-size:34px;font-weight:900;letter-spacing:-1.6px}
+.bar{height:9px;background:var(--panel2);border-radius:999px;overflow:hidden;margin:10px 0 5px;border:1px solid var(--line)}
 .fill{height:100%;background:var(--accent);border-radius:999px;transition:width .25s}
 .fill.done{background:var(--good)}
 .done{color:var(--good);font-weight:800}
@@ -67,7 +67,6 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .tableWrap{overflow:auto}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-.list{display:grid;gap:8px}.listItem{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}.kpi .num{font-size:26px;font-weight:900}
 .sectionTitle{margin:24px 0 10px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:800}
@@ -79,7 +78,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}
 .jsuItem{padding:12px 0;border-bottom:1px solid var(--line)}.jsuItem:last-child{border-bottom:0}
 .timerSelects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-/* Circular back/next icon buttons & screen top bar */
+/* Top bars & circular buttons */
 .screenTop{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px;flex-wrap:wrap}
 .screenTopLeft{display:flex;align-items:center;gap:14px}
 .circleBtn{width:46px;height:46px;min-width:46px;border-radius:50%;border:2px solid var(--text);background:var(--panel);color:var(--text);display:inline-grid;place-items:center;font-size:22px;line-height:1;padding:0;transition:transform .14s,background .14s,color .14s}
@@ -87,39 +86,37 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}
 .pillHeading{border:2px solid var(--text);border-radius:999px;padding:7px 24px;font-size:22px;font-weight:800;letter-spacing:-.7px;background:var(--panel);display:inline-block}
 .plainHeading{font-size:32px;font-weight:900;letter-spacing:-1.2px;text-transform:uppercase;margin:0}
 
-/* 1.png — Entry Screen */
-.entryFrame{background:var(--panel);border:2px solid var(--line);border-radius:26px;padding:30px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.35fr .95fr;gap:28px;min-height:min(620px,calc(100vh - 110px));align-items:stretch}
+/* HOME PAGE (26722.jpg) */
+.entryFrame{background:var(--panel);border:2px solid var(--line);border-radius:26px;padding:30px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.25fr 1fr;gap:28px;min-height:min(620px,calc(100vh - 80px));align-items:stretch}
 .entryLeft{display:flex;flex-direction:column;gap:12px}
 .entryLabel{font-size:22px;font-weight:800;letter-spacing:-.7px;margin:0}
-.braindumpBox{flex:1;min-height:300px;resize:none;border-radius:22px;border:2px solid var(--line);background:var(--panel2);padding:18px;font-size:15px;line-height:1.55;overflow-y:auto}
+.braindumpBox{flex:1;min-height:320px;resize:none;border-radius:22px;border:2px solid var(--line);background:var(--panel2);padding:18px;font-size:15px;line-height:1.55;overflow-y:auto}
 .braindumpBox:focus{border-color:var(--text);background:var(--panel)}
-.entryBrandRow{display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap}
+.entryBrandRow{display:flex;align-items:center;gap:14px;margin-top:6px;flex-wrap:wrap}
 .entryLogo{font-size:40px;font-weight:900;letter-spacing:-2.4px;line-height:1}
-.jsuPipeBtn{border:0;border-left:2px solid var(--text);border-right:2px solid var(--text);background:transparent;color:var(--text);padding:3px 14px;font-size:24px;font-weight:800;letter-spacing:.08em;border-radius:0;transition:background .15s,color .15s}
+.jsuPipeBtn{border:0;border-left:2px solid var(--text);border-right:2px solid var(--text);background:transparent;color:var(--text);padding:3px 14px;font-size:22px;font-weight:800;letter-spacing:.08em;border-radius:0;transition:background .15s,color .15s}
 .jsuPipeBtn:hover{background:var(--accent);color:var(--accentText)}
-.entryRight{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-.entryNavStack{display:grid;gap:12px}
-.entryPillBtn{width:100%;border:2px solid var(--text);background:var(--panel);color:var(--text);border-radius:999px;padding:14px 20px;font-size:20px;font-weight:800;letter-spacing:-.5px;text-align:center;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .14s,color .14s,transform .12s}
+.entryRight{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.homeTopMantra{text-align:center;font-size:20px;font-weight:900;letter-spacing:.1em;padding:4px 0 6px}
+.homeNavGrid{display:grid;gap:12px}
+.homeNavRow2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.entryPillBtn{width:100%;border:2px solid var(--text);background:var(--panel);color:var(--text);border-radius:999px;padding:13px 16px;font-size:18px;font-weight:800;letter-spacing:-.4px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .14s,color .14s,transform .12s}
 .entryPillBtn:hover{background:var(--accent);color:var(--accentText);transform:translateY(-1px)}
-.entryPillBtn.runningPill{border-color:var(--good);color:var(--good)}
-.entryPillBtn.runningPill:hover{background:var(--good);color:var(--accentText)}
+.entryRectBtn{width:100%;border:2px solid var(--text);background:var(--panel);color:var(--text);border-radius:14px;padding:18px 20px;font-size:22px;font-weight:900;letter-spacing:-.5px;text-align:center;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .14s,color .14s,transform .12s}
+.entryRectBtn:hover{background:var(--accent);color:var(--accentText);transform:translateY(-1px)}
+.entryRectBtn.runningPill{border-color:var(--good);color:var(--good)}
+.entryRectBtn.runningPill:hover{background:var(--good);color:var(--accentText)}
+.turnOffRectBtn{width:100%;border:2px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:11px 16px;font-size:16px;font-weight:800;letter-spacing:.03em}
+.turnOffRectBtn:hover{border-color:var(--text);background:var(--panel)}
 .liveBadge{font-size:12px;font-variant-numeric:tabular-nums;padding:3px 8px;border-radius:999px;background:var(--panel2);color:var(--good);border:1px solid var(--good)}
-.jsuMantra{text-align:center;padding:12px 10px 4px;line-height:1.5}
-.jsuMantra strong{display:block;font-size:15px;letter-spacing:.08em;margin-bottom:4px}
-.jsuMantra span{display:block;font-size:13px;color:var(--muted)}
-.entryFooterLinks{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:16px}
-.linkBtn{border:0;background:none;color:var(--muted);font-size:13px;padding:4px 6px}
-.linkBtn:hover{color:var(--text);text-decoration:underline}
+.homeSubMantra{text-align:center;font-size:12px;color:var(--muted);line-height:1.5;padding-top:4px}
 
-/* 2.png — Edit Goals */
-.editGoalsLayout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+/* EDIT GOALS (26730.jpg + 26729.jpg) */
+.editGoalsLayout{display:grid;grid-template-columns:260px minmax(0,1fr) 210px;gap:16px;align-items:start}
 .braindumpSide{display:flex;flex-direction:column;gap:8px}
 .braindumpSideTitle{font-size:18px;font-weight:800;letter-spacing:-.4px;margin:0}
-.braindumpScroll{height:520px;resize:vertical;border-radius:18px;border:2px solid var(--line);background:var(--panel);padding:14px;font-size:14px;line-height:1.5;overflow-y:scroll;scrollbar-width:thin;scrollbar-color:var(--muted) var(--panel2)}
-.braindumpScroll::-webkit-scrollbar{width:10px}
-.braindumpScroll::-webkit-scrollbar-track{background:var(--panel2);border-radius:10px}
-.braindumpScroll::-webkit-scrollbar-thumb{background:var(--muted);border-radius:10px;border:2px solid var(--panel2)}
-.goalsEditorPanel{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:16px;min-height:520px;display:flex;flex-direction:column;gap:12px}
+.braindumpScroll{height:540px;resize:vertical;border-radius:18px;border:2px solid var(--line);background:var(--panel);padding:14px;font-size:14px;line-height:1.5;overflow-y:scroll;scrollbar-width:thin;scrollbar-color:var(--muted) var(--panel2)}
+.goalsEditorPanel{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:16px;min-height:540px;display:flex;flex-direction:column;gap:12px}
 .goalBlock{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--panel2);transition:outline .12s,opacity .12s}
 .goalBlock.dragging{opacity:.4}
 .goalBlock.dragOver{outline:2px dashed var(--accent);outline-offset:2px}
@@ -135,47 +132,63 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}
 .subRow.dragging{opacity:.4}
 .subRow.dragOver{outline:2px dashed var(--accent);outline-offset:2px}
 .subRow .dragBox{width:22px;height:22px;font-size:11px;border-radius:5px}
-.editGoalsNote{margin-top:18px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 18px;font-size:13px;line-height:1.65;color:var(--text)}
-.editGoalsNote p{margin:0}
-.editGoalsNote p+p{margin-top:4px;color:var(--muted)}
+.unallocRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;border:1px dashed var(--line);background:transparent;font-size:13px;color:var(--muted)}
+.unallocRow strong{color:var(--text)}
+.guideRail{background:var(--panel);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:grid}
+.guideTier{padding:14px 12px;border-bottom:1px solid var(--line);font-size:12px;line-height:1.45}
+.guideTier:last-child{border-bottom:0}
+.guideTier .bigNum{display:block;font-size:26px;font-weight:900;letter-spacing:-1px;line-height:1.1;margin-bottom:4px;color:var(--text)}
+.guideTier .guideHead{font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--text);font-size:13px}
 
-/* 3.png — View Goals */
-.modeToggleWrap{display:flex;justify-content:center;margin:0 0 22px}
-.modeToggle{display:inline-flex;border:2px solid var(--text);border-radius:999px;overflow:hidden;background:var(--panel)}
-.modeToggle button{border:0;background:transparent;color:var(--text);padding:9px 22px;font-size:14px;font-weight:700;transition:background .14s,color .14s}
+/* VIEW GOALS (26722.jpg + 26723.jpg) */
+.modeToggleWrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 0 22px}
+.modeToggle{display:inline-flex;border:2px solid var(--text);border-radius:999px;overflow:hidden;background:var(--panel);flex-wrap:wrap}
+.modeToggle button{border:0;background:transparent;color:var(--text);padding:9px 18px;font-size:14px;font-weight:700;transition:background .14s,color .14s}
 .modeToggle button+button{border-left:2px solid var(--text)}
 .modeToggle button.active{background:var(--accent);color:var(--accentText)}
+.capChecks{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--muted)}
+.capChecks label{display:inline-flex;align-items:center;gap:7px;margin:0;cursor:pointer;color:var(--text);font-size:13px}
+.capChecks input{width:auto;margin:0;accent-color:var(--accent)}
 .viewGoalsLayout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
 .goalColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .goalCol{display:flex;flex-direction:column;gap:18px}
 .goalCardWrap{display:flex;flex-direction:column}
 .goalTab{align-self:flex-start;margin-left:14px;padding:3px 14px;border:2px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--panel2);font-size:12px;font-weight:800;color:var(--muted)}
 .goalCard{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
-.goalCardHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;cursor:pointer}
+.goalCardHead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;cursor:pointer}
 .goalCardName{font-size:20px;font-weight:800;letter-spacing:-.5px;line-height:1.2}
-.goalTargetBubble{flex:0 0 auto;border:2px solid var(--text);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;white-space:nowrap}
+.dualBubbles{display:flex;gap:6px;flex-shrink:0;align-items:center}
+.loggedBubble{border:1.5px solid var(--line);background:var(--panel2);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.targetBubble{border:2px solid var(--text);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
 .goalSubItems{display:grid;gap:7px}
-.goalSubItem{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;cursor:pointer;padding:4px 0}
+.goalSubItem{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;cursor:pointer;padding:3px 0}
 .goalSubPill{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:4px 9px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .goalSubItem:hover .goalSubPill{border-color:var(--text)}
-.goalSubHrs{font-size:12px;color:var(--muted);white-space:nowrap;font-weight:700}
 .goalProgressMeta{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted)}
 
-/* 5.png — Start a Timer (a -> b -> c) */
-.timerFlowCard{max-width:740px;margin:20px auto 0;background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
-.timerStepPicker{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:12px;align-items:stretch;margin:26px 0}
-.timerBigSelect{height:84px;font-size:20px;font-weight:700;border:2px solid var(--line);border-radius:16px;padding:14px 18px;background:var(--panel2);color:var(--text)}
-.timerBigSelect:focus{border-color:var(--text);background:var(--panel)}
-.timerArrows{display:grid;gap:8px}
-.timerArrowBtn{border:2px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;font-size:16px;font-weight:900;display:grid;place-items:center}
-.timerArrowBtn:hover{border-color:var(--text);background:var(--panel2)}
-.timerStepFoot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px}
-.timerStepPrompt{font-size:24px;font-weight:800;letter-spacing:-.6px}
-.timerRunCard{max-width:860px;margin:16px auto 0;background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow);display:grid;gap:22px}
+/* START A TIMER (26724.jpg + 26728.jpg — Centered, Radio list + Progress + Big Arrow) */
+.timerCenterWrap{min-height:calc(100vh - 100px);display:flex;align-items:center;justify-content:center}
+.timerFlowCard{width:min(820px,100%);background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow)}
+.timerFlowHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.timerStepBoxTitle{border:2px solid var(--line);border-radius:10px;padding:6px 14px;font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:var(--panel2)}
+.timerRadioBody{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:16px;align-items:stretch}
+.timerRadioList{display:grid;gap:10px;max-height:420px;overflow-y:auto;padding-right:4px}
+.timerRadioRow{display:grid;grid-template-columns:22px 30px minmax(0,1.2fr) minmax(130px,.9fr);gap:10px;align-items:center;padding:11px 12px;border:2px solid var(--line);border-radius:14px;background:var(--panel2);cursor:pointer;transition:border-color .12s,background .12s}
+.timerRadioRow.selected{border-color:var(--text);background:var(--panel)}
+.timerRadioRow input[type="radio"]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.timerNumBadge{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--text);display:grid;place-items:center;font-size:12px;font-weight:800}
+.timerRadioName{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.timerMiniProg{display:flex;flex-direction:column;gap:3px}
+.timerMiniBar{height:7px;background:var(--panel);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.timerMiniBar>div{height:100%;background:var(--accent)}
+.timerMiniText{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.timerBigNextBtn{border:2px solid var(--text);border-radius:18px;background:var(--panel);color:var(--text);font-size:38px;font-weight:900;display:grid;place-items:center;min-height:140px;transition:background .14s,color .14s,transform .12s}
+.timerBigNextBtn:hover{background:var(--accent);color:var(--accentText);transform:translateX(2px)}
+.timerRunCard{width:min(860px,100%);background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow);display:grid;gap:20px}
 .timerActionBox{width:100%;height:190px;border:2px solid var(--line);border-radius:18px;background:var(--panel2);padding:18px 22px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
 .timerActionFit{font-weight:900;letter-spacing:-.03em;line-height:1.12;word-break:break-word;max-width:100%}
 .timerRunBottom{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
-.timerClockBox{border:2px solid var(--line);border-radius:18px;background:var(--panel2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 16px}
+.timerClockBox{border:2px solid var(--line);border-radius:18px;background:var(--panel2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 16px;gap:8px}
 .timerDigits{font-size:clamp(42px,6.5vw,68px);font-weight:900;letter-spacing:-3px;font-variant-numeric:tabular-nums;line-height:1}
 .timerDigits.running{color:var(--good)}
 .timerRunBtns{display:grid;gap:10px}
@@ -184,68 +197,64 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}
 .timerRunPill.quitPill{border-color:var(--danger);color:var(--danger)}
 .timerRunPill.quitPill:hover{background:var(--danger);color:#fff}
 
-/* 6.png — Settings */
+/* SETTINGS (26729.jpg, 26726.jpg, 26725.jpg) */
 .settingsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .themeChoice{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);cursor:pointer;margin-bottom:10px}
 .themeChoice.active{border-color:var(--text);background:var(--panel)}
 .themeChoice input[type="radio"]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.timedSlotList{display:grid;gap:8px;margin:10px 0}
+.timedSlotRow{display:grid;grid-template-columns:1fr 1fr 1.2fr auto;gap:6px;align-items:center}
+.timedSlotRow input[type="time"],.timedSlotRow select{padding:7px 8px;font-size:13px}
 
-/* Windows Regional Formats (kept as currently is) */
-.windowsFormats{padding:0 0 18px;overflow:hidden}.windowsFormats>h2{margin:20px 20px 12px}.winFormatGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 14px}.winFormatGrid>.winGroup{margin:0}.winGroup .winGroup{margin:8px 0 14px}.winExample{background:var(--panel2)}.winGroup{border:1px solid var(--line);margin:18px 20px 0;padding:12px 14px 14px;min-width:0}.winGroup legend{padding:0 5px;font-size:14px}.winExampleRow{display:grid;grid-template-columns:125px minmax(0,220px);align-items:center;gap:10px;margin:6px 0}.winExampleRow span{font-size:13px}.winExampleRow output{border:1px solid var(--line);background:var(--panel2);padding:7px 9px;border-radius:3px;min-height:35px}.winControlRow{display:grid;grid-template-columns:115px minmax(0,1fr);gap:12px;align-items:center;margin:8px 0}.winControlRow label{margin:0;font-size:13px;color:var(--text)}.winControlRow select{border-radius:3px;padding:6px 8px;min-width:0}.winHelp{font-size:13px;line-height:1.55;margin:18px 0 2px;color:var(--text)}
+/* Date & Time Format (26726.jpg + 26725.jpg) */
+.dtCols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dtPanel{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel2);display:grid;gap:12px}
+.syntaxBox{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px;font-size:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.syntaxBox code{font-weight:800;color:var(--text)}
+.fmtGroup{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px}
+.fmtGroupTitle{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.fmtRadioList{display:grid;gap:6px}
+.fmtRadioOpt{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin:0;color:var(--text)}
+.fmtRadioOpt input[type="radio"]{width:auto;margin:0;accent-color:var(--accent)}
+.fmtPreviewTag{margin-left:auto;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:var(--panel2)}
+.fmtCustomInput{margin-top:6px;padding:7px 10px;font-size:13px;font-family:Consolas,monospace}
+.dtExampleBox{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px;display:grid;gap:6px;font-size:13px}
+.dtExampleRow{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.dtExampleRow output{font-weight:700;padding:4px 8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line)}
 
-/* Modals, Toast, Screensaver */
+/* Modals, Toast, Screensaver, Loader */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;padding:18px;z-index:30}
 .modal.open{display:flex}.modalBox{width:min(560px,100%);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:22px;max-height:90vh;overflow:auto}
 .toast{position:fixed;right:18px;bottom:18px;background:var(--accent);color:var(--accentText);padding:12px 15px;border-radius:12px;display:none;z-index:120;transition:transform .35s ease,opacity .35s ease}.toast.toast-out{transform:translateX(140%);opacity:0}
 .screensaver{position:fixed;inset:0;z-index:80;background:var(--bg);color:var(--text);display:none;align-items:center;justify-content:center;padding:5vw}.screensaver.open{display:flex}
-.screensaverPanel{position:relative;overflow:hidden;isolation:isolate;width:min(1000px,90vw);height:min(620px,78vh);border:1px solid var(--line);border-radius:24px;display:flex;align-items:center;justify-content:center;background:var(--panel);font-size:clamp(36px,7vw,92px);letter-spacing:-.06em;font-weight:650}
+.screensaverPanel{position:relative;overflow:hidden;isolation:isolate;width:min(1000px,90vw);height:min(620px,78vh);border:1px solid var(--line);border-radius:24px;display:flex;align-items:center;justify-content:center;background:var(--panel);font-size:clamp(34px,6.5vw,84px);letter-spacing:-.05em;font-weight:650;padding:30px}
 .screensaverPanel button{position:absolute;right:26px;bottom:26px;z-index:3;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:50%;width:72px;height:72px;display:inline-flex;align-items:center;justify-content:center;font-size:32px}
-.ssContent{position:relative;z-index:2;max-width:82%}.ssEyebrow{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}.ssBig{display:block}
-.targetModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0 10px}.targetMode{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:10px 8px;font:inherit;font-size:13px}.targetMode.active{background:var(--accent);color:var(--accentText);border-color:var(--accent)}.targetChoice{margin-top:5px}.targetHint{font-size:11px;color:var(--muted);margin-top:5px}
-
-/* 4.png — 6-stage morphing pill loader with diagonal sheen revealing "hours" */
+.ssContent{position:relative;z-index:2;max-width:84%}.ssEyebrow{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}.ssBig{display:block}
 .loadingScreen{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg);color:var(--text);transition:opacity .25s,visibility .25s}
 .loadingScreen.hidden{opacity:0;visibility:hidden;pointer-events:none}
 .hoursPillLoader{position:relative;width:184px;height:112px;border:2.5px solid var(--text);border-radius:56px;display:grid;place-items:center;overflow:hidden;background:var(--panel);animation:hoursPillMorph 1.9s cubic-bezier(.45,.05,.55,.95) infinite}
 .hoursPillWord{font-size:30px;font-weight:800;letter-spacing:-1.4px;position:relative;z-index:2;animation:hoursWordPulse 1.9s ease-in-out infinite}
 .hoursPillSheen{position:absolute;inset:-40%;z-index:1;pointer-events:none;background:repeating-linear-gradient(-55deg,transparent 0 14px,var(--line) 14px 18px,transparent 18px 34px);opacity:.65;animation:hoursSheenMove 1.9s linear infinite}
-@keyframes hoursPillMorph{
-  0%,100%{width:176px;height:108px;border-radius:42px}
-  20%{width:184px;height:106px;border-radius:64px}
-  42%{width:170px;height:112px;border-radius:56px}
-  62%{width:210px;height:122px;border-radius:70px}
-  80%{width:118px;height:118px;border-radius:50%}
-  92%{width:84px;height:118px;border-radius:48px}
-}
-@keyframes hoursSheenMove{
-  0%{transform:translateX(-65%);opacity:0}
-  18%{opacity:.75}
-  50%{transform:translateX(0%);opacity:.85}
-  65%{opacity:.15}
-  82%{transform:translateX(45%);opacity:.75}
-  100%{transform:translateX(75%);opacity:0}
-}
-@keyframes hoursWordPulse{
-  0%,35%{opacity:0;transform:scale(.88)}
-  52%,70%{opacity:1;transform:scale(1)}
-  82%,100%{opacity:0;transform:scale(.9)}
-}
+@keyframes hoursPillMorph{0%,100%{width:176px;height:108px;border-radius:42px}20%{width:184px;height:106px;border-radius:64px}42%{width:170px;height:112px;border-radius:56px}62%{width:210px;height:122px;border-radius:70px}80%{width:118px;height:118px;border-radius:50%}92%{width:84px;height:118px;border-radius:48px}}
+@keyframes hoursSheenMove{0%{transform:translateX(-65%);opacity:0}18%{opacity:.75}50%{transform:translateX(0%);opacity:.85}65%{opacity:.15}82%{transform:translateX(45%);opacity:.75}100%{transform:translateX(75%);opacity:0}}
+@keyframes hoursWordPulse{0%,35%{opacity:0;transform:scale(.88)}52%,70%{opacity:1;transform:scale(1)}82%,100%{opacity:0;transform:scale(.9)}}
 
-@media(max-width:920px){
-  .entryFrame{grid-template-columns:1fr;min-height:auto}
-  .editGoalsLayout,.viewGoalsLayout{grid-template-columns:1fr}
-  .braindumpScroll{height:210px}
-  .goalColumns{grid-template-columns:1fr}
-  .settingsGrid,.grid,.grid3,.winFormatGrid{grid-template-columns:1fr}
+@media(max-width:980px){
+  .entryFrame,.editGoalsLayout,.viewGoalsLayout,.dtCols{grid-template-columns:1fr}
+  .braindumpScroll{height:200px}
+  .goalColumns,.settingsGrid,.grid,.grid3{grid-template-columns:1fr}
+  .timerRadioBody{grid-template-columns:1fr}
+  .timerBigNextBtn{min-height:64px}
 }
 @media(max-width:680px){
   .app{padding:16px 13px 56px}
   .entryFrame{padding:20px}
-  .timerRunBottom,.etaGrid,.timerSelects{grid-template-columns:1fr}
+  .timerRunBottom,.etaGrid,.timerSelects,.homeNavRow2{grid-template-columns:1fr}
+  .timerRadioRow{grid-template-columns:20px 26px minmax(0,1fr)}
+  .timerMiniProg{grid-column:1/-1}
   .goalHeaderRow{grid-template-columns:26px minmax(0,1fr) 68px auto}
-  .subList{margin-left:14px}
-  .winControlRow{grid-template-columns:1fr;gap:4px}
-  .winExampleRow{grid-template-columns:100px minmax(0,1fr)}
+  .subList{margin-left:12px}
+  .timedSlotRow{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -270,6 +279,24 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}
 </div>
 
 <script>
+const DEFAULT_TIMED_THEMES=[
+  {start:"00:00",end:"05:59",theme:"dark"},
+  {start:"06:00",end:"17:59",theme:"light"},
+  {start:"18:00",end:"23:59",theme:"dark"}
+];
+
+const SHORT_DATE_PRESETS=["M/d/yyyy","MM/dd/yyyy","dd/MM/yyyy","dd-MM-yyyy","yyyy-MM-dd","MMM d, yyyy","d MMM yyyy"];
+const LONG_DATE_PRESETS=["dddd, MMMM d, yyyy","dddd - MMMM d, yyyy","dddd, d MMMM yyyy","d MMMM yyyy"];
+const SHORT_TIME_PRESETS=["HH:mm","H:mm","h:mm tt","hh:mm tt"];
+const LONG_TIME_PRESETS=["HH:mm:ss","H:mm:ss","h:mm:ss tt","hh:mm:ss tt"];
+
+const ALL_THEMES=[
+  ["system","System"],["dark","Dark"],["light","Light"],["paper","Paper"],["midnight","Midnight"],
+  ["amoled","AMOLED"],["graphite","Graphite"],["terminal","Terminal"],["matrix","Matrix"],
+  ["typewriter","Typewriter"],["newspaper","Newspaper"],["brutalist","Brutalist"],
+  ["cyberpunk","Cyberpunk"],["frost","Frost"],["deep-blue","Deep Blue"]
+];
+
 const defaultState=()=>({
   pursuits:[],
   entries:[],
@@ -277,7 +304,8 @@ const defaultState=()=>({
   braindump:"",
   goalViewMode:"custom",
   themeMode:"fixed",
-  theme:"dark",
+  theme:"system",
+  timedThemes:JSON.parse(JSON.stringify(DEFAULT_TIMED_THEMES)),
   wishfulDefault:8,
   pursuitSort:"custom",
   weekendMode:false,
@@ -290,12 +318,15 @@ const defaultState=()=>({
   longTimeFormat:"HH:mm:ss",
   amSymbol:"AM",
   pmSymbol:"PM",
-  titleCaseTasks:false
+  titleCaseTasks:false,
+  titleCaseMode:"none",
+  quitLogs:[]
 });
 
 let state=defaultState();
 let currentPage="entry";
 let timerFlow={step:"a",pursuitId:"",categoryId:""};
+let selectedHistoryIds=new Set();
 let timerInterval=null;
 let saveQueue=Promise.resolve();
 let braindumpSaveTimer=null;
@@ -309,9 +340,11 @@ function normalizeLoadedState(raw){
   if(!Array.isArray(s.pursuits))s.pursuits=[];
   if(!Array.isArray(s.entries))s.entries=[];
   if(typeof s.braindump!=="string")s.braindump="";
-  if(s.goalViewMode!=="reasonable")s.goalViewMode="custom";
-  if(s.theme==="system"){s.themeMode="timed";s.theme="dark";}
+  if(!["custom","reasonable","az","za"].includes(s.goalViewMode))s.goalViewMode="custom";
   if(s.themeMode!=="timed"&&s.themeMode!=="fixed")s.themeMode="fixed";
+  if(!Array.isArray(s.timedThemes)||!s.timedThemes.length)s.timedThemes=JSON.parse(JSON.stringify(DEFAULT_TIMED_THEMES));
+  if(!["none","without-prep","with-prep"].includes(s.titleCaseMode))s.titleCaseMode=s.titleCaseTasks?"without-prep":"none";
+  if(!Array.isArray(s.quitLogs))s.quitLogs=[];
   return s;
 }
 
@@ -320,7 +353,7 @@ function persist(){
   window.__hoursSaving=true;
   saveQueue=saveQueue.then(async()=>{
     const r=await fetch("/api/state",{method:"PUT",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify(snapshot),cache:"no-store"});
-    if(r.status===401){location.replace("/landing.html");throw new Error("session expired")}
+    if(r.status===401){location.replace("/login.html");throw new Error("session expired")}
     if(!r.ok){let msg="save failed";try{const j=await r.json();msg=j.error||msg}catch{}throw new Error(msg)}
   });
   return saveQueue.then(()=>{window.__hoursLastRemote=JSON.stringify(snapshot);window.__hoursSaving=false;}).catch(e=>{window.__hoursSaving=false;console.error(e);showToast(e.message||"Could not save changes.");throw e});
@@ -330,8 +363,33 @@ function uid(){return crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.
 function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
 function secFmt(sec){sec=Math.max(0,Math.floor(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
 function human(sec){sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);if(h)return `${h}h ${m}m`;if(m)return `${m}m`;return `${sec}s`}
-function fmtHrsShort(h){const n=Number(h)||0;return Number.isInteger(n)?`${n} hrs`:`${Number(n.toFixed(1))} hrs`}
+function fmtHrsBubble(sec){const h=sec/3600;if(h===0)return "0h";if(h<1)return `${Math.round(sec/60)}m`;return `${Number(h.toFixed(1))}h`}
+function fmtTargetBubble(h){const n=Number(h)||0;return Number.isInteger(n)?`${n}h`:`${Number(n.toFixed(1))}h`}
 function zone(){return state.timeZone||Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC"}
+
+function applyCapDisplay(str){
+  const text=String(str||"");
+  if(state.titleCaseMode==="with-prep"){
+    return text.toLocaleLowerCase().replace(/\b([a-z])/g,m=>m.toLocaleUpperCase());
+  }
+  if(state.titleCaseMode==="without-prep"){
+    return text.toLocaleLowerCase().replace(/\b([a-z])/g,m=>m.toLocaleUpperCase()).replace(/\b(a|an|the|and|but|or|nor|for|so|yet|as|at|by|in|of|on|per|to|up|via|with|from|into|onto|over|under|while)\b/gi,(m,w,off)=>off===0?m[0].toUpperCase()+m.slice(1).toLowerCase():m.toLowerCase());
+  }
+  return text;
+}
+
+function validateFormatPattern(pattern,kind){
+  const p=String(pattern||"").trim();
+  if(!p||p.length>50)return false;
+  if(kind==="date"){
+    const stripped=p.replace(/yyyy|yy|dddd|ddd|dd|d|MMMM|MMM|MM|M/g,"");
+    if(!/(yyyy|yy|dddd|ddd|dd|d|MMMM|MMM|MM|M)/.test(p))return false;
+    return /^[0-9\s\-/,.:]+$/.test(stripped);
+  }
+  const stripped=p.replace(/HH|H|hh|h|mm|m|ss|s|tt/g,"");
+  if(!/(HH|H|hh|h|mm|m|ss|s)/.test(p))return false;
+  return /^[0-9\s\-/,.:]+$/.test(stripped);
+}
 
 function formatWindowsPattern(ms,pattern,kind){
   const d=new Date(ms), z=zone();
@@ -342,9 +400,9 @@ function formatWindowsPattern(ms,pattern,kind){
   const hour24=Number(p.hour)%24, hour12=hour24%12||12, am=hour24<12;
   const vals={yyyy:p.year,yy:p.year.slice(-2),MMMM:monthLong,MMM:monthShort,MM:String(p.month).padStart(2,"0"),M:String(Number(p.month)),dddd:weekdayLong,ddd:weekdayShort,dd:String(p.day).padStart(2,"0"),d:String(Number(p.day)),HH:String(hour24).padStart(2,"0"),H:String(hour24),hh:String(hour12).padStart(2,"0"),h:String(hour12),mm:String(p.minute).padStart(2,"0"),m:String(Number(p.minute)),ss:String(p.second).padStart(2,"0"),s:String(Number(p.second)),tt:am?(state.amSymbol||"AM"):(state.pmSymbol||"PM")};
   const tokens=kind==="date"?/yyyy|dddd|ddd|dd|d|MMMM|MMM|MM|M|yy/g:/HH|H|hh|h|mm|m|ss|s|tt/g;
-  return pattern.replace(tokens,t=>vals[t]??t);
+  return String(pattern||"").replace(tokens,t=>vals[t]??t);
 }
-function dateOnly(ms){const fmt=state.shortDateFormat||({"dd/MM/yyyy":"dd/MM/yyyy","MM/dd/yyyy":"MM/dd/yyyy","yyyy-MM-dd":"yyyy-MM-dd","dddd, d MMMM yyyy":"dddd, d MMMM yyyy"}[state.dateFormat]||"MMM d, yyyy");return formatWindowsPattern(ms,fmt,"date")}
+function dateOnly(ms){return formatWindowsPattern(ms,state.shortDateFormat||"MMM d, yyyy","date")}
 function timeOnly(ms){return formatWindowsPattern(ms,state.shortTimeFormat||(state.timeFormat==="24h"?"HH:mm":"h:mm tt"),"time")}
 function dateTime(ms){return `${dateOnly(ms)} ${timeOnly(ms)}`}
 function inputDateNow(){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:zone(),year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const m=Object.fromEntries(parts.map(x=>[x.type,x.value]));return `${m.year}-${m.month}-${m.day}`}
@@ -371,24 +429,32 @@ function hours(sec){return sec/3600}
 function pfind(id){return state.pursuits.find(p=>p.id===id)}
 function cfind(pid,id){return pfind(pid)?.categories?.find(c=>c.id===id)}
 function total(pid,cid=null){return state.entries.filter(e=>e.pursuitId===pid&&(!cid||e.categoryId===cid)).reduce((a,e)=>a+e.duration,0)}
+function unallocatedLogged(pid){return state.entries.filter(e=>e.pursuitId===pid&&!e.categoryId).reduce((a,e)=>a+e.duration,0)}
 function allTotal(){return state.entries.reduce((a,e)=>a+e.duration,0)}
 function activePursuits(){return state.pursuits.filter(p=>!p.archived&&!p.deletedAt)}
 function archivedPursuits(){return state.pursuits.filter(p=>p.archived&&!p.deletedAt)}
 function recyclePursuits(){return state.pursuits.filter(p=>p.deletedAt)}
 
-function showToast(t,life=2200){
+function sumSubTargets(p){
+  return (p.categories||[]).filter(c=>!c.archived).reduce((s,c)=>s+(Number(c.target)||0),0);
+}
+function unallocatedTarget(p){
+  const main=Number(p.target)||0;
+  return Math.max(0,Number((main-sumSubTargets(p)).toFixed(2)));
+}
+
+function showToast(t,life=2400){
   const x=$("#toast");clearTimeout(showToast.t);
   x.classList.remove("toast-out");x.textContent=t;x.style.display="block";x.offsetWidth;
   showToast.t=setTimeout(()=>{x.classList.add("toast-out");setTimeout(()=>{x.style.display="none";x.classList.remove("toast-out")},360)},life);
 }
 
 const screensaverScenes=[
+  {tag:"Just show up.",html:"It doesn't have to be a perfect session.<br>Just have to have not quit."},
   {tag:"A little, often.",html:"Put in<br>the hours."},
   {tag:"No grand gestures required.",html:"Just show<br>up."},
   {tag:"Time is the proof.",html:"Keep<br>going."},
-  {tag:"One session at a time.",html:"Make the<br>hours count."},
-  {tag:"Less planning. More doing.",html:"Start<br>where you are."},
-  {tag:"Your time adds up.",html:"Stay with<br>the work."}
+  {tag:"One session at a time.",html:"Make the<br>hours count."}
 ];
 let lastScreensaverScene=-1;
 function openScreensaver(){
@@ -400,10 +466,6 @@ function openScreensaver(){
   $("#screensaver").classList.add("open");
 }
 function closeScreensaver(){$("#screensaver").classList.remove("open")}
-
-function titleCaseTask(value){
-  return value.toLocaleLowerCase().replace(/\b([a-z])/g,m=>m.toLocaleUpperCase()).replace(/\b(a|an|the|and|but|or|nor|for|so|yet|as|at|by|in|of|on|per|to|up|via|with|from|into|onto|over|under|while)\b/gi,(m,word,offset)=>offset===0?m[0].toUpperCase()+m.slice(1).toLowerCase():m.toLowerCase());
-}
 
 function openModal(html){$("#modalBox").innerHTML=html;$("#modal").classList.add("open")}
 function closeModal(){$("#modal").classList.remove("open")}
@@ -426,7 +488,7 @@ function go(page,opts={}){
   }
   currentPage=page;
   render();
-  if(!opts.noLoader)showLoading(260);
+  if(!opts.noLoader)showLoading(240);
 }
 
 function onBraindumpInput(val){
@@ -440,15 +502,68 @@ function flushBraindump(val){
   persist();
 }
 
-function applyTheme(){
-  let t=state.theme||"dark";
-  if(state.themeMode==="timed"||t==="system"){
-    const hour=Number(new Intl.DateTimeFormat("en-US",{timeZone:zone(),hour:"2-digit",hourCycle:"h23"}).format(new Date()));
-    t=(hour>=18||hour<6)?"dark":"light";
-  }
-  document.body.className=t==="light"?"":t;
+/* =========================================================
+   THEMES: FIXED (with System) + TIMED (auto-arranged 00:00-23:59)
+   ========================================================= */
+function hhmmToMin(str){
+  const [h,m]=String(str||"00:00").split(":").map(Number);
+  return Math.max(0,Math.min(1439,(h||0)*60+(m||0)));
 }
-setInterval(()=>{if(state.themeMode==="timed")applyTheme()},60000);
+function minToHhmm(mins){
+  const clamped=Math.max(0,Math.min(1439,Math.round(mins)));
+  return String(Math.floor(clamped/60)).padStart(2,"0")+":"+String(clamped%60).padStart(2,"0");
+}
+function autoArrangeTimedSlots(slots){
+  let list=(slots||[]).map(s=>({
+    startMin:hhmmToMin(s.start),
+    endMin:hhmmToMin(s.end),
+    theme:s.theme||"dark"
+  }));
+  if(!list.length)return JSON.parse(JSON.stringify(DEFAULT_TIMED_THEMES));
+  list.sort((a,b)=>a.startMin-b.startMin);
+  // Ensure contiguous coverage from 00:00 to 23:59
+  const arranged=[];
+  let cursor=0;
+  for(const item of list){
+    if(item.startMin>cursor){
+      arranged.push({start:minToHhmm(cursor),end:minToHhmm(item.startMin-1),theme:"dark"});
+      cursor=item.startMin;
+    }
+    const start=cursor;
+    const end=Math.max(start,Math.min(1439,item.endMin));
+    arranged.push({start:minToHhmm(start),end:minToHhmm(end),theme:item.theme});
+    cursor=end+1;
+    if(cursor>1439)break;
+  }
+  if(cursor<=1439){
+    arranged.push({start:minToHhmm(cursor),end:"23:59",theme:"dark"});
+  }
+  return arranged;
+}
+
+function resolveThemeName(t){
+  if(t==="system"){
+    return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  }
+  return t||"dark";
+}
+
+function applyTheme(){
+  let chosen=state.theme||"system";
+  if(state.themeMode==="timed"){
+    const parts=new Intl.DateTimeFormat("en-US",{timeZone:zone(),hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+    const h=Number(parts.find(x=>x.type==="hour")?.value||0)%24;
+    const m=Number(parts.find(x=>x.type==="minute")?.value||0);
+    const nowMin=h*60+m;
+    const slots=state.timedThemes||DEFAULT_TIMED_THEMES;
+    const hit=slots.find(s=>nowMin>=hhmmToMin(s.start)&&nowMin<=hhmmToMin(s.end));
+    chosen=hit?hit.theme:"dark";
+  }
+  const finalTheme=resolveThemeName(chosen);
+  document.body.className=finalTheme==="light"?"":finalTheme;
+}
+window.matchMedia?.("(prefers-color-scheme: dark)").addEventListener?.("change",()=>applyTheme());
+setInterval(()=>{if(state.themeMode==="timed")applyTheme()},30000);
 
 function cleanupRecycleBin(){
   const cutoff=Date.now()-14*86400000;
@@ -475,11 +590,11 @@ async function boot(){
       cleanupRecycleBin();
       render();
       connectRealtime();
-      showLoading(220);
+      showLoading(200);
       return;
     }
     const g=await fetch("/api/guest",{credentials:"include",cache:"no-store"});
-    if(!g.ok){location.replace("/landing.html");return}
+    if(!g.ok){location.replace("/login.html");return}
     const gj=await g.json();
     window.__hoursGuest=true;
     state=normalizeLoadedState(gj.state);
@@ -487,10 +602,10 @@ async function boot(){
     cleanupRecycleBin();
     render();
     connectRealtime();
-    showLoading(220);
+    showLoading(200);
   }catch(e){
     console.error(e);
-    location.replace("/landing.html");
+    location.replace("/login.html");
   }
 }
 
@@ -527,7 +642,7 @@ function connectRealtime(){
 }
 
 /* =========================================================
-   PAGE 1: ENTRY SCREEN (1.png)
+   HOME PAGE (26722.jpg)
    ========================================================= */
 function entryPage(){
   const active=state.active;
@@ -535,34 +650,35 @@ function entryPage(){
   return `
   <section class="entryFrame">
     <div class="entryLeft">
-      <label class="entryLabel" for="entryBraindump">Enter braindump</label>
+      <label class="entryLabel" for="entryBraindump">Braindump</label>
       <textarea id="entryBraindump" class="braindumpBox" placeholder="Dump everything on your mind here. It stays right here until you act on it…" oninput="onBraindumpInput(this.value)" onblur="flushBraindump(this.value)">${esc(state.braindump||"")}</textarea>
       <div class="entryBrandRow">
         <span class="entryLogo">hours.</span>
         <button type="button" class="jsuPipeBtn" onclick="openJSUModal()" title="Just Show Up">JSU</button>
       </div>
     </div>
+
     <div class="entryRight">
-      <div class="entryNavStack">
-        <button class="entryPillBtn" onclick="go('edit-goals')">edit goals</button>
-        <button class="entryPillBtn" onclick="go('view-goals')">view goals</button>
-        <button class="entryPillBtn ${active?'runningPill':''}" onclick="go('timer')">start a timer ${runText}</button>
-        <button class="entryPillBtn" onclick="go('settings')">settings</button>
+      <div class="homeTopMantra">JUST SHOW UP</div>
+      <div class="homeNavGrid">
+        <div class="homeNavRow2">
+          <button class="entryPillBtn" onclick="go('edit-goals')">edit goals</button>
+          <button class="entryPillBtn" onclick="go('view-goals')">view goals</button>
+        </div>
+        <button class="entryRectBtn ${active?'runningPill':''}" onclick="go('timer')">Start a timer ${runText}</button>
+        <div class="homeNavRow2">
+          <button class="entryPillBtn" onclick="go('settings')">settings</button>
+          <button class="entryPillBtn" onclick="go('history')">history</button>
+        </div>
+        <div class="homeNavRow2">
+          <button class="entryPillBtn" onclick="go('analytics')">analytics</button>
+          <button class="entryPillBtn" onclick="go('archived')">archived</button>
+        </div>
+        <button class="turnOffRectBtn" onclick="openScreensaver()">turn off</button>
       </div>
-      <div class="jsuMantra">
-        <strong>JUST SHOW UP</strong>
-        <span>Don't need to be award-winning</span>
-        <span>Just need to put in the hours</span>
-        <span>Just need to NOT quit</span>
-      </div>
+      <div class="homeSubMantra">It doesn't have to be a perfect session. Just have to have not quit.</div>
     </div>
-  </section>
-  <div class="entryFooterLinks">
-    <button class="linkBtn" onclick="go('history')">History (${state.entries.length})</button>
-    <button class="linkBtn" onclick="go('analytics')">Analytics</button>
-    <button class="linkBtn" onclick="go('archived')">Archived</button>
-    <button class="linkBtn" onclick="openScreensaver()">Turn off</button>
-  </div>`;
+  </section>`;
 }
 
 function lastShowedUp(pid,cid=null){
@@ -573,15 +689,15 @@ function openJSUModal(){
   const now=Date.now(), items=[];
   for(const p of activePursuits()){
     const last=lastShowedUp(p.id);
-    if(!last||now-last>=3*86400000)items.push({name:p.name,type:"Goal",last,pid:p.id,cid:null});
+    if(!last||now-last>=3*86400000)items.push({name:applyCapDisplay(p.name),type:"Goal",last,pid:p.id,cid:null});
     for(const c of (p.categories||[]).filter(c=>!c.archived)){
       const cl=lastShowedUp(p.id,c.id);
-      if(!cl||now-cl>=3*86400000)items.push({name:p.name+" · "+c.name,type:"Action",last:cl,pid:p.id,cid:c.id});
+      if(!cl||now-cl>=3*86400000)items.push({name:applyCapDisplay(p.name)+" · "+applyCapDisplay(c.name),type:"Action",last:cl,pid:p.id,cid:c.id});
     }
   }
   openModal(`
     <div class="row"><h2>JUST SHOW UP · JSU</h2><button class="ghost" onclick="closeModal()">×</button></div>
-    <p class="muted small">No time logged yet, or 3+ days since you last showed up.</p>
+    <p class="muted small">It doesn't have to be a perfect session. Just have to have not quit.</p>
     <div style="margin-top:12px">
       ${items.map(x=>`<div class="jsuItem row"><div><b>${esc(x.name)}</b><div class="muted small">${x.type} · ${x.last?'Last logged '+dateOnly(x.last):'No time logged yet'}</div></div><button class="primary" onclick="closeModal();quickStartDirect('${x.pid}','${x.cid||''}')">SHOW UP</button></div>`).join("")||'<div class="muted">You have shown up recently for every active goal and action.</div>'}
     </div>
@@ -589,7 +705,7 @@ function openJSUModal(){
 }
 
 /* =========================================================
-   PAGE 2: EDIT GOALS (2.png) — Everything Reorderable
+   EDIT GOALS (26730.jpg + 26729.jpg + 26727.jpg)
    ========================================================= */
 function editGoalsPage(){
   const ps=activePursuits();
@@ -597,7 +713,7 @@ function editGoalsPage(){
   <section>
     <div class="screenTop">
       <div class="screenTopLeft">
-        <button class="circleBtn" aria-label="Back to entry screen" onclick="go('entry')">←</button>
+        <button class="circleBtn" aria-label="Back to home" onclick="go('entry')">←</button>
         <span class="pillHeading">edit goals</span>
       </div>
       <div class="actions" style="margin:0">
@@ -614,23 +730,27 @@ function editGoalsPage(){
       <div class="goalsEditorPanel" id="goalsEditorPanel">
         ${ps.length?ps.map((p,idx)=>renderEditGoalBlock(p,idx,ps.length)).join(""):`<div class="empty">No goals yet.<br><br><button class="primary" onclick="addGoalInline()">+ Add your first goal</button></div>`}
       </div>
-    </div>
 
-    <div class="editGoalsNote">
-      <p>give main (not sub) goals 10 hours if unsure, 100 hours if you wanna stop being a noob.</p>
-      <p>1000 hours once you finish 100 hours. 10000 hours after that. But first reach a 100 hours.</p>
+      <aside class="guideRail">
+        <div class="guideTier"><span class="guideHead">GIVE MAIN GOALS [NOT SUB]</span></div>
+        <div class="guideTier"><span class="bigNum">10</span>HOURS IF UNSURE</div>
+        <div class="guideTier"><span class="bigNum">100</span>HOURS IF YOU WANNA STOP BEING A NOOB</div>
+        <div class="guideTier"><span class="bigNum">1000</span>HOURS ONCE YOU FINISH 100 HOURS</div>
+        <div class="guideTier"><span class="bigNum">10000</span>HOURS AFTER 1000.<br><b>FIRST REACH A 100.</b></div>
+      </aside>
     </div>
   </section>`;
 }
 
 function renderEditGoalBlock(p,idx,totalGoals){
   const subs=(p.categories||[]).filter(c=>!c.archived);
+  const unalloc=unallocatedTarget(p);
   return `
   <div class="goalBlock" draggable="true" data-drag-type="goal" data-goal-id="${esc(p.id)}">
     <div class="goalHeaderRow">
       <div class="dragBox" title="Drag to reorder goal">⠿</div>
       <input type="text" value="${esc(p.name)}" placeholder="Goal name" onchange="renameGoalInline('${p.id}',this.value)">
-      <input type="number" class="hrsCircle" min="0" step="1" value="${p.target||''}" placeholder="100" title="Goal target hours" onchange="setGoalTargetInline('${p.id}',this.value)">
+      <input type="number" class="hrsCircle" min="0" step="1" value="${p.target||''}" placeholder="100" title="Goal total target hours" onchange="setGoalTargetInline('${p.id}',this.value)">
       <div class="miniBtns">
         <button class="miniBtn" title="Add sub-task" onclick="addSubInline('${p.id}')">+ sub</button>
         <button class="miniBtn" title="Move goal up" ${idx===0?"disabled":""} onclick="moveGoal('${p.id}',-1)">↑</button>
@@ -643,14 +763,18 @@ function renderEditGoalBlock(p,idx,totalGoals){
         <div class="subRow" draggable="true" data-drag-type="sub" data-goal-id="${esc(p.id)}" data-sub-id="${esc(c.id)}">
           <div class="dragBox" title="Drag to reorder sub-task (even across goals)">⠿</div>
           <input type="text" value="${esc(c.name)}" placeholder="Sub-task / autistic action" onchange="renameSubInline('${p.id}','${c.id}',this.value)">
-          <input type="number" class="hrsCircle" min="0" step="0.5" value="${c.target||''}" placeholder="10" title="Sub-task target hours" onchange="setSubTargetInline('${p.id}','${c.id}',this.value)">
+          <input type="number" class="hrsCircle" min="0" step="0.5" value="${c.target||0}" placeholder="10" title="Sub-task target hours" onchange="setSubTargetInline('${p.id}','${c.id}',this.value)">
           <div class="miniBtns">
             <button class="miniBtn" title="Move up" ${sidx===0?"disabled":""} onclick="moveSub('${p.id}','${c.id}',-1)">↑</button>
             <button class="miniBtn" title="Move down" ${sidx===subs.length-1?"disabled":""} onclick="moveSub('${p.id}','${c.id}',1)">↓</button>
-            <button class="miniBtn" title="Archive sub-task" onclick="archiveSubInline('${p.id}','${c.id}')">×</button>
+            <button class="miniBtn" title="Remove sub-task" onclick="archiveSubInline('${p.id}','${c.id}')">×</button>
           </div>
         </div>
       `).join("")}
+      <div class="unallocRow" title="Sum of all subgoals + Unallocated equals main goal hours">
+        <span>UNALLOCATED</span>
+        <strong>${fmtTargetBubble(unalloc)}</strong>
+      </div>
     </div>
   </div>`;
 }
@@ -665,9 +789,12 @@ function addGoalInline(){
 function addSubInline(pid){
   const p=pfind(pid);if(!p)return;
   if(!Array.isArray(p.categories))p.categories=[];
-  const c={id:uid(),name:"New Sub Task",target:10,archived:false,createdAt:Date.now()};
+  const room=unallocatedTarget(p);
+  const initial=Math.min(10,room);
+  const c={id:uid(),name:"New Sub Task",target:initial,archived:false,createdAt:Date.now()};
   p.categories.push(c);
   persist();render();
+  if(room===0)showToast("Main goal is fully allocated (0h left). Increase main goal hours to allocate more.");
   const inp=document.querySelector(`.subRow[data-sub-id="${c.id}"] input[type="text"]`);
   if(inp){inp.focus();inp.select();}
 }
@@ -678,22 +805,31 @@ function renameGoalInline(pid,val){
 }
 function setGoalTargetInline(pid,val){
   const p=pfind(pid);if(!p)return;
-  p.target=Math.max(0,Number(val)||0);
-  persist();
+  const sumSubs=sumSubTargets(p);
+  let next=Math.max(0,Number(val)||0);
+  if(next<sumSubs){
+    next=sumSubs;
+    showToast(`Main goal can't be less than allocated subgoals (${fmtTargetBubble(sumSubs)}).`);
+  }
+  p.target=next;
+  persist();render();
 }
 function renameSubInline(pid,cid,val){
   const c=cfind(pid,cid);if(!c)return;
-  let clean=val.trim();
-  if(clean){
-    if(state.titleCaseTasks)clean=titleCaseTask(clean);
-    c.name=clean;
-    persist();
-  }
+  const clean=val.trim();
+  if(clean){c.name=clean;persist();}
 }
 function setSubTargetInline(pid,cid,val){
-  const c=cfind(pid,cid);if(!c)return;
-  c.target=Math.max(0,Number(val)||0);
-  persist();
+  const p=pfind(pid), c=cfind(pid,cid);if(!p||!c)return;
+  const otherSubs=(p.categories||[]).filter(x=>!x.archived&&x.id!==cid).reduce((s,x)=>s+(Number(x.target)||0),0);
+  const maxAllowed=Math.max(0,(Number(p.target)||0)-otherSubs);
+  let next=Math.max(0,Number(val)||0);
+  if(next>maxAllowed){
+    next=maxAllowed;
+    showToast(`Capped at ${fmtTargetBubble(maxAllowed)} so subgoals don't exceed main goal (${fmtTargetBubble(p.target||0)}).`);
+  }
+  c.target=next;
+  persist();render();
 }
 function archiveSubInline(pid,cid){
   const c=cfind(pid,cid);if(!c)return;
@@ -704,10 +840,10 @@ function moveGoal(pid,dir){
   const idx=active.findIndex(p=>p.id===pid);
   const swapIdx=idx+dir;
   if(idx<0||swapIdx<0||swapIdx>=active.length)return;
-  const aId=active[idx].id, bId=active[swapIdx].id;
-  const iA=state.pursuits.findIndex(p=>p.id===aId), iB=state.pursuits.findIndex(p=>p.id===bId);
+  const iA=state.pursuits.findIndex(p=>p.id===active[idx].id);
+  const iB=state.pursuits.findIndex(p=>p.id===active[swapIdx].id);
   [state.pursuits[iA],state.pursuits[iB]]=[state.pursuits[iB],state.pursuits[iA]];
-  state.pursuitSort="custom";
+  state.goalViewMode="custom";
   persist();render();
 }
 function moveSub(pid,cid,dir){
@@ -725,7 +861,6 @@ function moveSub(pid,cid,dir){
 function bindEditGoalsDnD(){
   const panel=$("#goalsEditorPanel");if(!panel)return;
   let dragInfo=null;
-
   panel.querySelectorAll(".goalBlock").forEach(block=>{
     block.addEventListener("dragstart",e=>{
       if(e.target.closest(".subRow"))return;
@@ -735,66 +870,34 @@ function bindEditGoalsDnD(){
       e.dataTransfer.effectAllowed="move";
       e.dataTransfer.setData("text/plain","goal:"+dragInfo.goalId);
     });
-    block.addEventListener("dragend",()=>{
-      dragInfo=null;
-      panel.querySelectorAll(".dragging,.dragOver").forEach(el=>el.classList.remove("dragging","dragOver"));
-    });
-    block.addEventListener("dragover",e=>{
-      if(!dragInfo)return;
-      e.preventDefault();
-      if(dragInfo.type==="goal"&&dragInfo.goalId!==block.dataset.goalId){
-        block.classList.add("dragOver");
-      }else if(dragInfo.type==="sub"&&!e.target.closest(".subRow")){
-        block.classList.add("dragOver");
-      }
-    });
-    block.addEventListener("dragleave",e=>{
-      if(!block.contains(e.relatedTarget))block.classList.remove("dragOver");
-    });
+    block.addEventListener("dragend",()=>{dragInfo=null;panel.querySelectorAll(".dragging,.dragOver").forEach(el=>el.classList.remove("dragging","dragOver"));});
+    block.addEventListener("dragover",e=>{if(!dragInfo)return;e.preventDefault();if((dragInfo.type==="goal"&&dragInfo.goalId!==block.dataset.goalId)||(dragInfo.type==="sub"&&!e.target.closest(".subRow")))block.classList.add("dragOver");});
+    block.addEventListener("dragleave",e=>{if(!block.contains(e.relatedTarget))block.classList.remove("dragOver");});
     block.addEventListener("drop",e=>{
-      if(!dragInfo)return;
-      e.preventDefault();
-      block.classList.remove("dragOver");
+      if(!dragInfo)return;e.preventDefault();block.classList.remove("dragOver");
       if(dragInfo.type==="goal"){
-        const fromId=dragInfo.goalId, toId=block.dataset.goalId;
-        if(!fromId||!toId||fromId===toId)return;
-        const fromIdx=state.pursuits.findIndex(p=>p.id===fromId);
-        if(fromIdx<0)return;
+        const fromId=dragInfo.goalId,toId=block.dataset.goalId;if(!fromId||!toId||fromId===toId)return;
+        const fromIdx=state.pursuits.findIndex(p=>p.id===fromId);if(fromIdx<0)return;
         const [item]=state.pursuits.splice(fromIdx,1);
         const toIdx=state.pursuits.findIndex(p=>p.id===toId);
         state.pursuits.splice(toIdx,0,item);
-        state.pursuitSort="custom";
-        persist();render();showToast("Goal order saved.");
+        state.goalViewMode="custom";persist();render();showToast("Goal order saved.");
       }else if(dragInfo.type==="sub"&&!e.target.closest(".subRow")){
-        // Dropped sub-task onto a goal block header -> move to end of that goal
         moveSubAcross(dragInfo.goalId,dragInfo.subId,block.dataset.goalId,null);
       }
     });
   });
-
   panel.querySelectorAll(".subRow").forEach(row=>{
     row.addEventListener("dragstart",e=>{
       if(["INPUT","BUTTON","TEXTAREA","SELECT"].includes(e.target.tagName)){e.preventDefault();return}
-      e.stopPropagation();
-      dragInfo={type:"sub",goalId:row.dataset.goalId,subId:row.dataset.subId};
-      row.classList.add("dragging");
-      e.dataTransfer.effectAllowed="move";
-      e.dataTransfer.setData("text/plain","sub:"+dragInfo.subId);
+      e.stopPropagation();dragInfo={type:"sub",goalId:row.dataset.goalId,subId:row.dataset.subId};
+      row.classList.add("dragging");e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain","sub:"+dragInfo.subId);
     });
-    row.addEventListener("dragend",()=>{
-      dragInfo=null;
-      panel.querySelectorAll(".dragging,.dragOver").forEach(el=>el.classList.remove("dragging","dragOver"));
-    });
-    row.addEventListener("dragover",e=>{
-      if(!dragInfo||dragInfo.type!=="sub")return;
-      e.preventDefault();e.stopPropagation();
-      if(dragInfo.subId!==row.dataset.subId)row.classList.add("dragOver");
-    });
+    row.addEventListener("dragend",()=>{dragInfo=null;panel.querySelectorAll(".dragging,.dragOver").forEach(el=>el.classList.remove("dragging","dragOver"));});
+    row.addEventListener("dragover",e=>{if(!dragInfo||dragInfo.type!=="sub")return;e.preventDefault();e.stopPropagation();if(dragInfo.subId!==row.dataset.subId)row.classList.add("dragOver");});
     row.addEventListener("dragleave",()=>row.classList.remove("dragOver"));
     row.addEventListener("drop",e=>{
-      if(!dragInfo||dragInfo.type!=="sub")return;
-      e.preventDefault();e.stopPropagation();
-      row.classList.remove("dragOver");
+      if(!dragInfo||dragInfo.type!=="sub")return;e.preventDefault();e.stopPropagation();row.classList.remove("dragOver");
       if(dragInfo.subId===row.dataset.subId)return;
       moveSubAcross(dragInfo.goalId,dragInfo.subId,row.dataset.goalId,row.dataset.subId);
     });
@@ -802,19 +905,17 @@ function bindEditGoalsDnD(){
 }
 
 function moveSubAcross(fromGoalId,subId,toGoalId,beforeSubId){
-  const fromGoal=pfind(fromGoalId), toGoal=pfind(toGoalId);
-  if(!fromGoal||!toGoal)return;
-  const fromIdx=fromGoal.categories.findIndex(c=>c.id===subId);
-  if(fromIdx<0)return;
+  const fromGoal=pfind(fromGoalId), toGoal=pfind(toGoalId);if(!fromGoal||!toGoal)return;
+  const fromIdx=fromGoal.categories.findIndex(c=>c.id===subId);if(fromIdx<0)return;
   const [sub]=fromGoal.categories.splice(fromIdx,1);
   if(fromGoalId!==toGoalId){
-    // Keep historical entries linked to this sub-task aligned with its new goal
+    const room=unallocatedTarget(toGoal);
+    if((Number(sub.target)||0)>room)sub.target=room;
     state.entries.forEach(e=>{if(e.pursuitId===fromGoalId&&e.categoryId===subId)e.pursuitId=toGoalId;});
   }
   if(beforeSubId){
     const toIdx=toGoal.categories.findIndex(c=>c.id===beforeSubId);
-    if(toIdx>=0)toGoal.categories.splice(toIdx,0,sub);
-    else toGoal.categories.push(sub);
+    if(toIdx>=0)toGoal.categories.splice(toIdx,0,sub);else toGoal.categories.push(sub);
   }else{
     toGoal.categories.push(sub);
   }
@@ -822,50 +923,52 @@ function moveSubAcross(fromGoalId,subId,toGoalId,beforeSubId){
 }
 
 /* =========================================================
-   PAGE 3: VIEW GOALS (3.png) — Custom Order vs Reasonable
+   VIEW GOALS (26722.jpg + 26723.jpg)
    ========================================================= */
 function setGoalViewMode(mode){
-  state.goalViewMode=mode==="reasonable"?"reasonable":"custom";
+  state.goalViewMode=["custom","reasonable","az","za"].includes(mode)?mode:"custom";
   persist();render();
 }
-
-function estimateGoalCardHeight(p){
-  const subs=(p.categories||[]).filter(c=>!c.archived).length;
-  const titleLines=Math.max(1,Math.ceil((p.name||"").length/18));
-  return 125 + titleLines*28 + subs*40;
+function toggleCapMode(mode){
+  state.titleCaseMode=state.titleCaseMode===mode?"none":mode;
+  state.titleCaseTasks=state.titleCaseMode!=="none";
+  persist();render();
 }
-
+function estimateGoalCardHeight(p){
+  const subs=(p.categories||[]).filter(c=>!c.archived).length+(unallocatedTarget(p)>0?1:0);
+  const titleLines=Math.max(1,Math.ceil((p.name||"").length/18));
+  return 125+titleLines*28+subs*38;
+}
 function packGoalsIntoColumns(ps,mode,numCols=2){
-  const indexed=ps.map((p,i)=>({p,num:i+1,h:estimateGoalCardHeight(p)}));
+  let ordered=[...ps];
+  if(mode==="az")ordered.sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:"base"}));
+  else if(mode==="za")ordered.sort((a,b)=>b.name.localeCompare(a.name,undefined,{sensitivity:"base"}));
+
+  const indexed=ordered.map((p,i)=>({p,num:i+1,h:estimateGoalCardHeight(p)}));
   const cols=Array.from({length:numCols},()=>({items:[],height:0}));
   if(mode==="reasonable"){
-    // Algorithmically sane rectangle fitting (First-Fit Decreasing by height into shortest column)
     const sorted=[...indexed].sort((a,b)=>b.h-a.h);
     for(const item of sorted){
       let best=cols[0];
       for(const col of cols){if(col.height<best.height)best=col;}
-      best.items.push(item);
-      best.height+=item.h;
+      best.items.push(item);best.height+=item.h;
     }
   }else{
-    // Custom Order: strictly preserve user's card order left-to-right
-    indexed.forEach((item,idx)=>{
-      cols[idx%numCols].items.push(item);
-    });
+    indexed.forEach((item,idx)=>cols[idx%numCols].items.push(item));
   }
   return cols;
 }
 
 function viewGoalsPage(){
   const ps=activePursuits();
-  const mode=state.goalViewMode==="reasonable"?"reasonable":"custom";
+  const mode=state.goalViewMode||"custom";
   const cols=packGoalsIntoColumns(ps,mode,2);
 
   return `
   <section>
     <div class="screenTop">
       <div class="screenTopLeft">
-        <button class="circleBtn" aria-label="Back to entry screen" onclick="go('entry')">←</button>
+        <button class="circleBtn" aria-label="Back to home" onclick="go('entry')">←</button>
         <h1 class="plainHeading">VIEW GOALS</h1>
       </div>
       <div class="actions" style="margin:0">
@@ -876,8 +979,14 @@ function viewGoalsPage(){
 
     <div class="modeToggleWrap">
       <div class="modeToggle" role="tablist" aria-label="Goal layout mode">
-        <button role="tab" aria-selected="${mode==='custom'}" class="${mode==='custom'?'active':''}" onclick="setGoalViewMode('custom')">Custom Order</button>
-        <button role="tab" aria-selected="${mode==='reasonable'}" class="${mode==='reasonable'?'active':''}" onclick="setGoalViewMode('reasonable')">Reasonable</button>
+        <button class="${mode==='custom'?'active':''}" onclick="setGoalViewMode('custom')">Custom Order</button>
+        <button class="${mode==='reasonable'?'active':''}" onclick="setGoalViewMode('reasonable')">Reasonable</button>
+        <button class="${mode==='az'?'active':''}" onclick="setGoalViewMode('az')">A–Z</button>
+        <button class="${mode==='za'?'active':''}" onclick="setGoalViewMode('za')">Z–A</button>
+      </div>
+      <div class="capChecks">
+        <label><input type="checkbox" ${state.titleCaseMode==='without-prep'?'checked':''} onchange="toggleCapMode('without-prep')"> Initials capital (w/o Prepositions)</label>
+        <label><input type="checkbox" ${state.titleCaseMode==='with-prep'?'checked':''} onchange="toggleCapMode('with-prep')"> Initials capital (with Prepositions)</label>
       </div>
     </div>
 
@@ -885,11 +994,7 @@ function viewGoalsPage(){
       <div>
         ${ps.length?`
           <div class="goalColumns">
-            ${cols.map(col=>`
-              <div class="goalCol">
-                ${col.items.map(({p,num})=>renderViewGoalCard(p,num,ps.length)).join("")}
-              </div>
-            `).join("")}
+            ${cols.map(col=>`<div class="goalCol">${col.items.map(({p,num})=>renderViewGoalCard(p,num,ps.length)).join("")}</div>`).join("")}
           </div>
         `:`<div class="card empty">No goals yet.<br><br><button class="primary" onclick="go('edit-goals')">Create goals</button></div>`}
       </div>
@@ -903,32 +1008,45 @@ function viewGoalsPage(){
 }
 
 function renderViewGoalCard(p,num,totalCount){
-  const t=total(p.id);
-  const target=p.target||0;
+  const t=total(p.id), target=p.target||0;
   const pct=target?Math.min(100,(t/(target*3600))*100):0;
   const subs=(p.categories||[]).filter(c=>!c.archived);
+  const unalloc=unallocatedTarget(p);
+  const unallocSec=unallocatedLogged(p.id);
 
   return `
   <article class="goalCardWrap">
     <div class="goalTab">${num} of ${totalCount}</div>
     <div class="goalCard">
       <div class="goalCardHead" onclick="openPursuit('${p.id}')" title="Open goal details">
-        <div class="goalCardName">${esc(p.name)}</div>
-        <div class="goalTargetBubble">${target?fmtHrsShort(target):human(t)}</div>
+        <div class="goalCardName">${esc(applyCapDisplay(p.name))}</div>
+        <div class="dualBubbles">
+          <span class="loggedBubble" title="Logged">${fmtHrsBubble(t)}</span>
+          <span class="targetBubble" title="Target">${fmtTargetBubble(target)}</span>
+        </div>
       </div>
 
-      ${subs.length?`
-        <div class="goalSubItems">
-          ${subs.map(c=>{
-            const ct=total(p.id,c.id);
-            const hrsText=c.target?fmtHrsShort(c.target):human(ct);
-            return `<div class="goalSubItem" onclick="quickStartDirect('${p.id}','${c.id}')" title="Click to start timer for ${esc(c.name)}">
-              <span class="goalSubPill">${esc(c.name)}</span>
-              <span class="goalSubHrs">${hrsText}</span>
-            </div>`;
-          }).join("")}
-        </div>
-      `:`<div class="muted small">No sub-tasks yet.</div>`}
+      <div class="goalSubItems">
+        ${subs.map(c=>{
+          const ct=total(p.id,c.id);
+          return `<div class="goalSubItem" onclick="quickStartDirect('${p.id}','${c.id}')" title="Click to start timer">
+            <span class="goalSubPill">${esc(applyCapDisplay(c.name))}</span>
+            <div class="dualBubbles">
+              <span class="loggedBubble">${fmtHrsBubble(ct)}</span>
+              <span class="targetBubble">${fmtTargetBubble(c.target||0)}</span>
+            </div>
+          </div>`;
+        }).join("")}
+        ${(unalloc>0||unallocSec>0)?`
+          <div class="goalSubItem" onclick="quickStartDirect('${p.id}','')" title="Click to start timer on Unallocated">
+            <span class="goalSubPill" style="opacity:.75">Unallocated</span>
+            <div class="dualBubbles">
+              <span class="loggedBubble">${fmtHrsBubble(unallocSec)}</span>
+              <span class="targetBubble">${fmtTargetBubble(unalloc)}</span>
+            </div>
+          </div>
+        `:""}
+      </div>
 
       <div>
         <div class="bar"><div class="fill ${pct>=100?'done':''}" style="width:${pct}%"></div></div>
@@ -942,45 +1060,53 @@ function renderViewGoalCard(p,num,totalCount){
 }
 
 /* =========================================================
-   PAGE 4: START A TIMER (5.png — a -> b -> c)
+   START A TIMER (26724.jpg + 26728.jpg + 26723.jpg) — Centered
    ========================================================= */
 function timerPage(){
+  let inner="";
   if(state.active){
     timerFlow.step="c";
-    return timerStepC();
+    inner=timerStepC();
+  }else if(timerFlow.step==="b"&&timerFlow.pursuitId&&pfind(timerFlow.pursuitId)){
+    inner=timerStepB();
+  }else{
+    timerFlow.step="a";
+    inner=timerStepA();
   }
-  if(timerFlow.step==="b"&&timerFlow.pursuitId&&pfind(timerFlow.pursuitId)){
-    return timerStepB();
-  }
-  timerFlow.step="a";
-  return timerStepA();
+  return `<div class="timerCenterWrap">${inner}</div>`;
 }
 
 function timerStepA(){
   const ps=activePursuits();
+  if(ps.length&&!ps.some(p=>p.id===timerFlow.pursuitId))timerFlow.pursuitId=ps[0].id;
   return `
   <section class="timerFlowCard">
-    <div class="screenTop" style="margin-bottom:10px">
+    <div class="timerFlowHead">
       <div class="screenTopLeft">
-        <button class="circleBtn" aria-label="Back to entry screen" onclick="go('entry')">←</button>
+        <button class="circleBtn" aria-label="Back to home" onclick="go('entry')">←</button>
         <span class="pillHeading">Start a Timer</span>
       </div>
+      <span class="timerStepBoxTitle">SELECT A GOAL</span>
     </div>
 
     ${ps.length?`
-      <div class="timerStepPicker">
-        <select id="timerGoalSelect" class="timerBigSelect" onchange="timerFlow.pursuitId=this.value">
-          <option value="" ${!timerFlow.pursuitId?"selected":""} disabled>Dropdown list — select a goal</option>
-          ${ps.map(p=>`<option value="${p.id}" ${timerFlow.pursuitId===p.id?"selected":""}>${esc(p.name)}</option>`).join("")}
-        </select>
-        <div class="timerArrows">
-          <button type="button" class="timerArrowBtn" aria-label="Previous goal" onclick="stepSelect('timerGoalSelect',-1)">∧</button>
-          <button type="button" class="timerArrowBtn" aria-label="Next goal" onclick="stepSelect('timerGoalSelect',1)">∨</button>
+      <div class="timerRadioBody">
+        <div class="timerRadioList">
+          ${ps.map((p,i)=>{
+            const t=total(p.id), target=p.target||0, pct=target?Math.min(100,(t/(target*3600))*100):0;
+            const sel=timerFlow.pursuitId===p.id;
+            return `<label class="timerRadioRow ${sel?'selected':''}" onclick="timerFlow.pursuitId='${p.id}';render()">
+              <input type="radio" name="timerGoal" ${sel?'checked':''} onchange="timerFlow.pursuitId='${p.id}';render()">
+              <span class="timerNumBadge">${i+1}</span>
+              <span class="timerRadioName">${esc(applyCapDisplay(p.name))}</span>
+              <div class="timerMiniProg">
+                <div class="timerMiniBar"><div style="width:${pct}%"></div></div>
+                <span class="timerMiniText">${human(t)}${target?' of '+fmtTargetBubble(target):''}</span>
+              </div>
+            </label>`;
+          }).join("")}
         </div>
-      </div>
-      <div class="timerStepFoot">
-        <div class="timerStepPrompt">Select a Goal</div>
-        <button class="circleBtn" aria-label="Next step" onclick="timerNextToB()">→</button>
+        <button class="timerBigNextBtn" aria-label="Next: Select an autistic action" onclick="timerNextToB()">→</button>
       </div>
     `:`<div class="empty">Create a goal first to start a timer.<br><br><button class="primary" onclick="go('edit-goals')">Edit goals</button></div>`}
   </section>`;
@@ -989,32 +1115,41 @@ function timerStepA(){
 function timerStepB(){
   const p=pfind(timerFlow.pursuitId);
   const subs=(p?.categories||[]).filter(c=>!c.archived);
+  const options=subs.map(c=>({id:c.id,name:applyCapDisplay(c.name),logged:total(p.id,c.id),target:c.target||0}));
+  if(unallocatedTarget(p)>0||!options.length){
+    options.push({id:"__unalloc__",name:"Unallocated",logged:unallocatedLogged(p.id),target:unallocatedTarget(p)});
+  }
+  if(!options.some(o=>o.id===timerFlow.categoryId))timerFlow.categoryId=options[0]?.id||"";
+
   return `
   <section class="timerFlowCard">
-    <div class="screenTop" style="margin-bottom:10px">
+    <div class="timerFlowHead">
       <div class="screenTopLeft">
-        <button class="circleBtn" aria-label="Back to goal selection" onclick="timerFlow.step='a';render()">←</button>
+        <button class="circleBtn" aria-label="Back to goals" onclick="timerFlow.step='a';render()">←</button>
         <span class="pillHeading">Start a Timer</span>
       </div>
-      <span class="pill">${esc(p.name)}</span>
+      <span class="pill">${esc(applyCapDisplay(p.name))}</span>
     </div>
 
-    <div class="timerStepPicker">
-      <select id="timerActionSelect" class="timerBigSelect" onchange="onTimerActionSelectChange(this)">
-        <option value="" ${!timerFlow.categoryId?"selected":""} disabled>Dropdown list — select an autistic action</option>
-        <option value="__general__" ${timerFlow.categoryId==="__general__"?"selected":""}>General / no action step</option>
-        ${subs.map(c=>`<option value="${c.id}" ${timerFlow.categoryId===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}
-        <option value="__add__">+ Add new autistic action…</option>
-      </select>
-      <div class="timerArrows">
-        <button type="button" class="timerArrowBtn" aria-label="Previous action" onclick="stepSelect('timerActionSelect',-1)">∧</button>
-        <button type="button" class="timerArrowBtn" aria-label="Next action" onclick="stepSelect('timerActionSelect',1)">∨</button>
+    <div class="timerStepBoxTitle" style="margin-bottom:14px;text-align:center">SELECT AN AUTISTIC ACTION</div>
+
+    <div class="timerRadioBody">
+      <div class="timerRadioList">
+        ${options.map((o,i)=>{
+          const pct=o.target?Math.min(100,(o.logged/(o.target*3600))*100):0;
+          const sel=timerFlow.categoryId===o.id;
+          return `<label class="timerRadioRow ${sel?'selected':''}" onclick="timerFlow.categoryId='${o.id}';render()">
+            <input type="radio" name="timerAction" ${sel?'checked':''} onchange="timerFlow.categoryId='${o.id}';render()">
+            <span class="timerNumBadge">${i+1}</span>
+            <span class="timerRadioName">${esc(o.name)}</span>
+            <div class="timerMiniProg">
+              <div class="timerMiniBar"><div style="width:${pct}%"></div></div>
+              <span class="timerMiniText">${human(o.logged)}${o.target?' of '+fmtTargetBubble(o.target):''}</span>
+            </div>
+          </label>`;
+        }).join("")}
       </div>
-    </div>
-
-    <div class="timerStepFoot">
-      <div class="timerStepPrompt">Select an autistic action</div>
-      <button class="circleBtn" aria-label="Start timer" onclick="timerStartFromB()">→</button>
+      <button class="timerBigNextBtn" aria-label="Start timer" onclick="timerStartFromB()">→</button>
     </div>
   </section>`;
 }
@@ -1023,13 +1158,13 @@ function timerStepC(){
   const a=state.active;
   const p=pfind(a.pursuitId);
   const c=cfind(a.pursuitId,a.categoryId);
-  const fullAction=c?c.name:(p?p.name:"Active Session");
+  const fullAction=c?applyCapDisplay(c.name):(p?applyCapDisplay(p.name)+" · Unallocated":"Active Session");
   return `
   <section class="timerRunCard">
     <div class="row wrap">
       <div class="screenTopLeft">
-        <button class="circleBtn" aria-label="Back to entry screen" onclick="go('entry')">←</button>
-        <span class="muted small">${esc(p?.name||"Goal")}${a.pausedAt?" · PAUSED":" · RUNNING"}</span>
+        <button class="circleBtn" aria-label="Back to home" onclick="go('entry')">←</button>
+        <span class="muted small">${esc(applyCapDisplay(p?.name||"Goal"))}${a.pausedAt?" · PAUSED":" · RUNNING"}</span>
       </div>
       <span class="muted small">Started ${dateTime(a.start)}</span>
     </div>
@@ -1041,59 +1176,28 @@ function timerStepC(){
     <div class="timerRunBottom">
       <div class="timerClockBox">
         <div id="liveTimer" class="timerDigits ${a.pausedAt?'':'running'}">${secFmt(timerElapsed(a))}</div>
+        <div class="muted small">It doesn't have to be a perfect session.</div>
       </div>
       <div class="timerRunBtns">
         <button class="timerRunPill" onclick="togglePauseTimer()">${a.pausedAt?"RESUME TIMER":"PAUSE TIMER"}</button>
         <button class="timerRunPill primaryPill" onclick="stopTimer()">STOP AND ADD TO HISTORY</button>
-        <button class="timerRunPill quitPill" onclick="quitTimer()">QUIT</button>
+        <button class="timerRunPill quitPill" onclick="openQuitReasonModal()">QUIT</button>
       </div>
     </div>
   </section>`;
 }
 
-function stepSelect(id,delta){
-  const sel=$("#"+id);if(!sel)return;
-  const valid=[...sel.options].filter(o=>!o.disabled&&o.value!=="__add__");
-  if(!valid.length)return;
-  const curIdx=valid.findIndex(o=>o.value===sel.value);
-  let nextIdx;
-  if(curIdx<0)nextIdx=delta>0?0:valid.length-1;
-  else nextIdx=(curIdx+delta+valid.length)%valid.length;
-  sel.value=valid[nextIdx].value;
-  sel.dispatchEvent(new Event("change"));
-}
-
 function timerNextToB(){
-  const sel=$("#timerGoalSelect");
-  const pid=sel?.value||timerFlow.pursuitId;
-  if(!pid){showToast("Select a goal first.");return}
-  timerFlow.pursuitId=pid;
+  if(!timerFlow.pursuitId){showToast("Select a goal first.");return}
   timerFlow.categoryId="";
   timerFlow.step="b";
   render();
 }
 
-function onTimerActionSelectChange(sel){
-  if(sel.value==="__add__"){
-    const name=prompt("New autistic action name:");
-    if(!name||!name.trim()){sel.value="";timerFlow.categoryId="";return}
-    const p=pfind(timerFlow.pursuitId);if(!p)return;
-    let clean=name.trim();if(state.titleCaseTasks)clean=titleCaseTask(clean);
-    const c={id:uid(),name:clean,target:10,archived:false,createdAt:Date.now()};
-    p.categories.push(c);
-    timerFlow.categoryId=c.id;
-    persist();render();showToast("Action added.");
-    return;
-  }
-  timerFlow.categoryId=sel.value;
-}
-
 async function timerStartFromB(){
   if(state.active){go("timer");return}
   const pid=timerFlow.pursuitId;
-  const rawCat=$("#timerActionSelect")?.value||timerFlow.categoryId;
-  if(!rawCat){showToast("Select an autistic action.");return}
-  const cid=rawCat==="__general__"?null:rawCat;
+  const cid=timerFlow.categoryId==="__unalloc__"?null:(timerFlow.categoryId||null);
   const now=await internetNow();
   state.active={id:uid(),pursuitId:pid,categoryId:cid,start:now};
   timerFlow.step="c";
@@ -1125,17 +1229,11 @@ function fitTimerActionText(){
 }
 window.addEventListener("resize",fitTimerActionText);
 
-function timerElapsed(a){
-  return Math.max(0,(a.pausedAt?(a.pausedAt-a.start):(Date.now()-a.start))-(a.pausedTotal||0))/1000;
-}
+function timerElapsed(a){return Math.max(0,(a.pausedAt?(a.pausedAt-a.start):(Date.now()-a.start))-(a.pausedTotal||0))/1000}
 function togglePauseTimer(){
   const a=state.active;if(!a)return;
-  if(a.pausedAt){
-    a.pausedTotal=(a.pausedTotal||0)+(Date.now()-a.pausedAt);
-    a.pausedAt=null;showToast("Timer resumed.");
-  }else{
-    a.pausedAt=Date.now();showToast("Timer paused.");
-  }
+  if(a.pausedAt){a.pausedTotal=(a.pausedTotal||0)+(Date.now()-a.pausedAt);a.pausedAt=null;showToast("Timer resumed.");}
+  else{a.pausedAt=Date.now();showToast("Timer paused.");}
   persist();render();
 }
 function startDisplayLoop(){
@@ -1151,38 +1249,78 @@ async function stopTimer(){
   if(!state.active)return;
   const a=state.active, end=await internetNow(), duration=Math.max(1,timerElapsed(a));
   state.entries.push({id:a.id,pursuitId:a.pursuitId,categoryId:a.categoryId,start:a.start,end,duration,note:"",entryType:"timer",insertedAt:end});
-  state.active=null;
-  clearInterval(timerInterval);
-  persist();
-  go("entry",{noLoader:true});
-  showToast("Stopped and added to history.");
+  state.active=null;clearInterval(timerInterval);
+  persist();go("entry",{noLoader:true});showToast("Stopped and added to history.");
 }
-function quitTimer(){
+
+function openQuitReasonModal(){
   if(!state.active)return;
-  if(!confirm("Quit timer without saving to history?"))return;
-  state.active=null;
-  clearInterval(timerInterval);
-  persist();
-  go("entry",{noLoader:true});
-  showToast("Timer discarded.");
+  openModal(`
+    <h2>Why are you quitting?</h2>
+    <p class="muted small">Pick or write a reason (optional). Quitting discards this timer without adding it to history.</p>
+    <label for="quitPreset">Quick reason</label>
+    <select id="quitPreset" onchange="if(this.value)$('#quitReasonText').value=this.value">
+      <option value="">Select a reason (optional)</option>
+      <option value="Accidental start">Accidental start</option>
+      <option value="Wrong goal / action">Wrong goal / action</option>
+      <option value="Interrupted">Interrupted</option>
+      <option value="Lost focus / switching task">Lost focus / switching task</option>
+      <option value="Forgot to stop earlier">Forgot to stop earlier</option>
+    </select>
+    <label for="quitReasonText">Details</label>
+    <textarea id="quitReasonText" placeholder="Optional reason…"></textarea>
+    <div class="actions">
+      <button class="danger" onclick="confirmQuitTimer()">QUIT TIMER</button>
+      <button class="ghost" onclick="closeModal()">Keep going</button>
+    </div>
+  `);
+}
+function confirmQuitTimer(){
+  if(!state.active)return;
+  const reason=($("#quitReasonText")?.value||"").trim();
+  if(reason){
+    state.quitLogs.push({at:Date.now(),pursuitId:state.active.pursuitId,categoryId:state.active.categoryId,elapsed:Math.round(timerElapsed(state.active)),reason});
+  }
+  state.active=null;clearInterval(timerInterval);
+  closeModal();persist();go("entry",{noLoader:true});showToast("Timer discarded.");
 }
 
 /* =========================================================
-   PAGE 5: SETTINGS (6.png)
+   SETTINGS (26729.jpg + 26728.jpg + 26727.jpg + 26726.jpg + 26725.jpg)
    ========================================================= */
+function renderFormatRadioBlock(key,title,presets,kind){
+  const cur=state[key]||presets[0];
+  const isCustom=!presets.includes(cur);
+  const now=Date.now();
+  return `
+  <div class="fmtGroup">
+    <div class="fmtGroupTitle">${title}</div>
+    <div class="fmtRadioList">
+      ${presets.map(p=>`
+        <label class="fmtRadioOpt">
+          <input type="radio" name="fmt_${key}" ${cur===p?'checked':''} onchange="applyPresetFormat('${key}','${esc(p)}')">
+          <span>${esc(p)}</span>
+          <span class="fmtPreviewTag">${esc(formatWindowsPattern(now,p,kind))}</span>
+        </label>
+      `).join("")}
+      <label class="fmtRadioOpt">
+        <input type="radio" name="fmt_${key}" ${isCustom?'checked':''} onchange="focusCustomFormat('${key}')">
+        <span><b>CUSTOM</b></span>
+      </label>
+      <input id="custom_${key}" class="fmtCustomInput" value="${esc(cur)}" placeholder="Custom ${kind} pattern" onchange="applyCustomFormat('${key}',this.value,'${kind}')">
+    </div>
+  </div>`;
+}
+
 function settingsPage(){
   const isTimed=state.themeMode==="timed";
-  const themes=[
-    ["dark","Dark"],["light","Light"],["paper","Paper"],["midnight","Midnight"],
-    ["amoled","AMOLED"],["graphite","Graphite"],["terminal","Terminal"],["matrix","Matrix"],
-    ["typewriter","Typewriter"],["newspaper","Newspaper"],["brutalist","Brutalist"],
-    ["cyberpunk","Cyberpunk"],["frost","Frost"],["deep-blue","Deep Blue"]
-  ];
+  const slots=state.timedThemes||DEFAULT_TIMED_THEMES;
+  const now=Date.now();
   return `
   <section>
     <div class="screenTop">
       <div class="screenTopLeft">
-        <button class="circleBtn" aria-label="Back to entry screen" onclick="go('entry')">←</button>
+        <button class="circleBtn" aria-label="Back to home" onclick="go('entry')">←</button>
         <h1 class="plainHeading">Settings</h1>
       </div>
     </div>
@@ -1205,16 +1343,16 @@ function settingsPage(){
           <input id="accountPassword" type="password" autocomplete="new-password" placeholder="New password (8+ chars)">
           <div class="actions">
             <button class="ghost" onclick="setAccountPassword()">Set Password</button>
-            <button class="ghost" onclick="resetCurrentPassword()">Reset Password</button>
+            <button class="ghost" onclick="openResetPasswordPopup()">Reset Password</button>
             <button class="ghost" onclick="signOut()">Sign Out</button>
           </div>
           <div class="actions">
-            <button class="danger" onclick="deleteAccount()">Delete A/C</button>
+            <button class="danger" onclick="deleteAccount()">Delete Account</button>
           </div>
         `}
       </div>
 
-      <!-- THEME (Fixed Theme vs Timed Themes) -->
+      <!-- THEME (Fixed Theme incl. System + Timed Themes 00:00-23:59) -->
       <div class="card">
         <h2>THEME</h2>
         <label class="themeChoice ${!isTimed?'active':''}" onclick="setThemeMode('fixed')">
@@ -1223,49 +1361,75 @@ function settingsPage(){
         </label>
         <div style="margin:0 0 14px">
           <select id="themeSelect" ${isTimed?'disabled':''} onchange="setTheme(this.value)">
-            ${themes.map(([v,lbl])=>`<option value="${v}" ${state.theme===v?'selected':''}>${lbl}</option>`).join("")}
+            ${ALL_THEMES.map(([v,lbl])=>`<option value="${v}" ${state.theme===v?'selected':''}>${lbl}</option>`).join("")}
           </select>
         </div>
 
         <label class="themeChoice ${isTimed?'active':''}" onclick="setThemeMode('timed')">
           <input type="radio" name="themeMode" ${isTimed?'checked':''} onchange="setThemeMode('timed')">
-          <span><b>Timed themes</b></span>
+          <span><b>Timed</b> (auto-arranged 00:00 — 23:59)</span>
         </label>
-        <p class="muted small" style="margin:4px 0 0">Automatically switches by local time: Light from 06:00 to 17:59, Dark from 18:00 to 05:59.</p>
-      </div>
-
-      <!-- DATE FORMAT (Short / Long as currently is) -->
-      <div class="card windowsFormats" style="grid-column:1/-1">
-        <h2>Date Format</h2>
-        <div class="winFormatGrid">
-          <fieldset class="winGroup">
-            <legend>Date</legend>
-            <fieldset class="winGroup winExample">
-              <legend>Example</legend>
-              <div class="winExampleRow"><span>Short date:</span><output>${esc(formatWindowsPattern(Date.now(),state.shortDateFormat||"MMM d, yyyy","date"))}</output></div>
-              <div class="winExampleRow"><span>Long date:</span><output>${esc(formatWindowsPattern(Date.now(),state.longDateFormat||"dddd - MMMM d, yyyy","date"))}</output></div>
-            </fieldset>
-            <div class="winControlRow"><label for="shortDateFormat">Short date:</label><select id="shortDateFormat" onchange="saveWindowsFormat('shortDateFormat',this.value)">${formatOptions(state.shortDateFormat||"MMM d, yyyy",[["M/d/yyyy","M/d/yyyy"],["MM/dd/yyyy","MM/dd/yyyy"],["dd/MM/yyyy","dd/MM/yyyy"],["dd-MM-yyyy","dd-MM-yyyy"],["yyyy-MM-dd","yyyy-MM-dd"],["MMM d, yyyy","MMM d, yyyy"],["d MMM yyyy","d MMM yyyy"]])}</select></div>
-            <div class="winControlRow"><label for="longDateFormat">Long date:</label><select id="longDateFormat" onchange="saveWindowsFormat('longDateFormat',this.value)">${formatOptions(state.longDateFormat||"dddd - MMMM d, yyyy",[["dddd, MMMM d, yyyy","dddd, MMMM d, yyyy"],["dddd - MMMM d, yyyy","dddd - MMMM d, yyyy"],["dddd, d MMMM yyyy","dddd, d MMMM yyyy"],["d MMMM yyyy","d MMMM yyyy"]])}</select></div>
-            <p class="winHelp">Notation: d, dd = day; ddd, dddd = day of week; M = month; y = year</p>
-          </fieldset>
-          <fieldset class="winGroup">
-            <legend>Time</legend>
-            <fieldset class="winGroup winExample">
-              <legend>Example</legend>
-              <div class="winExampleRow"><span>Short time:</span><output>${esc(formatWindowsPattern(Date.now(),state.shortTimeFormat||"HH:mm","time"))}</output></div>
-              <div class="winExampleRow"><span>Long time:</span><output>${esc(formatWindowsPattern(Date.now(),state.longTimeFormat||"HH:mm:ss","time"))}</output></div>
-            </fieldset>
-            <div class="winControlRow"><label for="shortTimeFormat">Short time:</label><select id="shortTimeFormat" onchange="saveWindowsFormat('shortTimeFormat',this.value)">${formatOptions(state.shortTimeFormat||"HH:mm",[["HH:mm","HH:mm"],["H:mm","H:mm"],["h:mm tt","h:mm tt"],["hh:mm tt","hh:mm tt"]])}</select></div>
-            <div class="winControlRow"><label for="longTimeFormat">Long time:</label><select id="longTimeFormat" onchange="saveWindowsFormat('longTimeFormat',this.value)">${formatOptions(state.longTimeFormat||"HH:mm:ss",[["HH:mm:ss","HH:mm:ss"],["H:mm:ss","H:mm:ss"],["h:mm:ss tt","h:mm:ss tt"],["hh:mm:ss tt","hh:mm:ss tt"]])}</select></div>
-            <div class="winControlRow"><label for="amSymbol">AM symbol:</label><select id="amSymbol" onchange="saveWindowsFormat('amSymbol',this.value)">${formatOptions(state.amSymbol||"AM",[["AM","AM"],["am","am"],["a.m.","a.m."]])}</select></div>
-            <div class="winControlRow"><label for="pmSymbol">PM symbol:</label><select id="pmSymbol" onchange="saveWindowsFormat('pmSymbol',this.value)">${formatOptions(state.pmSymbol||"PM",[["PM","PM"],["pm","pm"],["p.m.","p.m."]])}</select></div>
-            <p class="winHelp">Notation: h = 12-hour; H = 24-hour; m = minute; s = second; tt = AM/PM.</p>
-          </fieldset>
+        <div class="timedSlotList" style="${isTimed?'':'opacity:.55'}">
+          ${slots.map((s,i)=>`
+            <div class="timedSlotRow">
+              <input type="time" value="${esc(s.start)}" ${isTimed?'':'disabled'} onchange="updateTimedSlot(${i},'start',this.value)">
+              <input type="time" value="${esc(s.end)}" ${isTimed?'':'disabled'} onchange="updateTimedSlot(${i},'end',this.value)">
+              <select ${isTimed?'':'disabled'} onchange="updateTimedSlot(${i},'theme',this.value)">
+                ${ALL_THEMES.map(([v,lbl])=>`<option value="${v}" ${s.theme===v?'selected':''}>${lbl}</option>`).join("")}
+              </select>
+              <button class="miniBtn" ${isTimed&&slots.length>1?'':'disabled'} onclick="removeTimedSlot(${i})">×</button>
+            </div>
+          `).join("")}
+        </div>
+        <div class="actions" style="margin-top:8px">
+          <button class="ghost" ${isTimed?'':'disabled'} onclick="addTimedSlot()">+ Add timeslot</button>
+          <button class="ghost" ${isTimed?'':'disabled'} onclick="normalizeTimedSlotsNow()">Auto-arrange 00:00–23:59</button>
         </div>
       </div>
 
-      <!-- TIME-ZONE (UTC Offset) -->
+      <!-- DATE & TIME FORMAT (26726.jpg + 26725.jpg) -->
+      <div class="card" style="grid-column:1/-1">
+        <h2>Date &amp; Time Format</h2>
+        <div class="dtCols">
+          <div class="dtPanel">
+            <h3 style="margin:0">Date</h3>
+            <div class="syntaxBox">
+              <span><code>d</code> → 1</span><span><code>dd</code> → 01</span>
+              <span><code>ddd</code> → Tue</span><span><code>dddd</code> → Tuesday</span>
+              <span><code>M</code> → 1</span><span><code>MM</code> → 01</span>
+              <span><code>MMM</code> → Jan</span><span><code>MMMM</code> → January</span>
+              <span><code>yy</code> → 26</span><span><code>yyyy</code> → 2026</span>
+            </div>
+            ${renderFormatRadioBlock("shortDateFormat","Short Date",SHORT_DATE_PRESETS,"date")}
+            ${renderFormatRadioBlock("longDateFormat","Long Date",LONG_DATE_PRESETS,"date")}
+            <div class="dtExampleBox">
+              <div class="fmtGroupTitle" style="margin:0">Example</div>
+              <div class="dtExampleRow"><span>Short Date:</span><output>${esc(formatWindowsPattern(now,state.shortDateFormat||"MMM d, yyyy","date"))}</output></div>
+              <div class="dtExampleRow"><span>Long Date:</span><output>${esc(formatWindowsPattern(now,state.longDateFormat||"dddd - MMMM d, yyyy","date"))}</output></div>
+            </div>
+          </div>
+
+          <div class="dtPanel">
+            <h3 style="margin:0">Time</h3>
+            <div class="syntaxBox">
+              <span><code>h</code> → 12h (9)</span><span><code>hh</code> → 12h (09)</span>
+              <span><code>H</code> → 24h (9)</span><span><code>HH</code> → 24h (09)</span>
+              <span><code>m</code> → min (5)</span><span><code>mm</code> → min (05)</span>
+              <span><code>s</code> → sec (9)</span><span><code>ss</code> → sec (09)</span>
+              <span><code>tt</code> → AM/PM</span><span></span>
+            </div>
+            ${renderFormatRadioBlock("shortTimeFormat","Short Time",SHORT_TIME_PRESETS,"time")}
+            ${renderFormatRadioBlock("longTimeFormat","Long Time",LONG_TIME_PRESETS,"time")}
+            <div class="dtExampleBox">
+              <div class="fmtGroupTitle" style="margin:0">Example</div>
+              <div class="dtExampleRow"><span>Short Time:</span><output>${esc(formatWindowsPattern(now,state.shortTimeFormat||"HH:mm","time"))}</output></div>
+              <div class="dtExampleRow"><span>Long Time:</span><output>${esc(formatWindowsPattern(now,state.longTimeFormat||"HH:mm:ss","time"))}</output></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIME-ZONE -->
       <div class="card">
         <h2>Time-Zone</h2>
         <label for="tz">UTC Offset</label>
@@ -1293,26 +1457,63 @@ function settingsPage(){
   </section>`;
 }
 
-function setThemeMode(mode){
-  state.themeMode=mode==="timed"?"timed":"fixed";
+function setThemeMode(mode){state.themeMode=mode==="timed"?"timed":"fixed";persist();applyTheme();render()}
+function setTheme(v){state.theme=v;state.themeMode="fixed";persist();applyTheme();render()}
+function updateTimedSlot(idx,field,val){
+  const slots=JSON.parse(JSON.stringify(state.timedThemes||DEFAULT_TIMED_THEMES));
+  if(!slots[idx])return;
+  slots[idx][field]=val;
+  state.timedThemes=autoArrangeTimedSlots(slots);
   persist();applyTheme();render();
 }
-function setTheme(v){
-  state.theme=v;state.themeMode="fixed";
+function addTimedSlot(){
+  const slots=JSON.parse(JSON.stringify(state.timedThemes||DEFAULT_TIMED_THEMES));
+  const last=slots[slots.length-1];
+  const mid=Math.floor((hhmmToMin(last.start)+hhmmToMin(last.end))/2);
+  if(mid>hhmmToMin(last.start)){
+    const oldEnd=last.end;
+    last.end=minToHhmm(mid-1);
+    slots.push({start:minToHhmm(mid),end:oldEnd,theme:"dark"});
+  }else{
+    slots.push({start:"12:00",end:"13:00",theme:"light"});
+  }
+  state.timedThemes=autoArrangeTimedSlots(slots);
   persist();applyTheme();render();
 }
-function formatOptions(selected,items){
-  return items.map(([v,label])=>`<option value="${esc(v)}" ${v===selected?"selected":""}>${esc(label)}</option>`).join("");
+function removeTimedSlot(idx){
+  const slots=JSON.parse(JSON.stringify(state.timedThemes||DEFAULT_TIMED_THEMES));
+  if(slots.length<=1)return;
+  slots.splice(idx,1);
+  state.timedThemes=autoArrangeTimedSlots(slots);
+  persist();applyTheme();render();
 }
-function saveWindowsFormat(key,value){
-  state[key]=value;
-  if(key==="shortTimeFormat"){state.timeFormat=/^(H|HH)/.test(value)?"24h":"12h";}
-  persist();render();showToast("Date/time format saved.");
+function normalizeTimedSlotsNow(){
+  state.timedThemes=autoArrangeTimedSlots(state.timedThemes);
+  persist();applyTheme();render();showToast("Arranged for 00:00 — 23:59.");
 }
-function saveTimeZone(tz){
-  state.timeZone=tz||"UTC";
-  persist();render();showToast("Time-zone saved.");
+
+function applyPresetFormat(key,val){
+  state[key]=val;
+  if(key==="shortTimeFormat")state.timeFormat=/^(H|HH)/.test(val)?"24h":"12h";
+  persist();render();showToast("Format saved.");
 }
+function focusCustomFormat(key){
+  const el=$("#custom_"+key);if(el){el.focus();el.select();}
+}
+function applyCustomFormat(key,val,kind){
+  const trimmed=String(val||"").trim();
+  if(!validateFormatPattern(trimmed,kind)){
+    const def=defaultState()[key];
+    state[key]=def;
+    persist();render();
+    showToast(kind==="time"?"DAWG! INVALID SYNTAX for time":"DAWG! INVALID SYNTAX for date",3200);
+    return;
+  }
+  state[key]=trimmed;
+  if(key==="shortTimeFormat")state.timeFormat=/^(H|HH)/.test(trimmed)?"24h":"12h";
+  persist();render();showToast("Custom format saved.");
+}
+function saveTimeZone(tz){state.timeZone=tz||"UTC";persist();render();showToast("Time-zone saved.")}
 
 async function changeAccountEmail(){
   const email=$("#changeEmailInput")?.value.trim().toLowerCase();
@@ -1320,84 +1521,75 @@ async function changeAccountEmail(){
   const r=await fetch("/api/auth/change-email",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({email})});
   const j=await r.json();
   if(!r.ok)return showToast(j.error||"Could not update email.");
-  window.__hoursEmail=j.email||email;
-  render();showToast("Email updated.");
+  window.__hoursEmail=j.email||email;render();showToast("Email updated.");
 }
-function claimGuest(){
-  openModal('<h2>Sync guest data</h2><p class="muted">Enter an email and verify the OTP. Your guest data will be moved into your account.</p><label>Email</label><input id="claimEmail" type="email" placeholder="you@example.com"><div class="actions"><button class="primary" onclick="sendClaimOTP()">SEND OTP</button></div><div id="claimOTPBox"></div>');
+function openResetPasswordPopup(){
+  openModal(`
+    <h2>Reset Password</h2>
+    <p class="muted small">We will send a password reset link to your email.</p>
+    <label for="modalResetEmail">Email</label>
+    <input id="modalResetEmail" type="email" value="${esc(window.__hoursEmail||'')}" placeholder="you@example.com">
+    <div class="actions">
+      <button class="primary" onclick="submitModalResetPassword()">SEND RESET EMAIL</button>
+      <button class="ghost" onclick="closeModal()">Cancel</button>
+    </div>
+  `);
 }
-async function sendClaimOTP(){
-  const email=$("#claimEmail").value.trim().toLowerCase();
+async function submitModalResetPassword(){
+  const email=($("#modalResetEmail")?.value||"").trim().toLowerCase();
   if(!email)return showToast("Email required.");
-  const r=await fetch("/api/auth/send-otp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})});
-  const j=await r.json();
-  if(!r.ok)return showToast(j.error||"Could not send OTP");
-  $("#claimOTPBox").innerHTML='<label>Email OTP</label><input id="claimOTP" inputmode="numeric" maxlength="8"><div class="actions"><button class="primary" onclick="verifyClaimOTP()">VERIFY &amp; SYNC</button></div>';
-}
-async function verifyClaimOTP(){
-  const email=$("#claimEmail").value.trim().toLowerCase(),token=$("#claimOTP").value.trim();
-  const r=await fetch("/api/auth/verify-otp",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({email,token})});
-  const j=await r.json();
-  if(!r.ok)return showToast(j.error||"Invalid OTP");
-  window.__hoursGuest=false;closeModal();await boot();showToast("Guest data synced to your account.");
-}
-async function setAccountPassword(){
-  const password=$("#accountPassword").value;
-  if(password.length<8)return showToast("Password must be at least 8 characters.");
-  const r=await fetch("/api/auth/set-password",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({password})});
-  const j=await r.json();
-  if(!r.ok)return showToast(j.error||"Could not set password");
-  $("#accountPassword").value="";
-  showToast("Password updated.");
-}
-async function resetCurrentPassword(){
-  const email=window.__hoursEmail||"";
-  if(!email)return showToast("Account email unavailable.");
   const r=await fetch("/api/auth/reset-password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})});
   const j=await r.json();
   if(!r.ok)return showToast(j.error||"Could not send reset email");
-  showToast("Password reset email sent.");
+  closeModal();showToast("Password reset email sent.");
 }
-async function signOut(){
-  await fetch("/api/auth/signout",{method:"POST",credentials:"include"});
-  if(window.__hoursEvents)window.__hoursEvents.close();
-  location.replace("/landing.html");
-}
-async function deleteAccount(){
-  if(!confirm("Permanently delete your account and all HOURS data? This cannot be undone."))return;
-  const r=await fetch("/api/auth/delete-account",{method:"DELETE",credentials:"include"});
-  const j=await r.json();
-  if(!r.ok)return showToast(j.error||"Could not delete account");
-  if(window.__hoursEvents)window.__hoursEvents.close();
-  state=defaultState();window.__hoursGuest=false;location.replace("/landing.html");
-}
+function claimGuest(){openModal('<h2>Sync guest data</h2><p class="muted">Enter an email and verify the OTP. Your guest data will be moved into your account.</p><label>Email</label><input id="claimEmail" type="email" placeholder="you@example.com"><div class="actions"><button class="primary" onclick="sendClaimOTP()">SEND OTP</button></div><div id="claimOTPBox"></div>')}
+async function sendClaimOTP(){const email=$("#claimEmail").value.trim().toLowerCase();if(!email)return showToast("Email required.");const r=await fetch("/api/auth/send-otp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})});const j=await r.json();if(!r.ok)return showToast(j.error||"Could not send OTP");$("#claimOTPBox").innerHTML='<label>Email OTP</label><input id="claimOTP" inputmode="numeric" maxlength="8"><div class="actions"><button class="primary" onclick="verifyClaimOTP()">VERIFY &amp; SYNC</button></div>';}
+async function verifyClaimOTP(){const email=$("#claimEmail").value.trim().toLowerCase(),token=$("#claimOTP").value.trim();const r=await fetch("/api/auth/verify-otp",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({email,token})});const j=await r.json();if(!r.ok)return showToast(j.error||"Invalid OTP");window.__hoursGuest=false;closeModal();await boot();showToast("Guest data synced to your account.")}
+async function setAccountPassword(){const password=$("#accountPassword").value;if(password.length<8)return showToast("Password must be at least 8 characters.");const r=await fetch("/api/auth/set-password",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({password})});const j=await r.json();if(!r.ok)return showToast(j.error||"Could not set password");$("#accountPassword").value="";showToast("Password updated.")}
+async function signOut(){await fetch("/api/auth/signout",{method:"POST",credentials:"include"});if(window.__hoursEvents)window.__hoursEvents.close();location.replace("/login.html")}
+async function deleteAccount(){if(!confirm("Permanently delete your account and all HOURS data? This cannot be undone."))return;const r=await fetch("/api/auth/delete-account",{method:"DELETE",credentials:"include"});const j=await r.json();if(!r.ok)return showToast(j.error||"Could not delete account");if(window.__hoursEvents)window.__hoursEvents.close();state=defaultState();window.__hoursGuest=false;location.replace("/login.html")}
 
 /* =========================================================
-   SECONDARY PAGES: HISTORY, ANALYTICS, ARCHIVED + MODALS
+   HISTORY (26727.jpg — Checkboxes + Bulk Delete)
    ========================================================= */
 function historyPage(){
   const es=[...state.entries].sort((a,b)=>b.start-a.start);
+  const allChecked=es.length>0&&es.every(e=>selectedHistoryIds.has(e.id));
+  const selCount=es.filter(e=>selectedHistoryIds.has(e.id)).length;
   return `
   <section>
     <div class="screenTop">
       <div class="screenTopLeft">
-        <button class="circleBtn" aria-label="Back to entry screen" onclick="go('entry')">←</button>
+        <button class="circleBtn" aria-label="Back to home" onclick="go('entry')">←</button>
         <h1 class="plainHeading">HISTORY</h1>
       </div>
       <div class="actions" style="margin:0">
-        <button class="ghost" onclick="manualPicker()">+ Add manual time</button>
-        <button class="primary" onclick="go('timer')">Start a timer</button>
+        ${selCount?`<button class="danger" onclick="deleteSelectedEntries()">Delete Selected (${selCount})</button>`:""}
+        <button class="ghost" onclick="manualPicker()" title="Add manual time">+</button>
+        <button class="primary" onclick="go('timer')">Start</button>
       </div>
     </div>
     <div class="card">
       <div class="muted" style="margin-bottom:12px">${es.length} entries · ${human(allTotal())} total</div>
       <div class="tableWrap">
-        ${es.length?`<table class="table"><thead><tr><th>Inserted</th><th>Goal</th><th>Autistic Action</th><th>Duration</th><th>Type</th><th>Note</th><th></th></tr></thead><tbody>${es.map(e=>`<tr><td>${dateTime(e.insertedAt||e.start)}</td><td>${esc(pfind(e.pursuitId)?.name||"Deleted")}</td><td>${esc(cfind(e.pursuitId,e.categoryId)?.name||"General")}</td><td><b>${human(e.duration)}</b></td><td>${esc(e.entryType||"manual")}</td><td>${esc(e.note||"")}</td><td><button class="ghost" onclick="editEntry('${e.id}')">Edit</button> <button class="ghost" onclick="deleteEntry('${e.id}')">×</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty">No hours logged yet.</div>`}
+        ${es.length?`<table class="table"><thead><tr><th style="width:32px"><input type="checkbox" style="width:auto" ${allChecked?'checked':''} onchange="toggleAllHistory(this.checked)"></th><th>Inserted</th><th>Goal</th><th>Autistic Action</th><th>Duration</th><th>Type</th><th>Note</th><th></th></tr></thead><tbody>${es.map(e=>`<tr><td><input type="checkbox" style="width:auto" ${selectedHistoryIds.has(e.id)?'checked':''} onchange="toggleHistoryRow('${e.id}',this.checked)"></td><td>${dateTime(e.insertedAt||e.start)}</td><td>${esc(applyCapDisplay(pfind(e.pursuitId)?.name||"Deleted"))}</td><td>${esc(applyCapDisplay(cfind(e.pursuitId,e.categoryId)?.name||"Unallocated"))}</td><td><b>${human(e.duration)}</b></td><td>${esc(e.entryType||"manual")}</td><td>${esc(e.note||"")}</td><td><button class="ghost" onclick="editEntry('${e.id}')">Edit</button> <button class="ghost" onclick="deleteEntry('${e.id}')">×</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty">No hours logged yet.</div>`}
       </div>
     </div>
   </section>`;
 }
+function toggleHistoryRow(id,checked){if(checked)selectedHistoryIds.add(id);else selectedHistoryIds.delete(id);render()}
+function toggleAllHistory(checked){selectedHistoryIds.clear();if(checked)state.entries.forEach(e=>selectedHistoryIds.add(e.id));render()}
+function deleteSelectedEntries(){
+  const count=selectedHistoryIds.size;if(!count)return;
+  if(!confirm(`Delete ${count} selected time ${count===1?'entry':'entries'}?`))return;
+  state.entries=state.entries.filter(e=>!selectedHistoryIds.has(e.id));
+  selectedHistoryIds.clear();persist();render();showToast("Selected entries deleted.");
+}
 
+/* =========================================================
+   ANALYTICS & ARCHIVED
+   ========================================================= */
 function analyticsPage(){
   const totalS=allTotal();
   const activeDays=new Set(state.entries.map(e=>{const d=new Date(e.start);return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;})).size;
@@ -1413,7 +1605,7 @@ function analyticsPage(){
   <section>
     <div class="screenTop">
       <div class="screenTopLeft">
-        <button class="circleBtn" aria-label="Back to entry screen" onclick="go('entry')">←</button>
+        <button class="circleBtn" aria-label="Back to home" onclick="go('entry')">←</button>
         <h1 class="plainHeading">ANALYTICS</h1>
       </div>
     </div>
@@ -1423,7 +1615,7 @@ function analyticsPage(){
       <div class="kpi"><div class="muted small">ENTRIES</div><div class="num">${state.entries.length}</div></div>
     </div>
     <div class="card" style="margin-top:14px"><h2>Last 28 days</h2><div class="heat">${last28.map(s=>`<div class="cell" data-level="${s?Math.min(4,Math.ceil(hours(s)/2)):0}" title="${human(s)}"></div>`).join("")}</div><div class="row small muted" style="margin-top:8px"><span>less</span><span>more</span></div></div>
-    <div class="card" style="margin-top:14px"><h2>By goal</h2>${ranked.map(p=>{const t=total(p.id),pct=totalS?t/totalS*100:0;return `<div style="margin:16px 0"><div class="row"><b>${esc(p.name)}</b><span>${human(t)} · ${pct.toFixed(0)}%</span></div><div class="bar"><div class="fill" style="width:${pct}%"></div></div></div>`}).join("")||'<div class="muted">No data yet.</div>'}</div>
+    <div class="card" style="margin-top:14px"><h2>By goal</h2>${ranked.map(p=>{const t=total(p.id),pct=totalS?t/totalS*100:0;return `<div style="margin:16px 0"><div class="row"><b>${esc(applyCapDisplay(p.name))}</b><span>${human(t)} · ${pct.toFixed(0)}%</span></div><div class="bar"><div class="fill" style="width:${pct}%"></div></div></div>`}).join("")||'<div class="muted">No data yet.</div>'}</div>
   </section>`;
 }
 
@@ -1434,19 +1626,19 @@ function archivedPage(){
   <section>
     <div class="screenTop">
       <div class="screenTopLeft">
-        <button class="circleBtn" aria-label="Back to entry screen" onclick="go('entry')">←</button>
+        <button class="circleBtn" aria-label="Back to home" onclick="go('entry')">←</button>
         <h1 class="plainHeading">ARCHIVED</h1>
       </div>
       <button class="ghost" onclick="emptyRecycleBin()" ${recycle.length?"":"disabled"}>EMPTY RECYCLE BIN</button>
     </div>
     <div class="sectionTitle">ARCHIVED GOALS · ${archived.length}</div>
-    <div class="grid3">${archived.map(p=>`<article class="card"><div class="row"><h2 style="margin:0">${esc(p.name)}</h2><span class="pill">ARCHIVED</span></div><div class="hours">${human(total(p.id))}</div><div class="actions"><button class="primary" onclick="unarchivePursuit('${p.id}')">Restore</button><button class="danger" onclick="sendToRecycle('${p.id}')">Delete</button></div></article>`).join("")||'<div class="card empty">No archived goals.</div>'}</div>
+    <div class="grid3">${archived.map(p=>`<article class="card"><div class="row"><h2 style="margin:0">${esc(applyCapDisplay(p.name))}</h2><span class="pill">ARCHIVED</span></div><div class="hours">${human(total(p.id))}</div><div class="actions"><button class="primary" onclick="unarchivePursuit('${p.id}')">Restore</button><button class="danger" onclick="sendToRecycle('${p.id}')">Delete</button></div></article>`).join("")||'<div class="card empty">No archived goals.</div>'}</div>
     <div class="sectionTitle">RECYCLE BIN · ${recycle.length}</div>
-    <div class="grid3">${recycle.map(p=>{const daysLeft=Math.max(0,14-Math.floor((Date.now()-p.deletedAt)/86400000));return `<article class="card"><div class="row"><h2 style="margin:0">${esc(p.name)}</h2><span class="pill">${daysLeft}d LEFT</span></div><div class="muted small">Deleted ${dateOnly(p.deletedAt)}</div><div class="hours">${human(total(p.id))}</div><div class="actions"><button class="primary" onclick="restorePursuit('${p.id}')">Restore</button><button class="danger" onclick="deleteForever('${p.id}')">Delete forever</button></div></article>`}).join("")||'<div class="card empty">Recycle bin is empty.</div>'}</div>
+    <div class="grid3">${recycle.map(p=>{const daysLeft=Math.max(0,14-Math.floor((Date.now()-p.deletedAt)/86400000));return `<article class="card"><div class="row"><h2 style="margin:0">${esc(applyCapDisplay(p.name))}</h2><span class="pill">${daysLeft}d LEFT</span></div><div class="muted small">Deleted ${dateOnly(p.deletedAt)}</div><div class="hours">${human(total(p.id))}</div><div class="actions"><button class="primary" onclick="restorePursuit('${p.id}')">Restore</button><button class="danger" onclick="deleteForever('${p.id}')">Delete forever</button></div></article>`}).join("")||'<div class="card empty">Recycle bin is empty.</div>'}</div>
   </section>`;
 }
 
-/* Pursuit/Entry helpers & modals */
+/* Helpers & Modals */
 function avgPerDayText(hoursPerDay){return human(hoursPerDay*3600)+"/day"}
 function countDaysForRate(firstMs,lastMs=Date.now()){
   const a=new Date(firstMs),b=new Date(lastMs);a.setHours(0,0,0,0);b.setHours(0,0,0,0);let count=0;
@@ -1469,13 +1661,13 @@ function openPursuit(id){
   const t=total(id), target=p.target||0, pct=target?Math.min(100,t/(target*3600)*100):0;
   const tracked=trackedAvg(id), eta=etaInfo(p,t);
   openModal(`
-    <div class="row"><div><div class="sub">GOAL</div><h2>${esc(p.name)}</h2></div><button class="ghost" onclick="closeModal()">×</button></div>
+    <div class="row"><div><div class="sub">GOAL</div><h2>${esc(applyCapDisplay(p.name))}</h2></div><button class="ghost" onclick="closeModal()">×</button></div>
     <div class="hours">${human(t)}</div>
     ${target?`<div class="bar"><div class="fill ${pct>=100?'done':''}" style="width:${pct}%"></div></div><div class="muted">${human(t)} / ${target}h · ${pct.toFixed(1)}%</div>`:""}
     <div class="kpis"><div class="kpi"><div class="muted small">TRACKED AVG</div><div class="num">${tracked?avgPerDayText(tracked):"—"}</div></div><div class="kpi"><div class="muted small">REMAINING</div><div class="num">${target?human(Math.max(0,(target-hours(t))*3600)):"—"}</div></div></div>
     ${target?`<div class="etaGrid" style="margin-top:12px"><div class="etaBox"><div class="muted small">WISHFUL ETA</div><strong>${eta.wish}</strong></div><div class="etaBox"><div class="muted small">TRACKED ETA</div><strong>${eta.tracked}</strong></div></div>`:""}
     <div class="sectionTitle">AUTISTIC ACTIONS</div>
-    <div class="categoryTree">${(p.categories||[]).filter(c=>!c.archived).map(c=>{const ct=total(p.id,c.id);return `<div class="catRow"><div style="flex:1"><div class="row"><span>${esc(c.name)}</span><span>${human(ct)}${c.target?" / "+c.target+"h":""}</span></div></div><button class="ghost" onclick="closeModal();quickStartDirect('${p.id}','${c.id}')">Start</button></div>`}).join("")||'<div class="muted">No sub-tasks yet.</div>'}</div>
+    <div class="categoryTree">${(p.categories||[]).filter(c=>!c.archived).map(c=>{const ct=total(p.id,c.id);return `<div class="catRow"><div style="flex:1"><div class="row"><span>${esc(applyCapDisplay(c.name))}</span><span>${human(ct)}${c.target?" / "+c.target+"h":""}</span></div></div><button class="ghost" onclick="closeModal();quickStartDirect('${p.id}','${c.id}')">Start</button></div>`}).join("")||'<div class="muted">No sub-tasks yet.</div>'}</div>
     <div class="actions">
       <button class="primary" onclick="closeModal();go('timer',{step:'b',pursuitId:'${id}'})">Start timer</button>
       <button class="ghost" onclick="manualFor('${id}')">Add hours</button>
@@ -1505,7 +1697,7 @@ function updateP(id){
   const p=pfind(id);if(!p)return;
   p.name=$("#en").value.trim()||p.name;
   p.description=$("#ed").value.trim();
-  p.target=Math.max(0,+$("#et").value||0);
+  p.target=Math.max(sumSubTargets(p),+$("#et").value||0);
   p.wishful=Math.max(0,+$("#ea").value||8);
   persist();closeModal();render();
 }
@@ -1536,13 +1728,13 @@ async function emptyRecycleBin(){
 
 function manualFor(pid){
   const p=pfind(pid);if(!p)return;
-  openModal(`<h2>Add hours</h2><label>Goal</label><input value="${esc(p.name)}" disabled><label>Autistic Action</label><select id="mc"><option value="">General / no action step</option>${(p.categories||[]).filter(c=>!c.archived).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select><label>Date</label><input id="mdate" type="date" value="${inputDateNow()}"><label>Duration</label><div class="timerSelects"><div><label>Hours</label><input id="minsHours" type="number" min="0" value="1"></div><div><label>Minutes</label><input id="minsMinutes" type="number" min="0" max="59" value="0"></div></div><label>Note</label><textarea id="mnote" placeholder="What did you actually do?"></textarea><div class="actions"><button class="primary" onclick="saveManual('${pid}')">SAVE HOURS</button></div>`);
+  const subs=(p.categories||[]).filter(c=>!c.archived);
+  openModal(`<h2>Add hours</h2><label>Goal</label><input value="${esc(p.name)}" disabled><label>Autistic Action</label><select id="mc">${subs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}<option value="">Unallocated</option></select><label>Date</label><input id="mdate" type="date" value="${inputDateNow()}"><label>Duration</label><div class="timerSelects"><div><label>Hours</label><input id="minsHours" type="number" min="0" value="1"></div><div><label>Minutes</label><input id="minsMinutes" type="number" min="0" max="59" value="0"></div></div><label>Note</label><textarea id="mnote" placeholder="What did you actually do?"></textarea><div class="actions"><button class="primary" onclick="saveManual('${pid}')">SAVE HOURS</button></div>`);
 }
 async function saveManual(pid){
   const mins=Math.max(0,+$("#minsHours").value||0)*60+Math.max(0,Math.min(59,+$("#minsMinutes").value||0));
   if(!mins||mins<1)return showToast("Enter a valid duration.");
-  const insertedAt=await internetNow();
-  const d=$("#mdate").value, start=new Date(d+"T12:00:00").getTime();
+  const insertedAt=await internetNow(), d=$("#mdate").value, start=new Date(d+"T12:00:00").getTime();
   state.entries.push({id:uid(),pursuitId:pid,categoryId:$("#mc").value||null,start,end:start+mins*60000,duration:mins*60,note:$("#mnote").value.trim(),entryType:"manual",insertedAt});
   persist();closeModal();render();showToast("Hours added.");
 }
@@ -1555,7 +1747,8 @@ function manualPicker(){
 }
 function pickerCats(){
   const p=pfind($("#picker").value);if(!p)return;
-  $("#pickerCats").innerHTML=`<label>Autistic Action</label><select id="pcat"><option value="">General / no action step</option>${(p.categories||[]).filter(c=>!c.archived).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select>`;
+  const subs=(p.categories||[]).filter(c=>!c.archived);
+  $("#pickerCats").innerHTML=`<label>Autistic Action</label><select id="pcat">${subs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}<option value="">Unallocated</option></select>`;
 }
 async function savePicker(){
   const pid=$("#picker").value, mins=Math.max(0,+$("#pminsHours").value||0)*60+Math.max(0,Math.min(59,+$("#pminsMinutes").value||0));
@@ -1575,12 +1768,12 @@ function saveEntry(id){
   persist();closeModal();render();
 }
 function deleteEntry(id){
-  if(confirm("Delete this time entry?")){state.entries=state.entries.filter(e=>e.id!==id);persist();render();showToast("Deleted.")}
+  if(confirm("Delete this time entry?")){state.entries=state.entries.filter(e=>e.id!==id);selectedHistoryIds.delete(id);persist();render();showToast("Deleted.")}
 }
 
 /* CSV Export / Import */
 function exportCSV(){
-  const rows=[["date","pursuit","category","start","end","duration_minutes","inserted_at","note","entry_type"],...state.entries.map(e=>[new Date(e.start).toISOString(),pfind(e.pursuitId)?.name||"",cfind(e.pursuitId,e.categoryId)?.name||"General",new Date(e.start).toISOString(),new Date(e.end).toISOString(),Math.round(e.duration/60),new Date(e.insertedAt||e.start).toISOString(),e.note||"",e.entryType||"manual"])];
+  const rows=[["date","pursuit","category","start","end","duration_minutes","inserted_at","note","entry_type"],...state.entries.map(e=>[new Date(e.start).toISOString(),pfind(e.pursuitId)?.name||"",cfind(e.pursuitId,e.categoryId)?.name||"Unallocated",new Date(e.start).toISOString(),new Date(e.end).toISOString(),Math.round(e.duration/60),new Date(e.insertedAt||e.start).toISOString(),e.note||"",e.entryType||"manual"])];
   const csv=rows.map(r=>r.map(x=>`"${String(x).replaceAll('"','""')}"`).join(",")).join("\n");
   downloadBlob(csv,"hours-export.csv","text/csv");
 }
@@ -1595,10 +1788,8 @@ function importCSV(){
   input.onchange=async()=>{
     const f=input.files[0];if(!f)return;
     try{
-      const rows=parseCSV(await f.text());
-      if(rows.length<2)throw new Error("empty");
-      const h=rows[0].map(x=>x.trim().toLowerCase());
-      const idx=x=>h.indexOf(x);
+      const rows=parseCSV(await f.text());if(rows.length<2)throw new Error("empty");
+      const h=rows[0].map(x=>x.trim().toLowerCase()), idx=x=>h.indexOf(x);
       if(idx("pursuit")<0||idx("start")<0||idx("duration_minutes")<0)throw new Error("columns");
       window.__importRows={rows,h};
       openModal(`<h2>Import CSV</h2><p class="muted">${rows.length-1} entries found.</p><div class="actions"><button class="primary" onclick="finishImportCSV(window.__importRows,'add')">ADD TO CURRENT DATA</button><button class="ghost" onclick="finishImportCSV(window.__importRows,'replace')">REPLACE EVERYTHING</button></div>`);
@@ -1611,11 +1802,11 @@ function finishImportCSV(payload,mode){
   const nextState=mode==="replace"?defaultState():JSON.parse(JSON.stringify(state));
   const pMap=new Map(nextState.pursuits.map(p=>[p.name.toLowerCase(),p]));
   for(let i=1;i<rows.length;i++){
-    const r=rows[i], pname=r[idx("pursuit")]||"Imported", cname=r[idx("category")]||"General", pkey=pname.toLowerCase();
+    const r=rows[i], pname=r[idx("pursuit")]||"Imported", cname=r[idx("category")]||"Unallocated", pkey=pname.toLowerCase();
     let p=pMap.get(pkey);
     if(!p){p={id:uid(),name:pname,description:"",target:0,wishful:nextState.wishfulDefault||8,categories:[],archived:false,createdAt:Date.now()};nextState.pursuits.push(p);pMap.set(pkey,p)}
     let c=null;
-    if(cname&&cname!=="General"){
+    if(cname&&cname!=="General"&&cname!=="Unallocated"){
       c=p.categories.find(x=>x.name.toLowerCase()===cname.toLowerCase());
       if(!c){c={id:uid(),name:cname,target:0,archived:false,createdAt:Date.now()};p.categories.push(c)}
     }
@@ -1626,10 +1817,7 @@ function finishImportCSV(payload,mode){
   }
   state=nextState;persist();closeModal();render();showToast(mode==="add"?"CSV added.":"CSV imported as replacement.");
 }
-function downloadBlob(data,name,type){
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-}
+function downloadBlob(data,name,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 
 /* =========================================================
    MASTER RENDER

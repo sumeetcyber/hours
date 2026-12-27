@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="/hours-mark.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111111">
 <title>hours. — login</title>
@@ -35,6 +36,10 @@ label{display:block;color:var(--muted);font-size:12px;margin:15px 0 6px}input{wi
 .spinner{width:17px;height:17px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;vertical-align:-4px;animation:spin .7s linear infinite;margin-right:8px}@keyframes spin{to{transform:rotate(360deg)}}
 
 .themeBar{display:flex;align-items:center;gap:8px;margin:-8px 0 14px}.themeLabel{font-size:12px;color:var(--muted);white-space:nowrap}.themeSelect{min-width:170px;max-width:100%;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:7px 30px 7px 9px;font:inherit;font-size:12px;cursor:pointer}.passwordWrap{position:relative;display:flex;gap:7px}.passwordWrap input{flex:1}.eyeReveal{width:42px;flex:0 0 42px;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:10px;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal.open{display:flex}
+.modalBox{width:min(420px,100%);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -87,6 +92,22 @@ label{display:block;color:var(--muted);font-size:12px;margin:15px 0 6px}input{wi
   <div id="error" class="error"></div>
   <div id="status" class="status">Server-stored data.</div>
 </main>
+
+<div class="modal" id="resetModal" onclick="if(event.target.id==='resetModal')closeResetPopup()">
+  <div class="modalBox">
+    <h2 style="margin-bottom:6px">Reset password</h2>
+    <p class="intro" style="margin-bottom:14px">Enter your account email and we'll send a reset link.</p>
+    <label for="popupResetEmail">Email</label>
+    <input id="popupResetEmail" type="email" autocomplete="email" placeholder="you@example.com">
+    <div id="popupResetError" class="error"></div>
+    <div id="popupResetStatus" class="status"></div>
+    <div class="actions">
+      <button class="primary" id="popupResetBtn" onclick="submitResetPopup()">SEND RESET LINK</button>
+      <button class="ghost" onclick="closeResetPopup()">CANCEL</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const $=s=>document.querySelector(s);
 function setBusy(b,text){
@@ -103,11 +124,30 @@ async function login(){
   try{const r=await fetch("/api/auth/password",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({email,password})});const j=await r.json();if(!r.ok)throw new Error(j.error||"Could not sign in");location.replace("/dashboard.html")}
   catch(e){$("#error").textContent=e.message;setBusy(false)}
 }
-async function resetPassword(){
-  const email=$("#loginEmail").value.trim().toLowerCase();clearMessages();if(!email){$("#error").textContent="Enter your email first.";return}
-  setBusy(true,"Sending reset email…");
-  try{const r=await fetch("/api/auth/reset-password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})});const j=await r.json();if(!r.ok)throw new Error(j.error||"Could not send reset email");$("#status").textContent="Password reset email sent."}
-  catch(e){$("#error").textContent=e.message}finally{setBusy(false)}
+function resetPassword(){
+  clearMessages();
+  $("#popupResetError").textContent="";
+  $("#popupResetStatus").textContent="";
+  $("#popupResetEmail").value=$("#loginEmail").value.trim().toLowerCase();
+  $("#resetModal").classList.add("open");
+  $("#popupResetEmail").focus();
+}
+function closeResetPopup(){
+  $("#resetModal").classList.remove("open");
+}
+async function submitResetPopup(){
+  const email=$("#popupResetEmail").value.trim().toLowerCase();
+  $("#popupResetError").textContent="";
+  $("#popupResetStatus").textContent="";
+  if(!email){$("#popupResetError").textContent="Enter your email first.";return}
+  $("#popupResetBtn").disabled=true;
+  try{
+    const r=await fetch("/api/auth/reset-password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})});
+    const j=await r.json();
+    if(!r.ok)throw new Error(j.error||"Could not send reset email");
+    $("#popupResetStatus").textContent="Password reset email sent.";
+  }catch(e){$("#popupResetError").textContent=e.message}
+  finally{$("#popupResetBtn").disabled=false}
 }
 async function sendRegistrationOTP(){
   const email=$("#registerEmail").value.trim().toLowerCase(),password=$("#registerPassword").value;clearMessages();
